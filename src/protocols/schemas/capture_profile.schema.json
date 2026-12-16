@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/capture_profile.schema.json",
+  "title": "CaptureProfile",
+  "type": "object",
+  "required": ["target_fps", "resolution"],
+  "properties": {
+    "target_fps": { "type": "number", "minimum": 0.1, "maximum": 60 },
+    "resolution": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 64 },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "image_encoding": { "type": "string", "enum": ["jpeg", "webp", "png"] },
+    "image_quality": { "type": "integer", "minimum": 10, "maximum": 100 },
+    "audio_enabled": { "type": "boolean" },
+    "audio_sample_rate": { "type": "integer", "minimum": 8000 },
+    "transport_mode": { "type": "string" }
+  },
+  "additionalProperties": true
+}

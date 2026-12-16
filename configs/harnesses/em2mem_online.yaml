@@ -1,0 +1,13 @@
+id: em2mem_online
+name: EM²Mem Online
+version: 1.0.0
+description: Three-tier episodic/semantic/visual memory workbench (M_cur, M_st, M_lt) with evidence-grounded QA, memory graph, editing, and rollback.
+modalities: [image, video, audio, text]
+supported_transports: [http_frame_audio, video_chunks, webrtc_whip, rtmp, file_replay, text_events]
+supports_proactive: false
+supports_tasks: false
+supports_memory_read: true
+supports_memory_edit: true
+supports_memory_graph: true
+supports_streaming_events: true
+default_model: gpt-4o-mini

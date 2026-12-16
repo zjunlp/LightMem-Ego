@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/event.schema.json",
+  "title": "AgentEvent",
+  "type": "object",
+  "required": ["event_id", "session_id", "event_type", "timestamp_ns", "version", "payload"],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "session_id": { "type": "string", "minLength": 1 },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "agent.response",
+        "agent.proactive_alert",
+        "task.updated",
+        "memory.updated",
+        "stream.status"
+      ]
+    },
+    "timestamp_ns": { "type": "integer", "minimum": 0 },
+    "version": { "type": "integer", "minimum": 1 },
+    "source": { "type": "string" },
+    "dedup_key": { "type": ["string", "null"] },
+    "payload": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
+}

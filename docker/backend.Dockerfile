@@ -27,6 +27,8 @@ RUN python -m pip install --upgrade pip setuptools wheel \
     && python -m pip install -e .
 
 COPY src/backend/ ./
+COPY configs/ /app/configs/
+COPY src/protocols/ /app/src/protocols/
 COPY docker/backend-entrypoint.sh /usr/local/bin/backend-entrypoint
 COPY docker/backend-worker-entrypoint.sh /usr/local/bin/backend-worker-entrypoint
 RUN find scripts -type f -name '*.sh' -exec sed -i 's/\r$//' {} + \

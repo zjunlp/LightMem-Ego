@@ -1,0 +1,14 @@
+id: ego_memory
+name: Ego Memory Workbench
+description: Full EM²Mem Online long-video and realtime three-tier memory workspace.
+harness: em2mem_online
+model: gpt-4o-mini
+source:
+  device: browser
+  transport: http_frame_audio
+capture:
+  target_fps: 1
+  resolution: [1280, 720]
+runtime:
+  proactive: false
+  memory: true

@@ -1,0 +1,11 @@
+app:
+  name: LightMem-Ego Platform
+  version: 0.2.0
+  default_profile: ego_memory
+  storage:
+    db_path: runtime/platform_state.sqlite3
+    media_root: online_sessions
+  ingress:
+    max_frame_bytes: 8388608
+    max_audio_bytes: 8388608
+    default_queue_capacity: 64

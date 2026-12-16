@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/session.schema.json",
+  "title": "AgentSession",
+  "type": "object",
+  "required": ["session_id", "harness_id", "model_id", "transport_id", "status", "created_at"],
+  "properties": {
+    "session_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "profile_id": { "type": ["string", "null"] },
+    "harness_id": { "type": "string", "minLength": 1 },
+    "harness_version": { "type": "string" },
+    "model_id": { "type": "string", "minLength": 1 },
+    "device_type": { "type": "string" },
+    "transport_id": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["created", "running", "stopped", "error"] },
+    "created_at": { "type": "string" },
+    "stopped_at": { "type": ["string", "null"] },
+    "frozen_config": { "type": "object", "additionalProperties": true },
+    "capabilities": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": true
+}

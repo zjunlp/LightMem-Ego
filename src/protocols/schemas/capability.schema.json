@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/capability.schema.json",
+  "title": "CapabilityDescriptor",
+  "type": "object",
+  "required": ["id", "name", "modalities"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "modalities": { "type": "array", "items": { "type": "string" } },
+    "supports_proactive": { "type": "boolean" },
+    "supports_tasks": { "type": "boolean" },
+    "supports_memory_read": { "type": "boolean" },
+    "supports_memory_edit": { "type": "boolean" },
+    "supports_memory_graph": { "type": "boolean" },
+    "supported_transports": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

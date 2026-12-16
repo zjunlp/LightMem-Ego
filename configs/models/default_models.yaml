@@ -1,0 +1,63 @@
+models:
+  - id: gpt-4o-mini
+    name: GPT-4o Mini (OpenAI-Compatible)
+    provider: openai_compatible
+    endpoint_env: OPENAI_BASE_URL
+    api_key_env: OPENAI_API_KEY
+    modalities: [text, image]
+    native_streaming: false
+    proactive: false
+    interruptible: true
+    full_duplex: false
+    max_images_per_call: 8
+    description: Fast multimodal VLM via configured OpenAI-compatible endpoint (e.g. DMXAPI).
+
+  - id: gpt-4o
+    name: GPT-4o (OpenAI-Compatible)
+    provider: openai_compatible
+    endpoint_env: OPENAI_BASE_URL
+    api_key_env: OPENAI_API_KEY
+    modalities: [text, image]
+    native_streaming: false
+    proactive: false
+    interruptible: true
+    full_duplex: false
+    max_images_per_call: 8
+    description: High-accuracy multimodal VLM via configured OpenAI-compatible endpoint.
+
+  - id: gpt-5.4
+    name: GPT-5.4 (OpenAI-Compatible)
+    provider: openai_compatible
+    endpoint_env: OPENAI_BASE_URL
+    api_key_env: OPENAI_API_KEY
+    modalities: [text, image]
+    native_streaming: false
+    proactive: false
+    interruptible: true
+    full_duplex: false
+    max_images_per_call: 9
+    description: Default EM²Mem Online high-reasoning VLM via OpenAI-compatible endpoint.
+
+  - id: Qwen3-VL-8B-Instruct
+    name: Qwen3-VL-8B-Instruct (Local/Remote)
+    provider: qwen_vl
+    endpoint_env: EM2MEM_LOCAL_LLM_BASE_URL
+    api_key_env: OPENAI_API_KEY
+    modalities: [text, image]
+    native_streaming: false
+    proactive: false
+    interruptible: true
+    full_duplex: false
+    max_images_per_call: 8
+    description: Local or remote Qwen3-VL multimodal backbone.
+
+  - id: mock-vlm
+    name: Mock VLM (Offline Deterministic)
+    provider: mock
+    modalities: [text, image, audio]
+    native_streaming: false
+    proactive: false
+    interruptible: true
+    full_duplex: false
+    max_images_per_call: 8
+    description: Zero-cost deterministic offline model for replay, CI, and contract testing.

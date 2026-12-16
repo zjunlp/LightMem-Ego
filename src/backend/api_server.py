@@ -157,6 +157,9 @@ def _cors_origins() -> list[str]:
     return [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
+        "https://lightmem-ego.zjukg.cn",
     ]
 
 
@@ -4381,74 +4384,6 @@ async def stream_status(session_id: str) -> JSONResponse:
         return JSONResponse(status_code=200, content=build_stream_status(PROJECT_ROOT, session_dir))
     except Exception as exc:
         return JSONResponse(status_code=500, content={"status": "error", "message": str(exc)})
-
-
-@app.post("/rokid/{session_id}/frame")
-async def rokid_upload_frame(
-    session_id: str,
-    frame: Optional[UploadFile] = File(default=None),
-    frame_index: int = Form(...),
-    client_ts_ms: Optional[int] = Form(default=None),
-    relative_ts_ms: Optional[int] = Form(default=None),
-    source_ts_ms: Optional[int] = Form(default=None),
-    device_ts_ms: Optional[int] = Form(default=None),
-    timestamp_source: Optional[str] = Form(default=None),
-    width: Optional[int] = Form(default=None),
-    height: Optional[int] = Form(default=None),
-    format_hint: Optional[str] = Form(default=None, alias="format"),
-    source: str = Form(default="rokid_sdk_video"),
-) -> JSONResponse:
-    return await stream_upload_frame(
-        session_id=session_id,
-        frame=frame,
-        frame_index=frame_index,
-        client_ts_ms=client_ts_ms,
-        relative_ts_ms=relative_ts_ms,
-        source_ts_ms=source_ts_ms,
-        device_ts_ms=device_ts_ms,
-        timestamp_source=timestamp_source,
-        width=width,
-        height=height,
-        format_hint=format_hint,
-        source=source,
-    )
-
-
-@app.post("/rokid/{session_id}/audio_chunk")
-async def rokid_upload_audio_chunk(
-    session_id: str,
-    audio: Optional[UploadFile] = File(default=None),
-    audio_index: int = Form(...),
-    client_ts_ms: Optional[int] = Form(default=None),
-    relative_ts_ms: Optional[int] = Form(default=None),
-    source_ts_ms: Optional[int] = Form(default=None),
-    device_ts_ms: Optional[int] = Form(default=None),
-    timestamp_source: Optional[str] = Form(default=None),
-    duration_ms: Optional[int] = Form(default=None),
-    sample_rate: Optional[int] = Form(default=None),
-    channels: Optional[int] = Form(default=None),
-    sample_width: Optional[int] = Form(default=None),
-    encoding: Optional[str] = Form(default=None),
-    audio_format: Optional[str] = Form(default=None, alias="format"),
-    source: str = Form(default="rokid_sdk_audio"),
-) -> JSONResponse:
-    return await stream_upload_audio_chunk(
-        session_id=session_id,
-        audio=audio,
-        audio_index=audio_index,
-        client_ts_ms=client_ts_ms,
-        relative_ts_ms=relative_ts_ms,
-        source_ts_ms=source_ts_ms,
-        device_ts_ms=device_ts_ms,
-        timestamp_source=timestamp_source,
-        duration_ms=duration_ms,
-        sample_rate=sample_rate,
-        channels=channels,
-        sample_width=sample_width,
-        encoding=encoding,
-        audio_format=audio_format,
-        source=source,
-    )
 
 
 @app.post("/rokid/{session_id}/audio_question")

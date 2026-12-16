@@ -1,0 +1,22 @@
+id: lightharness
+name: LightHarness
+version: 0.1.0
+description: Standalone streaming proactive multimodal agent runtime with working state, task ledger, evidence/interaction memory, and SILENCE/RESPONSE/DELEGATE proactive gating.
+package: lightharness
+modalities: [image, audio, text, sensor]
+supported_transports: [http_frame_audio, file_replay, text_events, webrtc_whip]
+supports_proactive: true
+supports_tasks: true
+supports_memory_read: true
+supports_memory_edit: true
+supports_memory_graph: false
+supports_streaming_events: true
+default_model: gpt-4o-mini
+runtime_defaults:
+  proactive_enabled: true
+  memory_enabled: true
+  buffer_capacity: 32
+  recent_n: 8
+  min_perception_interval_s: 0.5
+  min_proactive_interval_s: 1.0
+  dedup_cooldown_s: 15.0

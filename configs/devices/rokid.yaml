@@ -1,0 +1,11 @@
+id: rokid
+name: Rokid Smart Glasses
+supported_transports: [http_frame_audio, rtmp]
+default_capture_profile:
+  target_fps: 1
+  resolution: [1280, 720]
+  image_encoding: jpeg
+  image_quality: 75
+  audio_enabled: true
+  audio_sample_rate: 16000
+stability_notes: Prefer http_frame_audio for production stability; treat continuous RTMP/WebRTC as opt-in.

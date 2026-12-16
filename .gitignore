@@ -13,3 +13,10 @@ docker-data/
 /captures
 .externalNativeBuild
 .cxx
+
+src/clients/web/node_modules/
+src/clients/web/dist/
+src/backend/runtime/
+src/backend/online_sessions/
+*.sqlite3
+__pycache__/

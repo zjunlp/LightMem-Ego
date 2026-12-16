@@ -1,0 +1,14 @@
+id: low_resource
+name: Low Resource / Offline Replay
+description: Lightweight deterministic replay and testing profile without GPU or external API dependency.
+harness: lightharness
+model: mock-vlm
+source:
+  device: rokid
+  transport: http_frame_audio
+capture:
+  target_fps: 0.5
+  resolution: [640, 360]
+runtime:
+  proactive: true
+  memory: true

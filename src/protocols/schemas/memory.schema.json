@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/memory.schema.json",
+  "title": "MemoryRecord",
+  "type": "object",
+  "required": ["memory_id", "session_id", "tier", "content"],
+  "properties": {
+    "memory_id": { "type": "string", "minLength": 1 },
+    "session_id": { "type": "string", "minLength": 1 },
+    "tier": { "type": "string" },
+    "content": { "type": "string" },
+    "timestamp_ns": { "type": "integer", "minimum": 0 },
+    "stream_id": { "type": "string" },
+    "payload_ref": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "editable": { "type": "boolean" },
+    "metadata": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": true
+}

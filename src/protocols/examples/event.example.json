@@ -1,0 +1,15 @@
+{
+  "event_id": "evt_0001",
+  "session_id": "session_001",
+  "event_type": "agent.proactive_alert",
+  "timestamp_ns": 1733664000000000000,
+  "version": 1,
+  "source": "lightharness",
+  "dedup_key": "task:task_01:keys",
+  "payload": {
+    "action": "RESPONSE",
+    "message": "Your keys were placed inside the beige notebook.",
+    "confidence": 0.92,
+    "task_id": "task_01"
+  }
+}

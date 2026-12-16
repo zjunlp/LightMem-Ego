@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "session_id": "session_001",
+  "source_id": "rokid_01",
+  "stream_id": "camera/ego",
+  "modality": "image",
+  "sequence_id": 128,
+  "source_timestamp_ns": 128000000000,
+  "arrival_timestamp_ns": 129000000000,
+  "clock_id": "device_monotonic",
+  "encoding": "jpeg",
+  "payload_ref": "example-frame-id",
+  "metadata": {
+    "width": 1280,
+    "height": 720,
+    "quality": "normal"
+  }
+}

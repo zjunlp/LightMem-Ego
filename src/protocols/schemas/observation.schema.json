@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/observation.schema.json",
+  "title": "Observation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "source_id",
+    "stream_id",
+    "modality",
+    "sequence_id",
+    "source_timestamp_ns",
+    "clock_id"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "session_id": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string", "minLength": 1 },
+    "stream_id": { "type": "string", "minLength": 1 },
+    "modality": { "type": "string", "enum": ["image", "video", "audio", "text", "sensor"] },
+    "sequence_id": { "type": "integer", "minimum": 0 },
+    "source_timestamp_ns": { "type": "integer", "minimum": 0 },
+    "arrival_timestamp_ns": { "type": "integer", "minimum": 0 },
+    "clock_id": { "type": "string", "minLength": 1 },
+    "encoding": { "type": "string" },
+    "payload_ref": { "type": "string" },
+    "payload_text": { "type": ["string", "null"] },
+    "duration_ns": { "type": ["integer", "null"], "minimum": 0 },
+    "metadata": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
+}

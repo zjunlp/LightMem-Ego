@@ -1,0 +1,10 @@
+id: browser
+name: Web Browser Client
+supported_transports: [http_frame_audio, webrtc_whip, file_replay, text_events]
+default_capture_profile:
+  target_fps: 1
+  resolution: [1280, 720]
+  image_encoding: jpeg
+  image_quality: 80
+  audio_enabled: true
+  audio_sample_rate: 16000
