@@ -16,6 +16,7 @@ dependencies = [
   "pydantic==2.13.4",
   "python-dotenv==1.2.2",
   "numpy==2.0.2",
+  "pandas==2.3.3",
   "opencv-python==4.13.0.92",
   "Pillow==12.2.0",
   "tqdm==4.68.2",
