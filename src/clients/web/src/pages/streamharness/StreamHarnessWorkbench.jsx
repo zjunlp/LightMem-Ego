@@ -32,7 +32,7 @@ import EventTimeline from '../../components/EventTimeline/EventTimeline.jsx'
 import TaskMonitor from '../../components/TaskMonitor/TaskMonitor.jsx'
 import { useLanguage } from '../../i18n.jsx'
 
-export default function LightHarnessWorkbench({ initialSession = null, onSessionChange }) {
+export default function StreamHarnessWorkbench({ initialSession = null, onSessionChange }) {
   const { t } = useLanguage()
   const [session, setSession] = useState(initialSession)
   const [models, setModels] = useState([
@@ -143,7 +143,7 @@ export default function LightHarnessWorkbench({ initialSession = null, onSession
     setError('')
     try {
       const res = await createPlatformSession({
-        harness_id: 'lightharness',
+        harness_id: 'streamharness',
         model_id: selectedModel,
         transport_id: 'http_frame_audio',
         device_type: 'browser',
@@ -152,7 +152,7 @@ export default function LightHarnessWorkbench({ initialSession = null, onSession
       setSession(res.session)
       onSessionChange?.(res.session)
     } catch (err) {
-      setError(err?.message || 'Failed to start LightHarness session.')
+      setError(err?.message || 'Failed to start StreamHarness session.')
     } finally {
       setBusy(false)
     }
@@ -288,10 +288,10 @@ export default function LightHarnessWorkbench({ initialSession = null, onSession
     <div className="platform-page">
       <header className="platform-hero">
         <div>
-          <p className="platform-eyebrow">{t('Pluggable Harness Runtime · LightHarness')}</p>
-          <h1><Sparkles size={22} /> {t('LightHarness Streaming Agent')}</h1>
+          <p className="platform-eyebrow">{t('Pluggable Harness Runtime · StreamHarness')}</p>
+          <h1><Sparkles size={22} /> {t('StreamHarness Streaming Agent')}</h1>
           <p className="platform-muted">
-            {t('Proactive streaming perception, task ledger, bounded buffers, and grounded QA powered by the standalone lightharness Python package.')}
+            {t('Proactive streaming perception, task ledger, bounded buffers, and grounded QA powered by the standalone streamharness Python package.')}
           </p>
         </div>
 
@@ -392,7 +392,7 @@ export default function LightHarnessWorkbench({ initialSession = null, onSession
             <header className="platform-card-head">
               <div>
                 <p className="platform-eyebrow">{t('Grounded QA')}</p>
-                <h3>{t('Ask LightHarness')}</h3>
+                <h3>{t('Ask StreamHarness')}</h3>
               </div>
               {session && (
                 <button

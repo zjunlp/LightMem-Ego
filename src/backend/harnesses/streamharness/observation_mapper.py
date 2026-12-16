@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from lightharness import Observation as RuntimeObservation
+from streamharness import Observation as RuntimeObservation
 from contracts.source import Observation as AppObservation
 
 

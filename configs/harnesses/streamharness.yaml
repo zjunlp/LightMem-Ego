@@ -1,8 +1,8 @@
-id: lightharness
-name: LightHarness
+id: streamharness
+name: StreamHarness
 version: 0.1.0
 description: Standalone streaming proactive multimodal agent runtime with working state, task ledger, evidence/interaction memory, and SILENCE/RESPONSE/DELEGATE proactive gating.
-package: lightharness
+package: streamharness
 modalities: [image, audio, text, sensor]
 supported_transports: [http_frame_audio, file_replay, text_events, webrtc_whip]
 supports_proactive: true

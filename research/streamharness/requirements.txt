@@ -1,4 +1,4 @@
 # Pin to editable sibling checkout during active development, or replace with exact Git SHA / wheel in releases
--e ../../../LightHarness
+-e ../../../StreamHarness
 pytest>=8.0
 pytest-asyncio>=0.23

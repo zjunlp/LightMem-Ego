@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from lightharness import HarnessConfig
+from streamharness import HarnessConfig
 
 
 def map_config(config: dict[str, Any]) -> HarnessConfig:

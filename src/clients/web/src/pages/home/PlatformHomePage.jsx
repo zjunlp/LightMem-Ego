@@ -16,7 +16,7 @@ export default function PlatformHomePage({ onLaunchHarness, onOpenSession }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const [harnessId, setHarnessId] = useState('lightharness')
+  const [harnessId, setHarnessId] = useState('streamharness')
   const [modelId, setModelId] = useState('gpt-4o-mini')
   const [transportId, setTransportId] = useState('http_frame_audio')
   const [deviceType, setDeviceType] = useState('browser')
@@ -123,8 +123,8 @@ export default function PlatformHomePage({ onLaunchHarness, onOpenSession }) {
           <button type="button" className="platform-btn secondary" onClick={() => onLaunchHarness?.('em2mem')}>
             {t('Open EM²Mem Workbench')} <ArrowRight size={15} />
           </button>
-          <button type="button" className="platform-btn primary" onClick={() => onLaunchHarness?.('lightharness')}>
-            <Sparkles size={15} /> {t('Open LightHarness')}
+          <button type="button" className="platform-btn primary" onClick={() => onLaunchHarness?.('streamharness')}>
+            <Sparkles size={15} /> {t('Open StreamHarness')}
           </button>
         </div>
       </header>

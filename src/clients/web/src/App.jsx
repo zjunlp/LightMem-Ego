@@ -10,7 +10,7 @@ import FontSizeToggle from './components/FontSizeToggle.jsx'
 import { AdminModeButton } from './components/AdminMode.jsx'
 import { useBackendFeatures } from './components/BackendFeatures.jsx'
 import PlatformHomePage from './pages/home/PlatformHomePage.jsx'
-import LightHarnessWorkbench from './pages/lightharness/LightHarnessWorkbench.jsx'
+import StreamHarnessWorkbench from './pages/streamharness/StreamHarnessWorkbench.jsx'
 import SettingsPage from './pages/settings/SettingsPage.jsx'
 import { buildEvidenceFrameUrl, getSessionTitle } from './api/lightmem_egoApi.js'
 import { useAskLightMemEgo } from './hooks/useAskLightMemEgo.js'
@@ -31,7 +31,7 @@ const KNOWN_HASHES = new Set([
   '#/home',
   '#/collect',
   '#/harness/em2mem',
-  '#/harness/lightharness',
+  '#/harness/streamharness',
   '#/memory',
   '#/settings'
 ])
@@ -39,7 +39,7 @@ const KNOWN_HASHES = new Set([
 function routeFromLocation(hash = '', pathname = '') {
   if (hash === '#/memory') return 'memory'
   if (hash === '#/home') return 'home'
-  if (hash === '#/harness/lightharness' || pathname === '/harness/lightharness') return 'lightharness'
+  if (hash === '#/harness/streamharness' || pathname === '/harness/streamharness') return 'streamharness'
   if (hash === '#/settings' || pathname === '/settings') return 'settings'
   if (hash === '#/collect' || hash === '#/harness/em2mem' || pathname === '/harness/em2mem') return 'collect'
   return 'collect'
@@ -96,7 +96,7 @@ export default function App() {
   const features = useBackendFeatures()
   const [activePanel, setActivePanel] = useState('live')
   const [route, setRoute] = useState(() => routeFromLocation(window.location.hash, window.location.pathname))
-  const [activeLightHarnessSession, setActiveLightHarnessSession] = useState(null)
+  const [activeStreamHarnessSession, setActiveStreamHarnessSession] = useState(null)
   const [language, setLanguage] = useState(getInitialLanguage)
   const [memoryPublications, setMemoryPublications] = useState(() => new Map())
   const [sessionTitles, setSessionTitles] = useState({})
@@ -171,7 +171,7 @@ export default function App() {
     const initialRoute = routeFromLocation(window.location.hash, window.location.pathname)
     if (!window.location.hash || !KNOWN_HASHES.has(window.location.hash)) {
       const targetHash =
-        initialRoute === 'lightharness' ? '#/harness/lightharness'
+        initialRoute === 'streamharness' ? '#/harness/streamharness'
           : initialRoute === 'settings' ? '#/settings'
             : initialRoute === 'home' ? '#/home'
               : initialRoute === 'memory' ? '#/memory'
@@ -224,8 +224,8 @@ export default function App() {
             <a className={route === 'collect' ? 'active' : ''} href="#/collect" aria-current={route === 'collect' ? 'page' : undefined}>
               <Activity size={16} /><span>{t('Collect & Ask')}</span>
             </a>
-            <a className={route === 'lightharness' ? 'active' : ''} href="#/harness/lightharness" aria-current={route === 'lightharness' ? 'page' : undefined}>
-              <Sparkles size={16} /><span>{t('LightHarness')}</span>
+            <a className={route === 'streamharness' ? 'active' : ''} href="#/harness/streamharness" aria-current={route === 'streamharness' ? 'page' : undefined}>
+              <Sparkles size={16} /><span>{t('StreamHarness')}</span>
             </a>
             <a className={route === 'memory' ? 'active' : ''} href="/memories/" aria-current={route === 'memory' ? 'page' : undefined}>
               <BookOpenText size={16} /><span>{t('Memories')}</span>
@@ -248,12 +248,12 @@ export default function App() {
           {route === 'home' && (
             <PlatformHomePage
               onLaunchHarness={(target) => {
-                window.location.hash = target === 'lightharness' ? '#/harness/lightharness' : '#/collect'
+                window.location.hash = target === 'streamharness' ? '#/harness/streamharness' : '#/collect'
               }}
               onOpenSession={(sess) => {
-                if (sess?.harness_id === 'lightharness') {
-                  setActiveLightHarnessSession(sess)
-                  window.location.hash = '#/harness/lightharness'
+                if (sess?.harness_id === 'streamharness') {
+                  setActiveStreamHarnessSession(sess)
+                  window.location.hash = '#/harness/streamharness'
                 } else {
                   window.location.hash = '#/collect'
                 }
@@ -261,10 +261,10 @@ export default function App() {
             />
           )}
 
-          {route === 'lightharness' && (
-            <LightHarnessWorkbench
-              initialSession={activeLightHarnessSession}
-              onSessionChange={setActiveLightHarnessSession}
+          {route === 'streamharness' && (
+            <StreamHarnessWorkbench
+              initialSession={activeStreamHarnessSession}
+              onSessionChange={setActiveStreamHarnessSession}
             />
           )}
 

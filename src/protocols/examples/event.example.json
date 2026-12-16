@@ -4,7 +4,7 @@
   "event_type": "agent.proactive_alert",
   "timestamp_ns": 1733664000000000000,
   "version": 1,
-  "source": "lightharness",
+  "source": "streamharness",
   "dedup_key": "task:task_01:keys",
   "payload": {
     "action": "RESPONSE",

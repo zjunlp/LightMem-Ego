@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, AsyncIterator
 
-from lightharness import QueryRequest as RuntimeQueryRequest, StreamingAgent
+from streamharness import QueryRequest as RuntimeQueryRequest, StreamingAgent
 
 from contracts.capabilities import HarnessCapabilities
 from contracts.event import AgentEvent
@@ -16,8 +16,8 @@ from .memory_mapper import map_memory_record, map_task_record
 from .observation_mapper import map_observation
 
 
-class LightHarnessAdapter:
-    """Thin application adapter delegating all cognitive/streaming logic to the installed lightharness package."""
+class StreamHarnessAdapter:
+    """Thin application adapter delegating all cognitive/streaming logic to the installed streamharness package."""
 
     def __init__(self, config: dict[str, Any]) -> None:
         self._config = dict(config)
@@ -26,8 +26,8 @@ class LightHarnessAdapter:
     def capabilities(self) -> HarnessCapabilities:
         raw = self.agent.capabilities()
         return HarnessCapabilities(
-            id="lightharness",
-            name="LightHarness",
+            id="streamharness",
+            name="StreamHarness",
             version=str(raw.get("version", "0.1.0")),
             description="Standalone streaming proactive multimodal Agent Harness runtime.",
             modalities=tuple(raw.get("modalities") or ("text", "image", "audio")),

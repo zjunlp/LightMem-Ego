@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import PlatformHomePage from './home/PlatformHomePage.jsx'
-import LightHarnessWorkbench from './lightharness/LightHarnessWorkbench.jsx'
+import StreamHarnessWorkbench from './streamharness/StreamHarnessWorkbench.jsx'
 import SettingsPage from './settings/SettingsPage.jsx'
 import { LanguageContext, translateText } from '../i18n.jsx'
 
@@ -24,13 +24,13 @@ describe('LightMem-Ego Platform v2 Workbench UI', () => {
           status: 'ok',
           harnesses: [
             { id: 'em2mem_online', name: 'EM²Mem Online', version: '1.0.0', description: 'Three-tier memory', supports_memory_graph: true },
-            { id: 'lightharness', name: 'LightHarness', version: '0.1.0', description: 'Proactive agent', supports_proactive: true, supports_tasks: true }
+            { id: 'streamharness', name: 'StreamHarness', version: '0.1.0', description: 'Proactive agent', supports_proactive: true, supports_tasks: true }
           ],
           models: [{ id: 'gpt-4o-mini', name: 'GPT-4o Mini', provider: 'openai_compatible', available: true }],
           transports: [{ id: 'http_frame_audio', name: 'HTTP Frame + Audio' }],
           devices: [{ id: 'browser', name: 'Web Browser Client' }],
           profiles: [
-            { id: 'streaming_agent', name: 'Streaming Proactive Agent', harness: 'lightharness', model: 'gpt-4o-mini', description: 'Proactive profile', source: { device: 'browser', transport: 'http_frame_audio' }, runtime: { proactive: true } }
+            { id: 'streaming_agent', name: 'Streaming Proactive Agent', harness: 'streamharness', model: 'gpt-4o-mini', description: 'Proactive profile', source: { device: 'browser', transport: 'http_frame_audio' }, runtime: { proactive: true } }
           ]
         }))
       }
@@ -49,7 +49,7 @@ describe('LightMem-Ego Platform v2 Workbench UI', () => {
     expect(screen.getByText('EM²Mem Online')).toBeTruthy()
   })
 
-  it('starts a LightHarness session, creates a task, and answers a query', async () => {
+  it('starts a StreamHarness session, creates a task, and answers a query', async () => {
     let tasks = []
     let events = []
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, opts = {}) => {
@@ -63,7 +63,7 @@ describe('LightMem-Ego Platform v2 Workbench UI', () => {
       if (target.endsWith('/v2/sessions') && method === 'POST') {
         return new Response(JSON.stringify({
           status: 'ok',
-          session: { session_id: 'sess_ligh_test01', harness_id: 'lightharness', model_id: 'gpt-4o-mini' }
+          session: { session_id: 'sess_ligh_test01', harness_id: 'streamharness', model_id: 'gpt-4o-mini' }
         }))
       }
       if (target.includes('/tasks') && method === 'POST') {
@@ -96,7 +96,7 @@ describe('LightMem-Ego Platform v2 Workbench UI', () => {
       return new Response(JSON.stringify({ status: 'ok' }))
     })
 
-    render(wrap(<LightHarnessWorkbench />))
+    render(wrap(<StreamHarnessWorkbench />))
     fireEvent.click(screen.getByRole('button', { name: /Start Session/i }))
     expect(await screen.findByText(/sess_ligh_test01/)).toBeTruthy()
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from lightharness import AgentEvent as RuntimeAgentEvent
+from streamharness import AgentEvent as RuntimeAgentEvent
 from contracts.event import AgentEvent as AppAgentEvent
 
 

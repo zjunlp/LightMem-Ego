@@ -77,7 +77,7 @@ class SessionService:
             raise SessionValidationError([f"Unknown profile '{profile_id}'."])
 
         source_cfg = (profile or {}).get("source") or {}
-        resolved_harness = harness_id or (profile or {}).get("harness") or "lightharness"
+        resolved_harness = harness_id or (profile or {}).get("harness") or "streamharness"
         resolved_model = model_id or (profile or {}).get("model") or "gpt-4o-mini"
         resolved_transport = transport_id or source_cfg.get("transport") or "http_frame_audio"
         resolved_device_type = device_type or source_cfg.get("device") or "browser"

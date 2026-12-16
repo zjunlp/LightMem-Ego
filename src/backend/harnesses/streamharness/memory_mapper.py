@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from lightharness import MemoryRecord as RuntimeMemoryRecord, TaskItem as RuntimeTaskItem
+from streamharness import MemoryRecord as RuntimeMemoryRecord, TaskItem as RuntimeTaskItem
 from contracts.memory import MemoryRecord as AppMemoryRecord
 from contracts.tasks import TaskRecord as AppTaskRecord
 

@@ -6,9 +6,9 @@ from typing import Any
 
 from harnesses import (
     create_em2mem_adapter,
-    create_lightharness_adapter,
+    create_streamharness_adapter,
     get_em2mem_capabilities,
-    get_lightharness_capabilities,
+    get_streamharness_capabilities,
 )
 from ingress import IngressGateway, IngressMetrics, ObservationValidator, SessionRouter
 from registries import CompatibilityValidator, HarnessRegistry, ModelRegistry, SourceRegistry
@@ -66,7 +66,7 @@ def build_platform_container(*, repo_root: Path | None = None, db_path: Path | N
 
     harness_registry = HarnessRegistry()
     harness_registry.register(get_em2mem_capabilities(), create_em2mem_adapter)
-    harness_registry.register(get_lightharness_capabilities(), create_lightharness_adapter)
+    harness_registry.register(get_streamharness_capabilities(), create_streamharness_adapter)
 
     model_registry = ModelRegistry()
     models_yaml = settings.load_yaml_dir("models")

@@ -1,7 +1,7 @@
 id: low_resource
 name: Low Resource / Offline Replay
 description: Lightweight deterministic replay and testing profile without GPU or external API dependency.
-harness: lightharness
+harness: streamharness
 model: mock-vlm
 source:
   device: rokid

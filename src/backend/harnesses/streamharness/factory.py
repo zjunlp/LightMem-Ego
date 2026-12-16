@@ -3,13 +3,13 @@ from __future__ import annotations
 from typing import Any
 
 from contracts.capabilities import HarnessCapabilities
-from .adapter import LightHarnessAdapter
+from .adapter import StreamHarnessAdapter
 
 
-def get_lightharness_capabilities() -> HarnessCapabilities:
+def get_streamharness_capabilities() -> HarnessCapabilities:
     return HarnessCapabilities(
-        id="lightharness",
-        name="LightHarness",
+        id="streamharness",
+        name="StreamHarness",
         version="0.1.0",
         description="Standalone streaming proactive multimodal Agent Harness runtime (installed Python package).",
         modalities=("image", "audio", "text", "sensor"),
@@ -24,5 +24,5 @@ def get_lightharness_capabilities() -> HarnessCapabilities:
     )
 
 
-def create_lightharness_adapter(config: dict[str, Any]) -> LightHarnessAdapter:
-    return LightHarnessAdapter(config)
+def create_streamharness_adapter(config: dict[str, Any]) -> StreamHarnessAdapter:
+    return StreamHarnessAdapter(config)

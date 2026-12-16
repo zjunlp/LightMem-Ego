@@ -17,10 +17,89 @@ from main import create_app
 
 
 @pytest.fixture()
-def client(tmp_path: Path):
+def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("LIGHTMEM_MEDIA_ROOT", str(tmp_path / "online_sessions"))
     app = create_app(include_legacy=False, repo_root=REPO_ROOT, db_path=tmp_path / "test_platform.sqlite3")
     with TestClient(app) as tc:
         yield tc
+    app.state.platform.close()
+
+
+def test_em2mem_online_real_stores_and_legacy_interop(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Verify EM²Mem Online harness persists real M_cur/M_st/qa_history and interops with legacy routes."""
+    import api_server
+
+    sessions_dir = tmp_path / "online_sessions"
+    monkeypatch.setenv("LIGHTMEM_MEDIA_ROOT", str(sessions_dir))
+    monkeypatch.setattr(api_server, "ONLINE_SESSIONS_DIR", sessions_dir)
+
+    app = create_app(include_legacy=True, repo_root=REPO_ROOT, db_path=tmp_path / "interop.sqlite3")
+    with TestClient(app) as tc:
+        # Create EM²Mem Online session via v2 Harness API
+        res = tc.post(
+            "/v2/sessions",
+            json={
+                "harness_id": "em2mem_online",
+                "model_id": "mock-vlm",
+                "transport_id": "http_frame_audio",
+                "runtime": {"proactive": False, "memory": True},
+            },
+        )
+        assert res.status_code == 200
+        sid = res.json()["session"]["session_id"]
+
+        # Ingest both a frame and text via v2 Ingress Gateway
+        assert tc.post(
+            f"/v2/sessions/{sid}/frames",
+            files={"frame": ("cam.jpg", b"\xff\xd8\xff\xd9", "image/jpeg")},
+            data={"sequence_id": "1", "caption": "Desk with blue mug"},
+        ).status_code == 200
+        assert tc.post(
+            f"/v2/sessions/{sid}/text",
+            json={"text": "Placed passport inside the drawer.", "sequence_id": 2},
+        ).status_code == 200
+
+        # Query via v2 Interactions API
+        qa = tc.post(f"/v2/sessions/{sid}/query", json={"question": "Where is the passport?"})
+        assert qa.status_code == 200
+        assert "passport" in qa.json()["answer"].lower()
+
+        # Verify real EM²Mem on-disk artifacts exist
+        sdir = sessions_dir / sid
+        assert (sdir / "current" / "current_state.json").is_file()
+        assert (sdir / "short_term" / "micro_events.jsonl").is_file()
+        assert (sdir / "qa_history.jsonl").is_file()
+
+        # Verify legacy EM²Mem HTTP endpoints read the exact same session cleanly!
+        cur_resp = tc.get(f"/session/{sid}/current")
+        assert cur_resp.status_code == 200
+        assert cur_resp.json()["mcur_ready"] is True
+
+        st_resp = tc.get(f"/session/{sid}/short_term")
+        assert st_resp.status_code == 200
+        assert st_resp.json()["short_term_ready"] is True
+        assert st_resp.json()["event_count"] >= 2
+        assert len(st_resp.json().get("recent_events", [])) >= 2
+
+        hist_resp = tc.get(f"/session/{sid}/qa_history")
+        assert hist_resp.status_code == 200
+        assert len(hist_resp.json().get("items", [])) >= 1
+
+        # Verify legacy /stream/start -> /stream/{id}/status -> /stream/{id}/end still works cleanly
+        legacy_start = tc.post("/stream/start", json={"input_mode": "frame_audio_stream", "chunk_duration": 1})
+        assert legacy_start.status_code == 200
+        legacy_sid = legacy_start.json()["session_id"]
+        assert tc.get(f"/stream/{legacy_sid}/status").status_code == 200
+        assert tc.post(f"/stream/{legacy_sid}/end", json={}).status_code == 200
+
+        # Verify memory edit & delete persist to M_st on disk
+        mems = tc.get(f"/v2/sessions/{sid}/memories").json()["memories"]
+        assert len(mems) >= 2
+        target_mid = mems[0]["memory_id"]
+        assert tc.put(f"/v2/sessions/{sid}/memories/{target_mid}", json={"content": "Updated EM2Mem event"}).status_code == 200
+        assert tc.delete(f"/v2/sessions/{sid}/memories/{target_mid}").status_code == 200
+
+        assert tc.post(f"/v2/sessions/{sid}/stop").status_code == 200
     app.state.platform.close()
 
 
@@ -40,18 +119,18 @@ def test_protocol_schemas_validate_examples():
 def test_capabilities_and_compatibility_validation(client: TestClient):
     health = client.get("/v2/health")
     assert health.status_code == 200
-    assert set(health.json()["registered_harnesses"]) >= {"em2mem_online", "lightharness"}
+    assert set(health.json()["registered_harnesses"]) >= {"em2mem_online", "streamharness"}
 
     caps = client.get("/v2/capabilities").json()
     assert len(caps["harnesses"]) >= 2
     assert len(caps["models"]) >= 3
     assert len(caps["profiles"]) >= 3
 
-    # Valid LightHarness combo
+    # Valid StreamHarness combo
     ok = client.post(
         "/v2/models/check",
         json={
-            "harness_id": "lightharness",
+            "harness_id": "streamharness",
             "model_id": "mock-vlm",
             "transport_id": "http_frame_audio",
             "proactive_requested": True,
@@ -81,11 +160,11 @@ def test_capabilities_and_compatibility_validation(client: TestClient):
 
 
 def test_same_protocol_runs_both_harnesses_with_isolation(client: TestClient):
-    # 1. LightHarness session with proactive task + dedup + QA + memory CRUD
+    # 1. StreamHarness session with proactive task + dedup + QA + memory CRUD
     lh_res = client.post(
         "/v2/sessions",
         json={
-            "harness_id": "lightharness",
+            "harness_id": "streamharness",
             "model_id": "mock-vlm",
             "transport_id": "http_frame_audio",
             "runtime": {
@@ -125,7 +204,7 @@ def test_same_protocol_runs_both_harnesses_with_isolation(client: TestClient):
     )
     assert ing2.status_code == 200 and ing2.json()["ack"]["accepted"] is True
 
-    # Query LightHarness
+    # Query StreamHarness
     qa_lh = client.post(
         f"/v2/sessions/{lh_sid}/query",
         json={"question": "Where are the keys?"},
@@ -168,7 +247,7 @@ def test_same_protocol_runs_both_harnesses_with_isolation(client: TestClient):
         json={"text": "Attended group architecture review meeting.", "sequence_id": 1},
     ).status_code == 200
 
-    # Session isolation check: EM2Mem session should NOT see LightHarness memories
+    # Session isolation check: EM2Mem session should NOT see StreamHarness memories
     em_mems = client.get(f"/v2/sessions/{em_sid}/memories").json()["memories"]
     assert len(em_mems) == 1
     assert "keys" not in em_mems[0]["content"].lower()
