@@ -179,4 +179,4 @@ def write_status(
         payload["outputs"] = {**existing_outputs, **outputs}
     elif existing_outputs:
         payload["outputs"] = existing_outputs
-    write_json(status_path, payload)
+    write_json_atomic(status_path, payload)

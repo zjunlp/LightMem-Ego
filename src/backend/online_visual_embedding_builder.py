@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import pickle
 import shutil
 from uuid import uuid4
@@ -10,10 +11,12 @@ from typing import Any
 import numpy as np
 
 from online_preprocess.io_utils import read_json, utc_now_iso, write_json, write_json_atomic
-from online_memory_incremental.component_versions import merge_component_versions, reconcile_component_versions
+from online_memory_edit.lock import session_memory_mutation_lock
+from online_memory_incremental.append_log import MemoryAppendLog, READY_STATUSES
+from online_memory_incremental.component_versions import reconcile_component_versions
 from online_visual.visual_index import append_visual_index, save_visual_index
 from online_visual.visual_items import build_visual_items, read_visual_items, write_visual_items
-from online_visual.vlm2vec_runtime import get_global_vlm2vec_runtime, l2_normalize
+from online_visual.vlm2vec_runtime import VLM2VecRuntime, get_global_vlm2vec_runtime, l2_normalize
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -35,21 +38,22 @@ def _update_status_outputs(session_dir: Path, visual_ready: bool) -> None:
         "outputs": outputs,
     })
     if visual_ready:
-        if status.get("stage") != "memory_ready":
-            status["stage"] = "visual_embedding_ready"
         status["visual_stage"] = "visual_embedding_ready"
-        status["progress"] = max(int(status.get("progress") or 0), 100)
-    write_json(status_path, status)
+        stage = str(status.get("stage") or "")
+        if status.get("status") not in {"failed", "partial"} and not stage.startswith("memory_incremental_"):
+            if stage != "memory_ready":
+                status["stage"] = "visual_embedding_ready"
+            status["progress"] = max(int(status.get("progress") or 0), 100)
+    write_json_atomic(status_path, status)
 
 
 def _write_failure_config(memory_config_path: Path, error: str) -> None:
-    config = read_json(memory_config_path, default={})
-    if not isinstance(config, dict):
-        config = {}
-    config["visual_embedding_ready"] = False
-    config["visual_embedding_error"] = error
-    config["visual_updated_at"] = utc_now_iso()
-    write_json(memory_config_path, config)
+    with session_memory_mutation_lock(memory_config_path.parent.parent):
+        config = read_json(memory_config_path, default={})
+        config.setdefault("visual_embedding_ready", False)
+        config["visual_embedding_error"] = error
+        config["visual_updated_at"] = utc_now_iso()
+        write_json_atomic(memory_config_path, config)
 
 
 def _write_visual_checkpoint(
@@ -112,7 +116,6 @@ def build_visual_embeddings(
         raise FileNotFoundError(f"Missing em2mem/memory_config.json for session {session_id}")
 
     visual_root = session_dir / "em2mem" / "visual"
-    items_path = visual_root / "visual_items.jsonl"
     mapping_path = visual_root / "visual_id_mapping.json"
     embeddings_path = visual_root / "visual_embeddings.pkl"
     faiss_path = visual_root / "visual.faiss"
@@ -134,7 +137,6 @@ def build_visual_embeddings(
         error = "No keyframes found in session_evidence.json"
         _write_failure_config(memory_config_path, error)
         raise RuntimeError(error)
-    write_visual_items(items_path, items)
 
     image_paths = []
     valid_items = []
@@ -156,16 +158,58 @@ def build_visual_embeddings(
         embeddings = np.asarray(embeddings, dtype="float32")
         if normalize:
             embeddings = l2_normalize(embeddings)
-        index_backend = save_visual_index(faiss_path, embeddings)
+        with session_memory_mutation_lock(session_dir):
+            current = read_json(memory_config_path)
+            if (current.get("visual_checkpoint_path") != config.get("visual_checkpoint_path")
+                    or current.get("latest_visual_ready_version") != config.get("latest_visual_ready_version")):
+                # An append or edit already published a newer index while we encoded.
+                return visual_root
+            previous = int(current.get("latest_visual_ready_version") or current.get("visual_version") or 0)
+            version = max(previous, int(config.get("memory_version") or previous + 1))
+            _store_visual_index(visual_root, current, valid_items, embeddings, runtime, normalize)
+            _publish_visual_version(session_dir, current, version)
     except Exception as exc:
         _write_failure_config(memory_config_path, str(exc))
         raise
+    if verbose:
+        print(f"visual index built: items={len(valid_items)} dim={embeddings.shape[1]} backend={current['visual_index_backend']}")
+    return visual_root
 
+
+def _store_visual_index(
+    visual_root: Path,
+    config: dict[str, Any],
+    items: list[dict[str, Any]],
+    embeddings: np.ndarray,
+    runtime: VLM2VecRuntime,
+    normalize: bool,
+    existing_items: list[dict[str, Any]] | None = None,
+) -> None:
+    """Write the visual component while holding the session mutation lock."""
+    session_dir = visual_root.parent.parent
+    items_path = visual_root / "visual_items.jsonl"
+    mapping_path = visual_root / "visual_id_mapping.json"
+    embeddings_path = visual_root / "visual_embeddings.pkl"
+    faiss_path = visual_root / "visual.faiss"
+    if existing_items:
+        with embeddings_path.open("rb") as f:
+            payload = pickle.load(f)
+        if payload.get("backend") != runtime.backend and "mock" in (payload.get("backend"), runtime.backend):
+            raise ValueError("Cannot mix mock and model embeddings; rebuild the visual index")
+        old_embeddings = np.asarray(payload["embeddings"], dtype="float32")
+        if old_embeddings.shape != (len(existing_items), embeddings.shape[1]):
+            raise ValueError("Visual index rows or dimensions changed; rebuild the visual index")
+        index_backend = append_visual_index(faiss_path, old_embeddings, embeddings)
+        items = existing_items + items
+        embeddings = np.concatenate([old_embeddings, embeddings], axis=0)
+    else:
+        index_backend = save_visual_index(faiss_path, embeddings)
+    write_visual_items(items_path, items)
     mapping = {
         "index_backend": index_backend,
-        "row_to_visual_id": {str(i): item["visual_id"] for i, item in enumerate(valid_items)},
-        "visual_id_to_row": {item["visual_id"]: i for i, item in enumerate(valid_items)},
-        "visual_id_to_item": {item["visual_id"]: item for item in valid_items},
+        "row_to_visual_id": {str(i): item["visual_id"] for i, item in enumerate(items)},
+        "visual_id_to_row": {item["visual_id"]: i for i, item in enumerate(items)},
+        "visual_id_to_item": {item["visual_id"]: item for item in items},
     }
     write_json(mapping_path, mapping)
 
@@ -174,23 +218,12 @@ def build_visual_embeddings(
         "backend": runtime.backend,
         "dim": int(embeddings.shape[1]),
         "normalized": bool(normalize),
-        "items": [{"visual_id": item["visual_id"], "embedding_index": i} for i, item in enumerate(valid_items)],
+        "items": [{"visual_id": item["visual_id"], "embedding_index": i} for i, item in enumerate(items)],
         "embeddings": embeddings,
     }
     with embeddings_path.open("wb") as f:
         pickle.dump(payload, f)
 
-    config = read_json(memory_config_path, default={})
-    if not isinstance(config, dict):
-        config = {}
-    visual_version = int(config.get("visual_version") or 0) + 1
-    checkpoint_path = _write_visual_checkpoint(
-        session_dir=session_dir,
-        visual_root=visual_root,
-        visual_version=visual_version,
-        index_backend=index_backend,
-        item_count=len(valid_items),
-    )
     config.update({
         "visual_embedding_ready": True,
         "visual_embedding_error": None,
@@ -202,27 +235,41 @@ def build_visual_embeddings(
         "visual_embedding_model": runtime.model_path,
         "visual_embedding_backend": runtime.backend,
         "visual_index_backend": index_backend,
-        "visual_checkpoint_path": checkpoint_path,
         "visual_embedding_dim": int(embeddings.shape[1]),
-        "visual_item_count": len(valid_items),
-        "visual_created_at": utc_now_iso(),
-        "visual_version": visual_version,
-        "latest_visual_ready_version": visual_version,
-        "visual_lagging": False,
-        "building_versions": {
-            **(config.get("building_versions") if isinstance(config.get("building_versions"), dict) else {}),
-            "visual": None,
-        },
+        "visual_item_count": len(items),
     })
-    write_json_atomic(memory_config_path, config)
-    merge_component_versions(
-        session_dir,
-        {"visual": {"version": visual_version, "ready": True, "lagging": False, "building_version": None}},
+    config.setdefault("visual_created_at", utc_now_iso())
+
+
+def _publish_visual_version(session_dir: Path, config: dict[str, Any], version: int) -> None:
+    """Merge only visual fields into the locked, current memory generation."""
+    fast = int(config.get("latest_fast_ready_version") or config.get("latest_ready_memory_version")
+               or config.get("memory_version") or 0)
+    behind = version < fast
+    readiness = dict(config.get("readiness") or {})
+    readiness["visual_ready"] = not behind
+    readiness["long_term_full_ready"] = bool(
+        not behind and readiness.get("graph_ready") and readiness.get("semantic_ready")
     )
-    _update_status_outputs(session_dir, visual_ready=True)
-    if verbose:
-        print(f"visual index built: items={len(valid_items)} dim={embeddings.shape[1]} backend={index_backend}")
-    return visual_root
+    config.update(
+        visual_checkpoint_path=_write_visual_checkpoint(
+            session_dir=session_dir, visual_root=session_dir / "em2mem" / "visual",
+            visual_version=version, index_backend=config["visual_index_backend"],
+            item_count=config["visual_item_count"],
+        ),
+        visual_updated_at=utc_now_iso(),
+        visual_version=version,
+        latest_visual_ready_version=version,
+        visual_lagging=behind,
+        lag={**(config.get("lag") or {}), "visual_lagging": behind, "visual_lag_versions": max(0, fast - version)},
+        readiness=readiness,
+        long_term_full_ready=readiness["long_term_full_ready"],
+        building_versions={**(config.get("building_versions") or {}), "visual": fast if behind else None},
+    )
+    write_json_atomic(session_dir / "em2mem" / "memory_config.json", config)
+    reconcile_component_versions(session_dir)
+    if not behind:
+        _update_status_outputs(session_dir, visual_ready=True)
 
 
 def append_visual_embeddings(
@@ -247,225 +294,97 @@ def append_visual_embeddings(
 
     visual_root = session_dir / "em2mem" / "visual"
     items_path = visual_root / "visual_items.jsonl"
-    mapping_path = visual_root / "visual_id_mapping.json"
-    embeddings_path = visual_root / "visual_embeddings.pkl"
-    faiss_path = visual_root / "visual.faiss"
     append_log_path = session_dir / "em2mem" / "incremental" / "visual" / "visual_append_log.jsonl"
-    memory_append_log_path = session_dir / "em2mem" / "incremental" / "memory_append_log.jsonl"
     visual_root.mkdir(parents=True, exist_ok=True)
     append_log_path.parent.mkdir(parents=True, exist_ok=True)
 
-    existing_items = read_visual_items(items_path)
-    existing_paths = {str(item.get("image_path")) for item in existing_items if item.get("image_path")}
+    with session_memory_mutation_lock(session_dir):
+        existing_paths = {item["image_path"] for item in read_visual_items(items_path)}
     wanted_paths = {str(p) for p in (keyframe_paths or []) if str(p).strip()}
     candidates = build_visual_items(session_dir=session_dir, evidence_path=evidence_path)
-    if wanted_paths:
-        candidates = [item for item in candidates if str(item.get("image_path")) in wanted_paths]
-    new_items = [item for item in candidates if str(item.get("image_path")) not in existing_paths]
+    new_items = [
+        item for item in candidates if item["image_path"] not in existing_paths
+        and (not wanted_paths or item["image_path"] in wanted_paths)
+    ]
+    valid_items = [item for item in new_items if (session_dir / item["image_path"]).is_file()]
+    if new_items and not valid_items:
+        raise RuntimeError("visual append found no existing new keyframe image files")
 
-    if not new_items:
-        visual_version = int(target_visual_version or config.get("latest_visual_ready_version") or config.get("visual_version") or 0)
-        lag = dict(config.get("lag") or {}) if isinstance(config.get("lag"), dict) else {}
-        lag["visual_lagging"] = False
-        lag["visual_lag_versions"] = 0
-        readiness = dict(config.get("readiness") or {}) if isinstance(config.get("readiness"), dict) else {}
-        readiness["visual_ready"] = bool(config.get("visual_embedding_ready"))
-        readiness["long_term_full_ready"] = bool(readiness.get("visual_ready") and readiness.get("graph_ready") and readiness.get("semantic_ready"))
-        config.update(
-            {
-                "visual_embedding_ready": bool(config.get("visual_embedding_ready")),
-                "visual_version": visual_version,
-                "latest_visual_ready_version": visual_version,
-                "visual_lagging": False,
-                "lag": lag,
-                "readiness": readiness,
-                "building_versions": {
-                    **(config.get("building_versions") if isinstance(config.get("building_versions"), dict) else {}),
-                    "visual": None,
-                },
-                "long_term_full_ready": bool(readiness.get("long_term_full_ready")),
-                "visual_updated_at": utc_now_iso(),
-            }
-        )
-        write_json_atomic(memory_config_path, config)
-        merge_component_versions(
-            session_dir,
-            {"visual": {"version": visual_version, "ready": bool(config.get("visual_embedding_ready")), "lagging": False, "building_version": None}},
-        )
-        import json
+    # Encoding can overlap newer memory appends. Do not hold the session lock
+    # during model inference or publish the config read before inference.
+    if valid_items:
+        runtime = get_global_vlm2vec_runtime(backend=backend, batch_size=batch_size, normalize=normalize)
+        image_paths = [str(session_dir / item["image_path"]) for item in valid_items]
+        embeddings = np.asarray(runtime.encode_images(image_paths), dtype="float32")
+        if normalize:
+            embeddings = l2_normalize(embeddings)
+
+    with session_memory_mutation_lock(session_dir):
+        config = read_json(memory_config_path, default={})
+        previous = int(config.get("latest_visual_ready_version") or config.get("visual_version") or 0)
+        # Another visual task may have committed some of the same images.
+        existing_items = read_visual_items(items_path)
+        indexed = {item["image_path"] for item in existing_items}
+        keep = [i for i, item in enumerate(valid_items) if item["image_path"] not in indexed]
+        target = int(target_visual_version or previous + bool(keep))
+        if target < previous:
+            # Deltas can arrive out of order. Merge missing frames only if they
+            # still belong to the active evidence, keeping the newer version.
+            if not keep or config.get("em2mem_update_mode") != "incremental_append":
+                return visual_root
+            active = {item["image_path"] for item in build_visual_items(session_dir, evidence_path=evidence_path)}
+            keep = [i for i in keep if valid_items[i]["image_path"] in active]
+            if not keep:
+                return visual_root
+        version = max(previous, target)
+        if keep:
+            _store_visual_index(visual_root, config, [valid_items[i] for i in keep],
+                                embeddings[keep], runtime, normalize, existing_items)
+        covered = bool(keep or (existing_items and config.get("visual_embedding_ready")
+                                and (not wanted_paths or wanted_paths <= indexed)))
+        if keep or (covered and version > previous):
+            _publish_visual_version(session_dir, config, version)
 
         with append_log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({
                 "session_id": session_id,
                 "episode_ids": episode_ids or [],
                 "target_visual_version": target_visual_version,
-                "status": "skipped_no_new_images",
-                "new_item_count": 0,
+                "status": "appended" if keep else "skipped_no_new_images",
+                "new_item_count": len(keep),
+                "total_item_count": len(existing_items) + len(keep),
                 "updated_at": utc_now_iso(),
             }, ensure_ascii=False) + "\n")
-        _append_memory_visual_ready(memory_append_log_path, session_dir, episode_ids or [], visual_version)
-        return visual_root
-
-    image_paths = []
-    valid_new_items = []
-    for item in new_items:
-        image_path = session_dir / str(item["image_path"])
-        if image_path.exists():
-            image_paths.append(str(image_path))
-            valid_new_items.append(item)
-        elif verbose:
-            print(f"skip missing image: {image_path}")
-    if not valid_new_items:
-        raise RuntimeError("visual append found no existing new keyframe image files")
-
-    runtime = get_global_vlm2vec_runtime(backend=backend, batch_size=batch_size, normalize=normalize)
-    new_embeddings = runtime.encode_images(image_paths)
-    new_embeddings = np.asarray(new_embeddings, dtype="float32")
-    if normalize:
-        new_embeddings = l2_normalize(new_embeddings)
-
-    old_embeddings = np.zeros((0, new_embeddings.shape[1]), dtype="float32")
-    old_payload: dict[str, Any] = {}
-    if embeddings_path.exists():
-        with embeddings_path.open("rb") as f:
-            old_payload = pickle.load(f)
-        old_embeddings = np.asarray(old_payload.get("embeddings"), dtype="float32")
-        if old_embeddings.ndim != 2 or old_embeddings.shape[1] != new_embeddings.shape[1]:
-            old_embeddings = np.zeros((0, new_embeddings.shape[1]), dtype="float32")
-
-    all_items = existing_items + valid_new_items
-    all_embeddings = np.concatenate([old_embeddings, new_embeddings], axis=0)
-    index_backend = append_visual_index(faiss_path, old_embeddings, new_embeddings)
-    write_visual_items(items_path, all_items)
-
-    mapping = {
-        "index_backend": index_backend,
-        "row_to_visual_id": {str(i): item["visual_id"] for i, item in enumerate(all_items)},
-        "visual_id_to_row": {item["visual_id"]: i for i, item in enumerate(all_items)},
-        "visual_id_to_item": {item["visual_id"]: item for item in all_items},
-    }
-    write_json(mapping_path, mapping)
-
-    payload = {
-        "model": runtime.model_path,
-        "backend": runtime.backend,
-        "dim": int(all_embeddings.shape[1]),
-        "normalized": bool(normalize),
-        "items": [{"visual_id": item["visual_id"], "embedding_index": i} for i, item in enumerate(all_items)],
-        "embeddings": all_embeddings,
-    }
-    with embeddings_path.open("wb") as f:
-        pickle.dump(payload, f)
-
-    visual_version = int(target_visual_version or (int(config.get("visual_version") or 0) + 1))
-    checkpoint_path = _write_visual_checkpoint(
-        session_dir=session_dir,
-        visual_root=visual_root,
-        visual_version=visual_version,
-        index_backend=index_backend,
-        item_count=len(all_items),
-    )
-    config.update(
-        {
-            "visual_embedding_ready": True,
-            "visual_embedding_error": None,
-            "visual_root": _relative(visual_root, session_dir),
-            "visual_items_path": _relative(items_path, session_dir),
-            "visual_id_mapping_path": _relative(mapping_path, session_dir),
-            "visual_embedding_path": _relative(embeddings_path, session_dir),
-            "visual_faiss_path": _relative(faiss_path, session_dir),
-            "visual_embedding_model": runtime.model_path,
-            "visual_embedding_backend": runtime.backend,
-            "visual_index_backend": index_backend,
-            "visual_checkpoint_path": checkpoint_path,
-            "visual_embedding_dim": int(all_embeddings.shape[1]),
-            "visual_item_count": len(all_items),
-            "visual_updated_at": utc_now_iso(),
-            "visual_version": visual_version,
-            "latest_visual_ready_version": visual_version,
-            "visual_lagging": False,
-            "lag": {
-                **(config.get("lag") if isinstance(config.get("lag"), dict) else {}),
-                "visual_lagging": False,
-                "visual_lag_versions": 0,
-            },
-            "readiness": {
-                **(config.get("readiness") if isinstance(config.get("readiness"), dict) else {}),
-                "visual_ready": True,
-                "long_term_full_ready": bool(
-                    (config.get("readiness") if isinstance(config.get("readiness"), dict) else {}).get("graph_ready", True)
-                    and (config.get("readiness") if isinstance(config.get("readiness"), dict) else {}).get("semantic_ready", True)
-                ),
-            },
-            "building_versions": {
-                **(config.get("building_versions") if isinstance(config.get("building_versions"), dict) else {}),
-                "visual": None,
-            },
-        }
-    )
-    write_json_atomic(memory_config_path, config)
-    merge_component_versions(
-        session_dir,
-        {"visual": {"version": visual_version, "ready": True, "lagging": False, "building_version": None}},
-    )
-    reconcile_component_versions(session_dir)
-    _update_status_outputs(session_dir, visual_ready=True)
-    import json
-
-    with append_log_path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps({
-            "session_id": session_id,
-            "episode_ids": episode_ids or [],
-            "target_visual_version": target_visual_version,
-            "status": "appended",
-            "new_item_count": len(valid_new_items),
-            "total_item_count": len(all_items),
-            "updated_at": utc_now_iso(),
-        }, ensure_ascii=False) + "\n")
-    _append_memory_visual_ready(memory_append_log_path, session_dir, episode_ids or [], visual_version)
+        if covered:
+            _append_memory_visual_ready(session_dir, episode_ids or [], target)
     if verbose:
-        print(f"visual append done: new_items={len(valid_new_items)} total={len(all_items)} version={visual_version}")
+        print(f"visual append done: new_items={len(keep)} total={len(existing_items) + len(keep)} version={version}")
     return visual_root
 
 
-def _append_memory_visual_ready(path: Path, session_dir: Path, episode_ids: list[str], visual_version: int) -> None:
+def _append_memory_visual_ready(session_dir: Path, episode_ids: list[str], visual_version: int) -> None:
     if not episode_ids:
         return
-    episodes_path = session_dir / "em2mem" / "mst_episodic" / "mst_30sec_episodes.json"
-    episodes = read_json(episodes_path, default=[])
-    if isinstance(episodes, dict):
-        episodes = episodes.get("episodes") or []
-    by_id = {str(ep.get("episode_id")): ep for ep in episodes if isinstance(ep, dict)}
-    path.parent.mkdir(parents=True, exist_ok=True)
-    import json
-
-    with path.open("a", encoding="utf-8") as f:
+    root = session_dir / "em2mem" / "incremental"
+    log = MemoryAppendLog(root / "memory_append_log.jsonl")
+    latest = log.latest_by_episode()
+    with log.path.open("a", encoding="utf-8") as f:
         for episode_id in episode_ids:
-            ep = by_id.get(str(episode_id), {})
-            f.write(json.dumps({
-                "append_id": f"append_{episode_id}",
-                "session_id": session_dir.name,
-                "episode_id": episode_id,
-                "segment_id": ep.get("segment_id"),
-                "start_time": ep.get("start_time"),
-                "end_time": ep.get("end_time"),
-                "source": "visual_append",
-                "source_micro_event_ids": ep.get("source_micro_event_ids") or [],
-                "status": "fully_ready",
-                "fast_memory_version": visual_version,
-                "semantic_memory_version": visual_version,
-                "graph_version": visual_version,
-                "visual_version": visual_version,
-                "created_at": ep.get("created_at") or utc_now_iso(),
-                "updated_at": utc_now_iso(),
-                "error": None,
-            }, ensure_ascii=False) + "\n")
-    try:
-        from online_memory_incremental.append_log import MemoryAppendLog
-
-        MemoryAppendLog(path).write_state(session_dir / "em2mem" / "incremental" / "append_state.json", session_dir.name)
-    except Exception:
-        pass
+            entry = latest.get(str(episode_id), {})
+            fast_version = int(entry.get("fast_memory_version") or 0)
+            if entry.get("status") not in READY_STATUSES or fast_version > visual_version:
+                continue
+            if int(entry.get("visual_version") or 0) >= visual_version:
+                continue
+            # Only the memory worker can certify graph and semantic completion.
+            # Keep its version, error and pending state available to repair.
+            updated = {**entry, "visual_version": visual_version, "updated_at": utc_now_iso()}
+            if (entry["status"] == "appended_fast" and fast_version
+                    and int(entry.get("graph_version") or 0) >= fast_version
+                    and int(entry.get("semantic_memory_version") or 0) >= fast_version):
+                updated["status"] = "fully_ready"
+            f.write(json.dumps(updated, ensure_ascii=False) + "\n")
+    log.write_state(root / "append_state.json", session_dir.name)
 
 
 def parse_args() -> argparse.Namespace:
