@@ -2,7 +2,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from online_query.query_cache import SessionEngineCache
+from harnesses.em2mem_online.query.query_cache import SessionEngineCache
 
 
 class _FakeEngine:

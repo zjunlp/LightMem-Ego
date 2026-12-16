@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 import uuid
+from pathlib import Path
+from registries.model_access import resolve_credentials
 
 from ingress.session_router import SessionRouter
 from registries.compatibility import CompatibilityValidator
@@ -16,6 +18,14 @@ from storage.session_store import SessionStore
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def contains_secrets(value):
+    if isinstance(value, list):
+        return any(map(contains_secrets, value))
+    return isinstance(value, dict) and any(
+        str(k).lower().replace("_", "") in {"apikey", "authorization", "password", "token", "secret"}
+        or contains_secrets(v) for k, v in value.items())
 
 
 class SessionValidationError(ValueError):
@@ -43,6 +53,8 @@ class SessionService:
         device_service: DeviceService,
         event_service: EventService,
         profiles: dict[str, dict[str, Any]],
+        media_root: Path,
+        default_profile: str = "",
     ) -> None:
         self.session_store = session_store
         self.event_store = event_store
@@ -53,6 +65,8 @@ class SessionService:
         self.device_service = device_service
         self.event_service = event_service
         self.profiles = profiles
+        self.defaults = profiles.get(default_profile, {})
+        self.media_root = media_root
 
     def list_profiles(self) -> list[dict[str, Any]]:
         return list(self.profiles.values())
@@ -77,16 +91,24 @@ class SessionService:
             raise SessionValidationError([f"Unknown profile '{profile_id}'."])
 
         source_cfg = (profile or {}).get("source") or {}
-        resolved_harness = harness_id or (profile or {}).get("harness") or "streamharness"
-        resolved_model = model_id or (profile or {}).get("model") or "gpt-4o-mini"
-        resolved_transport = transport_id or source_cfg.get("transport") or "http_frame_audio"
-        resolved_device_type = device_type or source_cfg.get("device") or "browser"
-        resolved_capture = dict((profile or {}).get("capture") or {"target_fps": 1, "resolution": [1280, 720]})
+        defaults = self.defaults.get("source", {})
+        resolved_harness = harness_id or (profile or {}).get("harness") or self.defaults.get("harness", "em2mem_online")
+        descriptor = self.harness_service.registry.get_capabilities(resolved_harness)
+        resolved_model = model_id or (profile or {}).get("model") or (
+            descriptor.default_model if descriptor else ""
+        )
+        resolved_transport = transport_id or source_cfg.get("transport") or defaults.get("transport", "http_frame_audio")
+        resolved_device_type = device_type or source_cfg.get("device") or defaults.get("device", "browser")
+        resolved_capture = dict((profile or {}).get("capture") or self.defaults.get("capture", {}))
         if capture:
             resolved_capture.update(capture)
-        resolved_runtime = dict((profile or {}).get("runtime") or {})
+        resolved_runtime = self.harness_service.registry.runtime_defaults(resolved_harness)
+        resolved_runtime.update((profile or {}).get("runtime") or {})
         if runtime:
             resolved_runtime.update(runtime)
+
+        if contains_secrets(resolved_runtime) or contains_secrets(resolved_capture):
+            raise SessionValidationError(["Use the dedicated api_key field for credentials."])
 
         report = self.compatibility.validate(
             harness_id=resolved_harness,
@@ -99,30 +121,36 @@ class SessionService:
             raise SessionValidationError(report.errors, report.warnings)
 
         model_desc = self.model_registry.get(resolved_model)
+        caps = descriptor
+        if resolved_runtime.get("memory") and not caps.supports_memory_read:
+            raise SessionValidationError(["This harness has no memory store."])
+        credentials = resolve_credentials(model_desc, api_key, base_url)
+        transport = self.compatibility.sources.get_transport(resolved_transport)
         session_id = f"sess_{resolved_harness[:4]}_{uuid.uuid4().hex[:10]}"
         frozen_config: dict[str, Any] = {
             "session_id": session_id,
             "profile_id": profile_id,
             "harness_id": resolved_harness,
             "model_id": resolved_model,
-            "model_provider": model_desc.provider if model_desc else "openai_compatible",
+            "model_provider": model_desc.provider,
+            "model_revision": model_desc.metadata.get("revision", resolved_model),
+            "harness_version": caps.version,
+            "protocol_version": "1.0",
+            "max_images": model_desc.max_images_per_call,
             "transport_id": resolved_transport,
             "device_type": resolved_device_type,
             "capture": resolved_capture,
             "runtime": resolved_runtime,
         }
         # Runtime-only credentials (never persisted into SQLite frozen_config_json)
-        harness_init_config = dict(frozen_config)
-        if api_key:
-            harness_init_config["api_key"] = api_key
-        if base_url:
-            harness_init_config["base_url"] = base_url
+        harness_init_config = dict(frozen_config, **credentials, sessions_root=self.media_root,
+                                   modalities=model_desc.modalities)
 
         harness_started = False
         try:
             harness = await self.harness_service.start_instance(session_id, resolved_harness, harness_init_config)
             harness_started = True
-            self.session_router.bind(session_id, harness)
+            self.session_router.bind(session_id, harness, transport.modalities)
             caps = harness.capabilities().to_dict()
             record = {
                 "session_id": session_id,
@@ -150,6 +178,8 @@ class SessionService:
             self.session_router.unbind(session_id)
             if harness_started:
                 await self.harness_service.stop_instance(session_id)
+            self.session_store.delete(session_id)
+            self.event_store.delete_session_events(session_id)
             raise
 
     def list_sessions(self, *, limit: int = 100) -> list[dict[str, Any]]:
@@ -173,8 +203,13 @@ class SessionService:
         if not sess:
             return None
         self.session_router.unbind(session_id)
-        await self.harness_service.stop_instance(session_id)
-        self.event_service.close_session_subscribers(session_id)
+        try:
+            await self.harness_service.stop_instance(session_id)
+        except Exception:
+            self.session_store.update_status(session_id, "error", stopped_at=_utc_now())
+            raise
+        finally:
+            self.event_service.close_session_subscribers(session_id)
         stopped_at = _utc_now()
         self.session_store.update_status(session_id, "stopped", stopped_at=stopped_at)
         sess["status"] = "stopped"

@@ -2,7 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from online_preprocess.task_queue import claim_mst_refine_task, enqueue_mst_refine_task
+from harnesses.em2mem_online.preprocess.task_queue import claim_mst_refine_task, enqueue_mst_refine_task
 
 
 def test_concurrent_enqueue_reuses_one_refine_task() -> None:

@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from online_llm_config import local_cache_namespace, local_chat_request_kwargs, merge_local_chat_request_kwargs
+from harnesses.em2mem_online.reasoning.llm_config import local_cache_namespace, local_chat_request_kwargs, merge_local_chat_request_kwargs
 
 
 def test_remote_profile_does_not_add_qwen_parameters(monkeypatch) -> None:

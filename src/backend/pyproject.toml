@@ -23,6 +23,8 @@ dependencies = [
   "tenacity==9.1.4",
   "requests==2.34.2",
   "httpx==0.28.1",
+  "websockets>=15,<18",
+  "PyYAML>=6,<7",
   "filelock==3.29.1",
   "packaging==26.2",
   "networkx==3.4.2",

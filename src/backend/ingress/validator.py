@@ -30,6 +30,14 @@ class ObservationValidator:
             raise ObservationValidationError("sequence_id must be >= 0.")
         if obs.source_timestamp_ns < 0:
             raise ObservationValidationError("source_timestamp_ns must be >= 0.")
+        if obs.modality == "text" and not (obs.payload_text or "").strip():
+            raise ObservationValidationError("Non-empty text required.")
+        if len(obs.payload_text or "") > 65536:
+            raise ObservationValidationError("Text too long.")
+        if obs.modality in ("image", "audio", "video") and not obs.payload_bytes:
+            raise ObservationValidationError("Media bytes required.")
+        if not obs.encoding.isascii() or not obs.encoding.replace("-", "").isalnum() or len(obs.encoding) > 20:
+            raise ObservationValidationError("Invalid encoding.")
         if obs.payload_bytes is not None:
             limit = self.max_audio_bytes if obs.modality == "audio" else self.max_frame_bytes
             if len(obs.payload_bytes) > limit:

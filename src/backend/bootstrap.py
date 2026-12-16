@@ -2,14 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
-from harnesses import (
-    create_em2mem_adapter,
-    create_streamharness_adapter,
-    get_em2mem_capabilities,
-    get_streamharness_capabilities,
-)
+from registries.builtins import build_harness_registry
 from ingress import IngressGateway, IngressMetrics, ObservationValidator, SessionRouter
 from registries import CompatibilityValidator, HarnessRegistry, ModelRegistry, SourceRegistry
 from services import (
@@ -64,19 +58,9 @@ def build_platform_container(*, repo_root: Path | None = None, db_path: Path | N
     event_store = EventStore(db)
     media_store = MediaStore(settings.media_root)
 
-    harness_registry = HarnessRegistry()
-    harness_registry.register(get_em2mem_capabilities(), create_em2mem_adapter)
-    harness_registry.register(get_streamharness_capabilities(), create_streamharness_adapter)
-
+    harness_registry = build_harness_registry(settings)
     model_registry = ModelRegistry()
-    models_yaml = settings.load_yaml_dir("models")
-    all_models: list[dict[str, Any]] = []
-    for cfg in models_yaml.values():
-        if isinstance(cfg.get("models"), list):
-            all_models.extend(cfg["models"])
-        elif cfg.get("id"):
-            all_models.append(cfg)
-    model_registry.load_from_dicts(all_models)
+    model_registry.load_catalog(settings.load_yaml_dir("models").values())
 
     source_registry = SourceRegistry()
     source_registry.load_devices(settings.load_yaml_dir("devices"))
@@ -105,7 +89,9 @@ def build_platform_container(*, repo_root: Path | None = None, db_path: Path | N
         session_router=session_router,
         device_service=device_service,
         event_service=event_service,
-        profiles=profiles,
+        default_profile=settings.default_profile,
+        profiles={key: cfg for key, cfg in profiles.items() if harness_registry.has(cfg.get("harness"))},
+        media_root=settings.media_root,
     )
     interaction_service = InteractionService(harness_service)
     memory_service = MemoryService(harness_service)

@@ -16,7 +16,7 @@ Now demo routes are auto-registered when the normal API starts:
 bash scripts/start_api.sh
 ```
 
-If the `demo/` directory exists and `EM2MEM_ENABLE_DEMO_ROUTES` is not disabled, `api_server:app` now exposes:
+If the `demo/` directory exists and `EM2MEM_ENABLE_DEMO_ROUTES` is not disabled, `api.em2mem:app` now exposes:
 
 ```http
 POST /demo/upload
@@ -43,7 +43,7 @@ The most likely cause was a backend/frontend mismatch:
 
 - Frontend selected demo mode.
 - Backend was started with `scripts/start_api.sh`.
-- Old `api_server:app` did not expose `/demo/*`.
+- Old `api.em2mem:app` did not expose `/demo/*`.
 - Demo upload/tick state was not correctly available.
 - The streaming ask request ended before the expected SSE `done` event.
 

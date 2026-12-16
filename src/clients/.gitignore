@@ -1,0 +1,13 @@
+# Dependencies and build outputs
+web/node_modules/
+web/dist/
+
+# Local environment files
+web/.env
+web/.env.*
+
+# Logs and editor state
+*.log
+.DS_Store
+.idea/
+.vscode/

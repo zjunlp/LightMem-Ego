@@ -12,10 +12,16 @@ class HarnessRegistry:
     """Static registry mapping harness_id -> capabilities + factory. Rejects arbitrary class paths."""
 
     def __init__(self) -> None:
+        self._defaults: dict[str, dict[str, Any]] = {}
         self._entries: dict[str, tuple[HarnessCapabilities, HarnessFactory]] = {}
 
-    def register(self, capabilities: HarnessCapabilities, factory: HarnessFactory) -> None:
+    def register(self, capabilities: HarnessCapabilities, factory: HarnessFactory, *,
+                 runtime_defaults: dict[str, Any] | None = None) -> None:
+        self._defaults[capabilities.id] = dict(runtime_defaults or {})
         self._entries[capabilities.id] = (capabilities, factory)
+
+    def runtime_defaults(self, harness_id: str) -> dict[str, Any]:
+        return dict(self._defaults.get(harness_id, {}))
 
     def get_capabilities(self, harness_id: str) -> HarnessCapabilities | None:
         entry = self._entries.get(harness_id)

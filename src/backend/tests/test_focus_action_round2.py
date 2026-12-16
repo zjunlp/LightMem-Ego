@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_query.coreference_resolver import CoreferenceResolver
-from online_query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
 
 
 def turn(name, answer, second):

@@ -9,11 +9,11 @@ import cv2
 import numpy as np
 import pytest
 
-from online_current.mcur_selector import MCurFrameSelector
-from online_current.mcur_store import MCurStore
-from online_pipeline.realtime_ingest import ingest_frame
-from online_preprocess.io_utils import write_json_atomic
-from online_query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.memory.current.mcur_selector import MCurFrameSelector
+from harnesses.em2mem_online.memory.current.mcur_store import MCurStore
+from harnesses.em2mem_online.streaming.pipeline.realtime_ingest import ingest_frame
+from harnesses.em2mem_online.preprocess.io_utils import write_json_atomic
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
 
 
 def png(color):
@@ -115,8 +115,8 @@ def test_frame_update_does_not_erase_interleaved_asr(tmp_path):
 
 
 def test_preview_cleanup_preserves_memory_evidence(tmp_path, monkeypatch):
-    from online_pipeline.frame_stream import FrameStreamStore, sha256_path
-    from online_short_term.frame_stream_event_builder import FrameStreamMicroEventBuilder
+    from harnesses.em2mem_online.streaming.pipeline.frame_stream import FrameStreamStore, sha256_path
+    from harnesses.em2mem_online.memory.short_term.frame_stream_event_builder import FrameStreamMicroEventBuilder
 
     monkeypatch.setenv('EM2MEM_FRAME_STREAM_PREVIEW_HISTORY', '1')
     monkeypatch.setenv('EM2MEM_FRAME_STREAM_MEMORY_HISTORY', '2')

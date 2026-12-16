@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PYTHON_WORKER_RE='(^|[[:space:]/])python([0-9.]*)?[[:space:]]+([^[:space:]]+[[:space:]]+)*online_(worker|asr_worker|stream_worker|live_ingest_worker|evidence_worker|mst_refine_worker|mst_consolidation_worker|visual_worker|memory_worker|query_worker|rokid_day_merge_worker)\.py([[:space:]]|$)'
+PYTHON_WORKER_RE='(^|[[:space:]/])python([0-9.]*)?[[:space:]]+([^[:space:]]+[[:space:]]+)*harnesses\.em2mem_online\.workers\.(worker|asr_worker|stream_worker|live_ingest_worker|evidence_worker|mst_refine_worker|mst_consolidation_worker|visual_worker|memory_worker|query_worker|rokid_day_merge_worker)([[:space:]]|$)'
 WORKER_WRAPPER_RE='(^|[[:space:]/])(bash|sh)[[:space:]]+([^[:space:]]+[[:space:]]+)*scripts/(start_online_worker|start_online_asr_worker|start_online_stream_worker|start_online_live_ingest_worker|start_online_evidence_worker|start_online_mst_refine_worker|start_online_mst_consolidation_worker|start_online_visual_worker|start_online_memory_worker|start_online_query_worker)\.sh([[:space:]]|$)'
-UVICORN_RE='(^|[[:space:]/])python([0-9.]*)?[[:space:]]+-m[[:space:]]+uvicorn[[:space:]]+api_server:app([[:space:]]|$)|(^|[[:space:]/])uvicorn[[:space:]]+api_server:app([[:space:]]|$)'
+UVICORN_RE='(^|[[:space:]/])python([0-9.]*)?[[:space:]]+-m[[:space:]]+uvicorn[[:space:]]+(api\.em2mem|main):app([[:space:]]|$)|(^|[[:space:]/])uvicorn[[:space:]]+(api\.em2mem|main):app([[:space:]]|$)'
 API_WRAPPER_RE='(^|[[:space:]/])(bash|sh)[[:space:]]+([^[:space:]]+[[:space:]]+)*scripts/start_api\.sh([[:space:]]|$)'
 WORKER_PATTERN="${PYTHON_WORKER_RE}|${WORKER_WRAPPER_RE}"
 API_PATTERN="${UVICORN_RE}|${API_WRAPPER_RE}"
-PROTECTED_PATTERN='scripts/start_online_vlm2vec_embedding_server.sh|online_vlm2vec_embedding_server.py|scripts/start_online_qwen3_embedding_server.sh|online_qwen3_embedding_server.py|scripts/start_local_qwen35_server.sh|vllm serve.*Qwen3.5-9B'
+PROTECTED_PATTERN='scripts/start_online_vlm2vec_embedding_server.sh|harnesses/em2mem_online/workers/vlm2vec_embedding_server.py|scripts/start_online_qwen3_embedding_server.sh|harnesses/em2mem_online/workers/qwen3_embedding_server.py|scripts/start_local_qwen35_server.sh|vllm serve.*Qwen3.5-9B'
 TIMEOUT_SECONDS=8
 DRY_RUN=0
 FORCE=0
@@ -20,14 +20,14 @@ usage() {
   cat <<'EOF'
 Usage: scripts/stop_server_and_workers.sh [--dry-run] [--force] [--timeout SECONDS] [--keep-api] [--no-start]
 
-Stops all online workers and, by default, the main api_server process. It then starts
+Stops all online workers and, by default, the main API process. It then starts
 scripts/start_online_all_workers.sh and, unless --keep-api is set, scripts/start_api.sh.
 The VLM2Vec and Qwen3 embedding APIs are protected and are not stopped by this script.
 
 Options:
   --dry-run          Show matching processes without stopping them.
   --force           Send SIGKILL to processes that do not exit after timeout.
-  --keep-api        Keep the main api_server process running and restart workers only.
+  --keep-api        Keep the main API process running and restart workers only.
   --no-start         Stop matching processes without starting services again.
   --timeout SECONDS Wait this many seconds after normal kill before checking.
   -h, --help        Show this help.
@@ -95,6 +95,14 @@ is_target_pid() {
   local cmdline
   cmdline="$(ps -o command= -p "$pid" 2>/dev/null || true)"
   [[ -n "$cmdline" ]] || return 1
+  # Several checkouts can run on one host. Only manage this checkout's processes.
+  if [[ -d "/proc/$pid" && ! "/proc/$pid/cwd" -ef "$ROOT_DIR" ]]; then
+    return 1
+  fi
+  if [[ "$cmdline" == *"uvicorn main:app"* ]]; then
+    [[ "$RESTART_API" == "1" && "$pid" == "$(cat "$ROOT_DIR/runtime/api/server.pid" 2>/dev/null)" ]]
+    return
+  fi
   if [[ "$cmdline" =~ $PYTHON_WORKER_RE || "$cmdline" =~ $WORKER_WRAPPER_RE ]]; then
     return 0
   fi
@@ -171,7 +179,9 @@ collect_target_pids() {
     done
   fi
 
-  for runtime_path in "$ROOT_DIR"/runtime/workers/*.json; do
+  local data_root
+  data_root="$(dirname "${LIGHTMEM_MEDIA_ROOT:-$ROOT_DIR/runtime/online_sessions}")"
+  for runtime_path in "$data_root"/runtime/workers/*.json; do
     [[ -f "$runtime_path" ]] || continue
     if is_protected_runtime_path "$runtime_path"; then
       continue

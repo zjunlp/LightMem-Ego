@@ -43,9 +43,13 @@ class EmbeddingModel:
         self._query_vectors_limit = 128
         
         # Initialize models lazily
+        self._text_model_lock = threading.Lock()
         self._text_model = None
         self._vis_model = None
         self.text_backend = os.getenv("EM2MEM_TEXT_EMBED_BACKEND", "local").strip().lower()
+        if self.text_backend == "openai":
+            self.remote_url = os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
+            text_model_name = text_model_name or os.getenv("EM2MEM_TEXT_EMBED_MODEL") or "text-embedding-3-small"
         self.text_model_name = text_model_name or _resolve_default_model_path(
             env_name="EM2MEM_TEXT_EMBED_MODEL",
             relative_parts=["models", "Qwen3-Embedding-4B"],
@@ -64,19 +68,29 @@ class EmbeddingModel:
     @property
     def text_model(self):
         """Lazy loading of text model"""
-        if self._text_model is None:
-            if self.text_backend == "remote":
-                from .remote_text_embedding import RemoteTextEmbeddingModel as TextEmbeddingModel
-            elif self.text_backend in {"", "local", "qwen3"}:
-                from .qwen3_embedding import Qwen3EmbeddingModel as TextEmbeddingModel
-            else:
-                raise ValueError(f"Unsupported text embedding backend: {self.text_backend}")
-            self._text_model = TextEmbeddingModel(
-                model_name=self.text_model_name,
-                device=self.device
-            )
-        return self._text_model
-    
+        with self._text_model_lock:
+            if self._text_model is None:
+                if self.text_backend == "openai":
+                    from .openai_embedding import OpenAITextEmbeddingModel as TextEmbeddingModel
+                elif self.text_backend == "remote":
+                    from .remote_text_embedding import RemoteTextEmbeddingModel as TextEmbeddingModel
+                elif self.text_backend in {"", "local", "qwen3"}:
+                    from .qwen3_embedding import Qwen3EmbeddingModel as TextEmbeddingModel
+                else:
+                    raise ValueError(f"Unsupported text embedding backend: {self.text_backend}")
+                self._text_model = TextEmbeddingModel(
+                    model_name=self.text_model_name,
+                    device=self.device
+                )
+            return self._text_model
+
+    def close(self):
+        """Release an owned hosted connection pool. Allow reuse after eviction."""
+        with self._text_model_lock:
+            if self.text_backend == "openai" and self._text_model is not None:
+                self._text_model.close()
+                self._text_model = None
+
     @property
     def vis_model(self):
         """Lazy loading of visual model"""
@@ -110,23 +124,34 @@ class EmbeddingModel:
         Memory snapshots do not affect a text vector. Model/endpoint/normalization
         identity does; callers receive copies so normalization cannot leak.
         """
+        return self.encode_queries([query])
+
+    def encode_queries(self, queries: List[str]) -> np.ndarray:
+        """Batch misses under the same bounded, identity-scoped vector cache."""
         from .cache_identity import embedding_cache_identity
 
-        key = (json.dumps(embedding_cache_identity(self), sort_keys=True), query)
+        identity = json.dumps(embedding_cache_identity(self), sort_keys=True)
+        keys = [(identity, text) for text in queries]
         with self._query_vectors_lock:
-            cached = self._query_vectors.get(key)
-            if cached is not None:
+            rows = {key: self._query_vectors[key] for key in keys if key in self._query_vectors}
+            missing = list(dict.fromkeys(key for key in keys if key not in rows))
+            if missing:
+                texts = [key[1] for key in missing]
+                vectors = np.asarray(self.encode_text(texts[0] if len(texts) == 1 else texts,
+                                                      batch_size=len(texts)), dtype=np.float32)
+                if vectors.ndim == 1:
+                    vectors = vectors[None, :]
+                if (vectors.ndim != 2 or vectors.shape[0] != len(texts)
+                        or not vectors.shape[1] or not np.isfinite(vectors).all()):
+                    raise ValueError("Invalid query embedding response")
+                rows.update(zip(missing, vectors))
+            result = np.stack([rows[key] for key in keys])
+            for key in keys:
+                self._query_vectors[key] = rows[key]
                 self._query_vectors.move_to_end(key)
-                return cached.copy()
-            encoded = np.asarray(self.encode_text(query, batch_size=1), dtype=np.float32)
-            if encoded.ndim == 1:
-                encoded = encoded[None, :]
-            if encoded.ndim != 2 or encoded.shape[0] != 1 or not encoded.shape[1] or not np.isfinite(encoded).all():
-                raise ValueError("Invalid query embedding response")
-            self._query_vectors[key] = encoded.copy()
             while len(self._query_vectors) > self._query_vectors_limit:
                 self._query_vectors.popitem(last=False)
-            return encoded.copy()
+            return result
 
     def encode_vis_query(self, texts: Union[str, List[str]], **kwargs) -> np.ndarray:
         """Encode visual query using VLM2VecV2 model"""

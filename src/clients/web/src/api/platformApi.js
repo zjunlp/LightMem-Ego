@@ -1,36 +1,16 @@
 const DEFAULT_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
-const API_BASE_STORAGE_KEY = 'lightmem-ego.api-base-url.v1'
 
 export function getRuntimeApiBaseUrl() {
-  try {
-    const stored = window.localStorage.getItem(API_BASE_STORAGE_KEY)
-    if (stored && stored.trim()) {
-      return stored.trim().replace(/\/+$/, '')
-    }
-  } catch {
-    // Ignore storage access errors in private browsing or jsdom.
-  }
   return String(DEFAULT_API_BASE_URL).replace(/\/+$/, '')
-}
-
-export function setRuntimeApiBaseUrl(url) {
-  const cleaned = String(url || '').trim().replace(/\/+$/, '')
-  try {
-    if (!cleaned || cleaned === String(DEFAULT_API_BASE_URL).replace(/\/+$/, '')) {
-      window.localStorage.removeItem(API_BASE_STORAGE_KEY)
-    } else {
-      window.localStorage.setItem(API_BASE_STORAGE_KEY, cleaned)
-    }
-  } catch {
-    // Ignore storage access errors.
-  }
-  return getRuntimeApiBaseUrl()
 }
 
 export function buildPlatformUrl(path, baseUrl) {
   const base = (baseUrl || getRuntimeApiBaseUrl()).replace(/\/+$/, '')
   const suffix = String(path || '').startsWith('/') ? path : `/${path}`
-  return `${base}${suffix}`
+  // Only the public build uses the isolated HTTPS visitor namespace.
+  const visitor = import.meta.env.VITE_PUBLIC_PLAYGROUND === '1' && base === '/api'
+    && /^\/v2\/sessions(?:[/?]|$)/.test(suffix)
+  return `${base}${visitor ? '/play' : ''}${suffix}`
 }
 
 async function requestJson(path, options = {}) {
@@ -55,7 +35,7 @@ async function requestJson(path, options = {}) {
   if (!response.ok) {
     const detail = data?.detail
     const msg =
-      (typeof detail === 'object' ? detail?.message : detail)
+      (typeof detail === 'object' ? detail?.message || detail?.reason : detail)
       || data?.message
       || `${response.status} ${response.statusText}`
     const err = new Error(msg)
@@ -196,4 +176,28 @@ export async function listDevices(options = {}) {
 
 export async function registerDevice(payload, options = {}) {
   return requestJson('/v2/devices/register', { ...options, method: 'POST', body: payload })
+}
+
+export async function ingestAudioObservation(sessionId, file, sequenceId, signal) {
+  const form = new FormData()
+  form.append('audio', file, file.name)
+  form.append('sequence_id', String(sequenceId))
+  const response = await fetch(buildPlatformUrl(`/v2/sessions/${encodeURIComponent(sessionId)}/audio`), {
+    method: 'POST', body: form, signal
+  })
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.detail?.reason || data.detail || response.statusText)
+  return data
+}
+
+export async function ingestVideoChunk(sessionId, file, sequenceId) {
+  const form = new FormData()
+  form.append('video', file)
+  form.append('sequence_id', String(sequenceId))
+  const response = await fetch(buildPlatformUrl(`/v2/sessions/${encodeURIComponent(sessionId)}/chunks`), {
+    method: 'POST', body: form
+  })
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.detail?.reason || data.detail || response.statusText)
+  return data
 }

@@ -64,4 +64,4 @@ then
   exit 0
 fi
 
-exec python online_qwen3_embedding_server.py "$@"
+exec python -m harnesses.em2mem_online.workers.qwen3_embedding_server "$@"

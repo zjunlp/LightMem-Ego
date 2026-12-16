@@ -4,8 +4,26 @@ app:
   default_profile: ego_memory
   storage:
     db_path: runtime/platform_state.sqlite3
-    media_root: online_sessions
+    media_root: runtime/online_sessions
   ingress:
     max_frame_bytes: 8388608
     max_audio_bytes: 8388608
     default_queue_capacity: 64
+  cors_origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+    - http://localhost:4173
+    - http://127.0.0.1:4173
+    - https://lightmem-ego.zjukg.cn
+  platform_extra_origins:
+    - http://localhost:8080
+  playground:
+    hosted_models: [gpt-4o-mini, gpt-4.1-mini, qwen3-vl-plus, qwen3.5-27b, qwen3.5-flash, glm-4.6v, Qwen3-VL-8B-Instruct, gemini-3.1-flash-live-preview, gemini-3.8-live, gemini-4-live]
+    excluded_models:
+      streamharness: [gpt-4o-mini, gpt-4.1-mini]
+      streamharness_auto: [gpt-4o-mini, gpt-4.1-mini]
+    max_sessions: 24
+    sessions_per_browser: 3
+    idle_seconds: 1800
+    queries_per_minute: [12, 60]
+    observations_per_minute: [330, 1200]

@@ -31,7 +31,7 @@ class StreamHarnessAdapter:
             version=str(raw.get("version", "0.1.0")),
             description="Standalone streaming proactive multimodal Agent Harness runtime.",
             modalities=tuple(raw.get("modalities") or ("text", "image", "audio")),
-            supported_transports=("http_frame_audio", "file_replay", "text_events", "webrtc_whip"),
+            supported_transports=("http_frame_audio", "text_events"),
             supports_proactive=bool(raw.get("supports_proactive", True)),
             supports_tasks=bool(raw.get("supports_tasks", True)),
             supports_memory_read=bool(raw.get("supports_memory_read", True)),
@@ -82,7 +82,7 @@ class StreamHarnessAdapter:
         return await self.agent.evaluate_proactive(hint=hint)
 
     async def events(self) -> AsyncIterator[AgentEvent]:
-        async for evt in self.agent.events(replay_recent=0):
+        async for evt in self.agent.events(replay_recent=1):
             yield map_event(evt)
 
     async def stop(self) -> None:

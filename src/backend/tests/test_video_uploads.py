@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from online_video_upload import VideoUploadError, VideoUploadService, prepare_uploaded_video
+from harnesses.em2mem_online.streaming.video_upload import VideoUploadError, VideoUploadService, prepare_uploaded_video
 
 UPLOAD_ID = '123456781234123412341234567890ab'
 
@@ -77,14 +77,14 @@ def test_actual_video_validation_and_browser_mp4_conversion(tmp_path):
 
 def test_api_returns_a_receipt_and_does_not_wait_for_memory_build(tmp_path,monkeypatch):
     import httpx
-    import api_server
-    import online_video_upload as uploads
+    import api.em2mem as api_server
+    import harnesses.em2mem_online.streaming.video_upload as uploads
     started,release=threading.Event(),threading.Event()
     def slow_builder(*args):
         started.set()
         assert release.wait(5)
         return publish(*args)
-    monkeypatch.setattr(api_server,'ONLINE_SESSIONS_DIR',tmp_path)
+    monkeypatch.setattr(api_server.common,'ONLINE_SESSIONS_DIR',tmp_path)
     monkeypatch.setattr(uploads,'build_uploaded_video',slow_builder)
     async def run():
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=api_server.app),base_url='http://test') as client:
@@ -100,7 +100,7 @@ def test_api_returns_a_receipt_and_does_not_wait_for_memory_build(tmp_path,monke
 
 
 def test_catalog_omits_uploaded_sessions_until_the_entire_build_is_ready(tmp_path):
-    from online_memory_view.catalog import LongTermMemoryCatalogService
+    from harnesses.em2mem_online.memory.view.catalog import LongTermMemoryCatalogService
     service=VideoUploadService(tmp_path,tmp_path,builder=publish,schedule=False)
     state=service.receive(io.BytesIO(b'recording'),'test.mp4',UPLOAD_ID)
     publish(tmp_path/state['session_id'])
@@ -108,10 +108,10 @@ def test_catalog_omits_uploaded_sessions_until_the_entire_build_is_ready(tmp_pat
 
 
 def test_upload_pipeline_uses_configured_model_and_builds_indexes_after_memory(tmp_path,monkeypatch):
-    import online_processor
-    import online_memory
-    import online_preprocess.evidence_builder as evidence_builder
-    import online_video_upload as uploads
+    import harnesses.em2mem_online.preprocess.processor as online_processor
+    import harnesses.em2mem_online.memory.long_term as online_memory
+    import harnesses.em2mem_online.preprocess.evidence_builder as evidence_builder
+    import harnesses.em2mem_online.streaming.video_upload as uploads
     from types import SimpleNamespace
 
     service=VideoUploadService(tmp_path,tmp_path,schedule=False)

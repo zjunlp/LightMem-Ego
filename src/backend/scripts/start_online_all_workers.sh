@@ -29,6 +29,7 @@ if [[ -n "$REQUESTED_PIPELINE_MODE" ]]; then
   EM2MEM_PIPELINE_MODE="$REQUESTED_PIPELINE_MODE"
 fi
 
+WORKER_STATE_DIR="$(dirname "${LIGHTMEM_MEDIA_ROOT:-$ROOT_DIR/runtime/online_sessions}")/runtime/workers"
 PIPELINE_MODE="${EM2MEM_PIPELINE_MODE:-mst}"
 PIPELINE_MODE="$(printf '%s' "$PIPELINE_MODE" | tr '[:upper:]' '[:lower:]')"
 case "$PIPELINE_MODE" in
@@ -54,7 +55,7 @@ start_worker() {
   shift
   local log_path="logs/workers/${name}.log"
   local pid_path="runtime/workers/${name}.pid"
-  local runtime_path="runtime/workers/${name}.json"
+  local runtime_path="$WORKER_STATE_DIR/${name}.json"
   echo "[start_online_all_workers] starting ${name}: $*"
   if [[ -f "$pid_path" ]]; then
     local existing_pid
@@ -256,4 +257,4 @@ fi
 start_worker memory bash scripts/start_online_memory_worker.sh
 CUDA_VISIBLE_DEVICES=0 start_worker query bash scripts/start_online_query_worker.sh
 
-echo "[start_online_all_workers] started. Monitor with: python monitor_online_pipeline.py --watch"
+echo "[start_online_all_workers] started. Monitor with: python -m scripts.monitor_online_pipeline --watch"

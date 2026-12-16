@@ -22,6 +22,6 @@ source "$ROOT_DIR/scripts/env_ffmpeg.sh"
 export EM2MEM_PIPELINE_MODE="${EM2MEM_PIPELINE_MODE:-mst}"
 
 echo "[start_online_stream_worker] EM2MEM_PIPELINE_MODE=${EM2MEM_PIPELINE_MODE}"
-echo "[start_online_stream_worker] task_queue_root=online_tasks/stream_chunk"
+echo "[start_online_stream_worker] task_queue_root=$(dirname "${LIGHTMEM_MEDIA_ROOT:-$PWD/runtime/online_sessions}")/online_tasks/stream_chunk"
 
-exec python online_stream_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.stream_worker "$@"

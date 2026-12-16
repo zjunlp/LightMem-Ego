@@ -12,6 +12,7 @@ export function subscribeSessionEvents(sessionId, { onEvent, onStatus, baseUrl }
   const emit = (evt) => {
     if (!evt || !evt.event_id || seenIds.has(evt.event_id)) return
     seenIds.add(evt.event_id)
+    if (seenIds.size > 1024) seenIds.delete(seenIds.values().next().value)
     onEvent?.(evt)
   }
 
@@ -24,6 +25,7 @@ export function subscribeSessionEvents(sessionId, { onEvent, onStatus, baseUrl }
       source.onopen = () => onStatus?.('connected')
       const types = [
         'agent.response',
+        'agent.response.delta',
         'agent.proactive_alert',
         'task.updated',
         'memory.updated',

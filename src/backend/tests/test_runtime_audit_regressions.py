@@ -9,8 +9,8 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from online_preprocess.io_utils import read_json, write_json_atomic
-from online_preprocess import task_queue
+from harnesses.em2mem_online.preprocess.io_utils import read_json, write_json_atomic
+from harnesses.em2mem_online.preprocess import task_queue
 
 
 @pytest.fixture(autouse=True)
@@ -20,10 +20,10 @@ def offline(monkeypatch):
 
 
 def test_warmup_uses_supported_loader_contract(tmp_path, monkeypatch):
-    import online_query.query_engine as engine
-    import online_query.warmup as warmup
-    from online_query.query_cache import SessionEngineCache
-    from online_memory_edit.service import MemoryEditService
+    import harnesses.em2mem_online.query.query_engine as engine
+    import harnesses.em2mem_online.query.warmup as warmup
+    from harnesses.em2mem_online.query.query_cache import SessionEngineCache
+    from harnesses.em2mem_online.memory.edit.service import MemoryEditService
     signature = inspect.signature(engine.load_query_engine)
     def load(*args, **kwargs):
         signature.bind(*args, **kwargs)
@@ -33,7 +33,7 @@ def test_warmup_uses_supported_loader_contract(tmp_path, monkeypatch):
     write_json_atomic(path, {'status':'memory_ready','latest_ready_memory_version':1})
     result = warmup.warm_query_session(session_id='s',sessions_root=tmp_path, cache=SessionEngineCache(),wait_for_memory=False)
     assert result['status']=='ready', result
-    import online_query_worker as worker
+    import harnesses.em2mem_online.workers.query_worker as worker
     queued=task_queue.enqueue_query_warmup_task(tmp_path,'s',reason='memory_ready')
     assert worker._process_task(tmp_path,tmp_path,SessionEngineCache(),queued)
     task=read_json(task_queue.get_queue_dirs(tmp_path)['query_done']/queued.name)
@@ -41,16 +41,16 @@ def test_warmup_uses_supported_loader_contract(tmp_path, monkeypatch):
 
 
 def test_sync_preserves_not_ready_and_failed_task_history(tmp_path, monkeypatch):
-    import api_server as api
-    import online_query.query_engine as engine
-    from online_qa_history import load_qa_history
+    import api.em2mem as api
+    import harnesses.em2mem_online.query.query_engine as engine
+    from harnesses.em2mem_online.reasoning.qa_history import load_qa_history
     sessions=tmp_path/'online_sessions'
     write_json_atomic(sessions/'s'/'em2mem'/'memory_config.json',{'status':'building'})
     write_json_atomic(sessions/'s'/'status.json',{'stage':'memory_building','progress':50})
-    monkeypatch.setattr(api,'PROJECT_ROOT',tmp_path)
-    monkeypatch.setattr(api,'ONLINE_SESSIONS_DIR',sessions)
+    monkeypatch.setattr(api.common,'PROJECT_ROOT',tmp_path)
+    monkeypatch.setattr(api.common,'ONLINE_SESSIONS_DIR',sessions)
     monkeypatch.setattr(engine,'PROJECT_ROOT',tmp_path)
-    response=asyncio.run(api.ask_session('s',api.AskRequest(question='Who moved the cup yesterday?',mode='sync')))
+    response=asyncio.run(api.questions.ask_session('s',api.schemas.AskRequest(question='Who moved the cup yesterday?',mode='sync')))
     result=json.loads(response.body)
     assert result['status']=='not_ready',result
     failed=list(task_queue.get_queue_dirs(tmp_path)['query_failed'].glob('*.json'))
@@ -62,11 +62,11 @@ def test_sync_preserves_not_ready_and_failed_task_history(tmp_path, monkeypatch)
 
 @pytest.mark.parametrize('budget',[0,None])
 def test_worker_retains_explicit_zero_image_limits(tmp_path,monkeypatch,budget):
-    import api_server as api
-    import online_query.query_engine as engine
-    import online_query_worker as worker
-    from online_current.mcur_store import MCurStore
-    from online_query.query_cache import SessionEngineCache
+    import api.em2mem as api
+    import harnesses.em2mem_online.query.query_engine as engine
+    import harnesses.em2mem_online.workers.query_worker as worker
+    from harnesses.em2mem_online.memory.current.mcur_store import MCurStore
+    from harnesses.em2mem_online.query.query_cache import SessionEngineCache
     sessions=tmp_path/'online_sessions'; session=sessions/'s'
     frame=session/'stream/frames/frame_000001.jpg'; frame.parent.mkdir(parents=True)
     Image.new('RGB',(8,8)).save(frame)
@@ -83,8 +83,8 @@ def test_worker_retains_explicit_zero_image_limits(tmp_path,monkeypatch,budget):
     monkeypatch.setattr(worker,'query_session',query)
     monkeypatch.setattr(engine,'PROJECT_ROOT',tmp_path)
     monkeypatch.setattr(engine,'_get_short_term_answer_model',lambda:model)
-    monkeypatch.setattr(api,'PROJECT_ROOT',tmp_path); monkeypatch.setattr(api,'ONLINE_SESSIONS_DIR',sessions)
-    response=asyncio.run(api.ask_session('s',api.AskRequest(question='What can you see now?',mode='async',retrieval_mode='current',max_image_evidence=budget,max_image_frames=0,use_interaction_cache=False)))
+    monkeypatch.setattr(api.common,'PROJECT_ROOT',tmp_path); monkeypatch.setattr(api.common,'ONLINE_SESSIONS_DIR',sessions)
+    response=asyncio.run(api.questions.ask_session('s',api.schemas.AskRequest(question='What can you see now?',mode='async',retrieval_mode='current',max_image_evidence=budget,max_image_frames=0,use_interaction_cache=False)))
     queued=task_queue.get_queue_dirs(tmp_path)['query_queued']/f"{json.loads(response.body)['task_id']}.json"
     assert worker._process_task(tmp_path,sessions,SessionEngineCache(),queued)
     done=read_json(task_queue.get_queue_dirs(tmp_path)['query_done']/queued.name)
@@ -107,7 +107,7 @@ def test_refine_listing_ignores_peer_claim(tmp_path,monkeypatch):
         return original(path,*args,**kwargs)
     monkeypatch.setattr(Path,'stat',stat)
     import argparse
-    import online_mst_refine_worker
+    import harnesses.em2mem_online.workers.mst_refine_worker as online_mst_refine_worker
     online_mst_refine_worker.run_worker(argparse.Namespace(
         project_root=str(tmp_path),sessions_root=str(tmp_path/'online_sessions'),
         backend='mock',model=None,max_concurrency=1,scan_sessions=False,once=True,poll_interval=0))
@@ -116,7 +116,7 @@ def test_refine_listing_ignores_peer_claim(tmp_path,monkeypatch):
 
 
 def test_consolidation_default_backend_reaches_append(tmp_path,monkeypatch):
-    import online_mst_to_em2mem as module
+    import harnesses.em2mem_online.memory.mst_to_em2mem as module
     session=tmp_path/'s'
     write_json_atomic(session/'captions/mst_session_30sec_captioned.json',[])
     write_json_atomic(session/'evidence/mst_session_evidence.json',[])
@@ -132,8 +132,8 @@ def test_consolidation_default_backend_reaches_append(tmp_path,monkeypatch):
 
 
 def test_edit_runtime_supported_loader_contract(tmp_path,monkeypatch):
-    import online_query.query_engine as engine
-    from online_memory_edit.service import MemoryEditService
+    import harnesses.em2mem_online.query.query_engine as engine
+    from harnesses.em2mem_online.memory.edit.service import MemoryEditService
     signature=inspect.signature(engine.load_query_engine)
     def load(*args,**kwargs):
         signature.bind(*args,**kwargs)
@@ -144,11 +144,11 @@ def test_edit_runtime_supported_loader_contract(tmp_path,monkeypatch):
 
 @pytest.mark.parametrize('rollback',[False,True])
 def test_edit_then_append_keeps_active_snapshot(tmp_path,monkeypatch,rollback):
-    from online_memory_edit.service import MemoryEditService
-    from online_memory_incremental.incremental_store import IncrementalMemoryAppender
-    from online_memory.evidence_to_em2mem import evidence_doc_to_caption_item,write_caption_files,write_sidecar_files,write_semantic_files,_load_triplet_map
-    from online_memory.em2mem_layout import Em2MemOnlineLayout,ensure_em2mem_layout
-    from online_memory_view.repository import LongTermMemoryRepository
+    from harnesses.em2mem_online.memory.edit.service import MemoryEditService
+    from harnesses.em2mem_online.memory.incremental.incremental_store import IncrementalMemoryAppender
+    from harnesses.em2mem_online.memory.long_term.evidence_to_em2mem import evidence_doc_to_caption_item,write_caption_files,write_sidecar_files,write_semantic_files,_load_triplet_map
+    from harnesses.em2mem_online.memory.long_term.em2mem_layout import Em2MemOnlineLayout,ensure_em2mem_layout
+    from harnesses.em2mem_online.memory.view.repository import LongTermMemoryRepository
     session=tmp_path/'s'; layout=Em2MemOnlineLayout(session,'s'); ensure_em2mem_layout(layout)
     record=evidence_doc_to_caption_item('s',{'doc_id':'old','start':0,'end':30,'start_time':0,'end_time':30,'fine_caption':'Original caption.'},0)
     write_caption_files(layout,[record],model_name='fake',generation_backend='rule')
@@ -174,7 +174,7 @@ def test_edit_then_append_keeps_active_snapshot(tmp_path,monkeypatch,rollback):
     appender=IncrementalMemoryAppender(session_id='s',sessions_root=tmp_path,project_root=tmp_path,model_name='fake')
     monkeypatch.setattr(appender,'_refresh_hipporag_cache_isolated',lambda **kwargs:{'status':'ok','healthy':True})
     import fcntl
-    import online_memory_incremental.incremental_store as module
+    import harnesses.em2mem_online.memory.incremental.incremental_store as module
     real_materialize=module.materialize_active_snapshot
     def materialize(session_dir):
         with (session_dir/'memory/memory_mutation.lock').open('a+') as handle:

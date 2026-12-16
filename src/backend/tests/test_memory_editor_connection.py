@@ -8,14 +8,14 @@ from types import SimpleNamespace
 import pytest
 from starlette.requests import Request
 
-from online_memory.evidence_to_em2mem import (
+from harnesses.em2mem_online.memory.long_term.evidence_to_em2mem import (
     evidence_doc_to_caption_item, write_caption_files, write_sidecar_files,
     write_semantic_files, _load_triplet_map,
 )
-from online_memory.em2mem_layout import Em2MemOnlineLayout, ensure_em2mem_layout
-from online_memory_edit.service import MemoryEditError, MemoryEditService
-from online_memory_view.service import LongTermMemoryViewService
-from online_preprocess.io_utils import read_json, write_json_atomic
+from harnesses.em2mem_online.memory.long_term.em2mem_layout import Em2MemOnlineLayout, ensure_em2mem_layout
+from harnesses.em2mem_online.memory.edit.service import MemoryEditError, MemoryEditService
+from harnesses.em2mem_online.memory.view.service import LongTermMemoryViewService
+from harnesses.em2mem_online.preprocess.io_utils import read_json, write_json_atomic
 
 
 @pytest.fixture
@@ -76,8 +76,8 @@ def test_no_editable_records_reports_disabled_reason(memory_session):
 
 @pytest.mark.parametrize("rollback", [False, True])
 def test_memory_mutation_does_not_block_api_event_loop(monkeypatch, rollback):
-    import api_server as api
-    import online_memory_edit.service as module
+    import api.em2mem as api
+    import harnesses.em2mem_online.memory.edit.service as module
     called = []
     main_thread = threading.get_ident()
     class Service:
@@ -89,15 +89,15 @@ def test_memory_mutation_does_not_block_api_event_loop(monkeypatch, rollback):
         rollback = update
     monkeypatch.setattr(module, "MemoryEditService", Service)
     request = Request({"type": "http", "headers": []})
-    handler = api.rollback_session_memories_30sec if rollback else api.update_session_memories_30sec
+    handler = api.memories.rollback_session_memories_30sec if rollback else api.memories.update_session_memories_30sec
     response = asyncio.run(handler("editor_test", request, body={}, idempotency_key="nonblocking-test"))
     assert json.loads(response.body)["status"] == "ok"
     assert called and called[0] != main_thread
 
 
 def test_unchanged_graph_304_has_no_json_body(monkeypatch):
-    import api_server as api
-    import online_memory_view.graph_service as module
+    import api.em2mem as api
+    import harnesses.em2mem_online.memory.view.graph_service as module
     class GraphService:
         def __init__(self, *args): pass
         def load(self, scale, etag):
@@ -105,7 +105,7 @@ def test_unchanged_graph_304_has_no_json_body(monkeypatch):
             return SimpleNamespace(not_modified=True, payload=None, etag=etag)
     monkeypatch.setattr(module, "LongTermMemoryGraphService", GraphService)
     request = Request({"type": "http", "headers": [(b"if-none-match", b'"version-1"')]})
-    response = asyncio.run(api.get_session_memory_graph("editor_test", request, scale="30sec"))
+    response = asyncio.run(api.memories.get_session_memory_graph("editor_test", request, scale="30sec"))
     assert response.status_code == 304
     assert response.body == b""
     assert response.headers["etag"] == '"version-1"'

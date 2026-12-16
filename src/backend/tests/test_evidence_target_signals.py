@@ -1,4 +1,4 @@
-from online_evidence_content import (
+from harnesses.em2mem_online.retrieval.evidence_content import (
     actor_binding_fit, focus_match, observation_match, query_focus,
     supplemental_observation_matches, target_signals, visual_anchors,
 )
@@ -58,12 +58,12 @@ def test_two_explicit_subjects_joined_by_and_are_not_same_person():
 
 
 def test_candidate_coverage_does_not_claim_confirmed_phone():
-    from online_evidence_coverage import coverage_features
+    from harnesses.em2mem_online.retrieval.evidence_coverage import coverage_features
     assert coverage_features('他拿手机', {'visual_observations': [{'description': 'He holds a rectangular device, possibly a phone.'}]}) == {'candidate:phone'}
 
 
 def test_comparison_recovers_distinct_timed_periods_and_union_windows():
-    from online_evidence_content import comparison_observation_matches
+    from harnesses.em2mem_online.retrieval.evidence_content import comparison_observation_matches
     events = [{'doc_id': str(t), 'visual_observations': [{'timestamp': t, 'description': 'The man holds a phone.'}]} for t in (10, 50, 100)]
     c = {'requirements': {'comparison': True}, 'time_ranges': [[0, 20], [90, 110]]}
     assert [doc for doc, _ in comparison_observation_matches('比较之前和之后拿手机的画面', events, c)] == ['10', '100']
@@ -75,7 +75,7 @@ def test_masked_face_and_structured_action_objects_are_supported():
 
 
 def test_coverage_negation_does_not_remove_another_worn_object():
-    from online_evidence_coverage import coverage_features
+    from harnesses.em2mem_online.retrieval.evidence_coverage import coverage_features
     features = coverage_features('概括穿戴变化', {'visual_observations': [{'description': 'The man wears a coat without a mask.'}]})
     assert 'state:coat:removed' not in features
     assert 'state:coat:worn' in features
@@ -98,7 +98,7 @@ def test_unpositioned_people_and_cross_sentence_pronouns_are_not_same_frame_proo
     q = '同时戴口罩拿手机'
     for text in ('The man wears a mask. The woman holds a phone.', 'The person wears a mask. He holds a phone.'):
         assert set(target_signals(q, text).values()) == {'candidate'}
-        from online_evidence_content import supplemental_requirement_support
+        from harnesses.em2mem_online.retrieval.evidence_content import supplemental_requirement_support
         support = supplemental_requirement_support(q, {'doc_id': 'split', 'visual_observations': [{'timestamp': 1, 'description': text}]}, {'requirements': {'simultaneous': True}})
         assert support['confirmed'] is False and support['support_level'] == 'text_candidate'
     assert set(target_signals(q, 'The person wears a mask while holding a phone.').values()) == {'confirmed'}
@@ -123,7 +123,7 @@ def test_contracted_and_adverbial_negation_never_confirms_a_phone():
 
 
 def test_packer_preserves_actor_clause_boundaries_in_simultaneous_signals():
-    from online_query.evidence_packer import EvidencePacker
+    from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
     q = '找他同时戴口罩并拿手机的画面'
     def event(identity, time, text):
         path = f'{identity}.jpg'

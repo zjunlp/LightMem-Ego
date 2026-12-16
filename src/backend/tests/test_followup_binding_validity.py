@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_query import cache_schema
-from online_query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query import cache_schema
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
 
 
 def turn(name, question, answer, start, end=None, **fields):
@@ -115,7 +115,7 @@ def test_legacy_binding_requires_reliable_time_not_just_topic():
 
 
 def test_unbound_followup_does_not_override_summary_router_policy():
-    from online_query.query_router import QueryRouter
+    from harnesses.em2mem_online.query.query_router import QueryRouter
     question = '总结整个视频中车流的变化。'
     state = dict(current_ready=True, short_term_ready=True, long_term_ready=True)
     base = QueryRouter().route(question, session_context=state)
@@ -138,7 +138,7 @@ def _mst_events():
     dict(confidence=.95, anchor_status='unresolved'),
 ])
 def test_mst_invalid_binding_cannot_filter_or_add_time_score(flags):
-    from online_short_term.mst_retriever import MSTRetriever
+    from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
     events = _mst_events()
     store = SimpleNamespace(get_state=lambda: dict(mst_version=1), load_events=lambda: events)
     retriever = MSTRetriever(store)
@@ -153,7 +153,7 @@ def test_mst_invalid_binding_cannot_filter_or_add_time_score(flags):
 
 @pytest.mark.parametrize('binding_fields', [dict(binding_valid=True), {}])
 def test_mst_valid_or_legacy_binding_boosts_time_without_discarding_alternatives(binding_fields):
-    from online_short_term.mst_retriever import MSTRetriever
+    from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
     events = _mst_events()
     store = SimpleNamespace(get_state=lambda: dict(mst_version=1), load_events=lambda: events)
     context = dict(is_followup=True, temporal_relation='same_time', confidence=.95,
@@ -164,7 +164,7 @@ def test_mst_valid_or_legacy_binding_boosts_time_without_discarding_alternatives
 
 
 def test_mst_invalid_time_binding_retains_entity_topic_hint():
-    from online_short_term.mst_retriever import MSTRetriever
+    from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
     context = dict(binding_valid=False, confidence=.95,
                    referenced_time_ranges=[dict(start=10, end=15)],
                    referenced_entities=[dict(name='phone')])

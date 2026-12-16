@@ -20,7 +20,7 @@ Usage: scripts/cleanup_blocking_live_ingest.sh [--dry-run] [--force] [--no-resta
 Clear stale Rokid RTMP live_ingest work that can block new glasses sessions.
 
 This script:
-  1. Stops online_live_ingest_worker.py and ffmpeg pull subprocesses recorded in runtime/state files.
+  1. Stops harnesses/em2mem_online/workers/live_ingest_worker.py and ffmpeg pull subprocesses recorded in runtime/state files.
   2. Removes queued and in-progress live_ingest task files.
   3. Marks affected live_ingest_state.json files as cleaned.
   4. Clears stale active session markers.
@@ -87,10 +87,12 @@ else
   exit 1
 fi
 
-LIVE_INGEST_DIR="online_tasks/live_ingest"
-LIVE_INGEST_IN_PROGRESS_DIR="online_tasks/live_ingest_in_progress"
-RUNTIME_JSON="runtime/workers/live_ingest.json"
-RUNTIME_PID="runtime/workers/live_ingest.pid"
+export LIGHTMEM_MEDIA_ROOT="${LIGHTMEM_MEDIA_ROOT:-$ROOT_DIR/runtime/online_sessions}"
+DATA_ROOT="$(dirname "$LIGHTMEM_MEDIA_ROOT")"
+LIVE_INGEST_DIR="$DATA_ROOT/online_tasks/live_ingest"
+LIVE_INGEST_IN_PROGRESS_DIR="$DATA_ROOT/online_tasks/live_ingest_in_progress"
+RUNTIME_JSON="$DATA_ROOT/runtime/workers/live_ingest.json"
+RUNTIME_PID="$ROOT_DIR/runtime/workers/live_ingest.pid"
 
 mkdir -p "$LIVE_INGEST_DIR" "$LIVE_INGEST_IN_PROGRESS_DIR" logs/workers runtime/workers
 
@@ -195,13 +197,13 @@ collect_worker_pids() {
   fi
   while IFS= read -r pid; do
     add_pid "$pid"
-  done < <(pgrep -f 'online_live_ingest_worker\.py' || true)
+  done < <(pgrep -f 'harnesses\.em2mem_online\.workers\.live_ingest_worker' || true)
 }
 
 collect_ffmpeg_pids_from_sessions() {
   local sid state_path
   for sid in "${SESSION_IDS[@]}"; do
-    state_path="online_sessions/${sid}/stream/live_ingest_state.json"
+    state_path="$LIGHTMEM_MEDIA_ROOT/${sid}/stream/live_ingest_state.json"
     [[ -f "$state_path" ]] || continue
     add_pid "$(read_json_field "$state_path" "ffmpeg_video_pid")"
     add_pid "$(read_json_field "$state_path" "ffmpeg_audio_pid")"
@@ -218,7 +220,8 @@ from pathlib import Path
 session_ids = sys.argv[1:]
 now = datetime.datetime.now(datetime.timezone.utc).isoformat()
 for sid in session_ids:
-    path = Path("online_sessions") / sid / "stream" / "live_ingest_state.json"
+    import os
+    path = Path(os.environ["LIGHTMEM_MEDIA_ROOT"]) / sid / "stream" / "live_ingest_state.json"
     if not path.exists():
         continue
     try:

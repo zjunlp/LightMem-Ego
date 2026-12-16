@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_current.mcur_query import build_current_prompt
-from online_query import query_engine as engine
+from harnesses.em2mem_online.memory.current.mcur_query import build_current_prompt
+from harnesses.em2mem_online.query import query_engine as engine
 
 
 @pytest.mark.parametrize("question", [

@@ -6,12 +6,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_memory.evidence_to_em2mem import (
+from harnesses.em2mem_online.memory.long_term.evidence_to_em2mem import (
     build_multiscale_caption_items,
     evidence_doc_to_caption_item,
 )
-from online_short_term.episodic_window_builder import MSTEpisodicWindowBuilder
-from online_short_term.mst_to_episodic import _caption_doc_from_episode, _evidence_doc_from_episode
+from harnesses.em2mem_online.memory.short_term.episodic_window_builder import MSTEpisodicWindowBuilder
+from harnesses.em2mem_online.memory.short_term.mst_to_episodic import _caption_doc_from_episode, _evidence_doc_from_episode
 
 
 TEXT = "The man says he will call a doctor tomorrow."
@@ -172,7 +172,7 @@ def test_rule_multiscale_combines_child_visual_summaries_instead_of_text():
 @pytest.mark.parametrize("response_visual", ["A blue cup and a red book rest on a table.", None])
 def test_incremental_rewrite_updates_visual_summary_and_receives_child_visual_evidence(tmp_path, monkeypatch, response_visual):
     import em2mem.llm
-    from online_memory_incremental.incremental_store import IncrementalMemoryAppender
+    from harnesses.em2mem_online.memory.incremental.incremental_store import IncrementalMemoryAppender
 
     requests = []
 
@@ -199,8 +199,8 @@ def test_incremental_rewrite_updates_visual_summary_and_receives_child_visual_ev
 
 
 def test_legacy_evidence_normalization_and_storage_keep_independent_visual_summary():
-    from online_preprocess.evidence_schema import normalize_caption_payload
-    from online_preprocess.evidence_builder import _build_evidence_doc, _build_captioned_entry
+    from harnesses.em2mem_online.preprocess.evidence_schema import normalize_caption_payload
+    from harnesses.em2mem_online.preprocess.evidence_builder import _build_evidence_doc, _build_captioned_entry
 
     segment = {"segment_id": "test", "start": 0.0, "end": 30.0, "transcript": "Spoken context."}
     payload = normalize_caption_payload({"fine_caption": TEXT, "visual_summary": VISUAL}, segment)
@@ -212,7 +212,7 @@ def test_legacy_evidence_normalization_and_storage_keep_independent_visual_summa
 
 def test_failed_child_vision_cannot_be_reintroduced_as_parent_visual_facts(tmp_path, monkeypatch):
     import em2mem.llm
-    from online_memory_incremental.incremental_store import IncrementalMemoryAppender
+    from harnesses.em2mem_online.memory.incremental.incremental_store import IncrementalMemoryAppender
 
     class APIBoundary:
         def __init__(self, **kwargs):
@@ -237,7 +237,7 @@ def test_failed_child_vision_cannot_be_reintroduced_as_parent_visual_facts(tmp_p
 
 def test_mixed_success_multiscale_excludes_failed_child_visual_metadata(tmp_path, monkeypatch):
     import em2mem.llm
-    from online_memory_incremental.incremental_store import IncrementalMemoryAppender
+    from harnesses.em2mem_online.memory.incremental.incremental_store import IncrementalMemoryAppender
 
     requests = []
 
@@ -291,8 +291,8 @@ def test_full_multiscale_generation_keeps_child_visual_summaries_separate_from_n
 
 
 def test_legacy_vlm_without_actual_images_never_accepts_visual_facts(tmp_path):
-    from online_preprocess.vlm_captioner import OpenAIVLMCaptioner
-    from online_preprocess.evidence_builder import _build_evidence_doc
+    from harnesses.em2mem_online.preprocess.vlm_captioner import OpenAIVLMCaptioner
+    from harnesses.em2mem_online.preprocess.evidence_builder import _build_evidence_doc
 
     requests = []
 
@@ -314,7 +314,7 @@ def test_legacy_vlm_without_actual_images_never_accepts_visual_facts(tmp_path):
 
 
 def test_legacy_vlm_uses_available_paths_even_without_keyframe_records(tmp_path):
-    from online_preprocess.vlm_captioner import OpenAIVLMCaptioner
+    from harnesses.em2mem_online.preprocess.vlm_captioner import OpenAIVLMCaptioner
 
     path = _write_frame(tmp_path)
     requests = []

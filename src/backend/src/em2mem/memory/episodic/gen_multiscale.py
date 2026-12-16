@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from tqdm import tqdm
 
-from online_memory.visual_summary import aggregate_visual_summaries, build_child_visual_evidence
+from harnesses.em2mem_online.memory.long_term.visual_summary import aggregate_visual_summaries, build_child_visual_evidence
 
 
 _PROMPTS: Dict[str, List[str]] = {}

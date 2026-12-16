@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import settings as storage_settings
 import argparse
 import json
 import math
@@ -16,7 +17,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from online_preprocess.io_utils import read_json  # noqa: E402
+from harnesses.em2mem_online.preprocess.io_utils import read_json  # noqa: E402
 
 
 def _post_json(server: str, path: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -86,7 +87,7 @@ def _make_test_wav(path: Path, *, sample_rate: int = 16000, duration_ms: int = 1
 
 
 def _session_file(session_id: str, rel_path: str | None) -> bool:
-    return bool(rel_path) and (PROJECT_ROOT / "online_sessions" / session_id / str(rel_path)).exists()
+    return bool(rel_path) and (storage_settings.sessions_root() / session_id / str(rel_path)).exists()
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
@@ -143,9 +144,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         },
     )
     status = _get_json(args.server, f"/stream/{session_id}/status")
-    current_frames_path = PROJECT_ROOT / "online_sessions" / session_id / "current" / "current_frames.jsonl"
-    frame_state = read_json(PROJECT_ROOT / "online_sessions" / session_id / "stream" / "frame_state.json", default={})
-    audio_state = read_json(PROJECT_ROOT / "online_sessions" / session_id / "stream" / "audio_state.json", default={})
+    current_frames_path = storage_settings.sessions_root() / session_id / "current" / "current_frames.jsonl"
+    frame_state = read_json(storage_settings.sessions_root() / session_id / "stream" / "frame_state.json", default={})
+    audio_state = read_json(storage_settings.sessions_root() / session_id / "stream" / "audio_state.json", default={})
     if not isinstance(frame_state, dict):
         frame_state = {}
     if not isinstance(audio_state, dict):

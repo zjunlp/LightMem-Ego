@@ -1,0 +1,235 @@
+{
+  "baseline_tree": "7e73a572c01fc32a3c4b2d8c03e87ae0e9841408",
+  "before": [
+    {
+      "size": 1000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 162.121,
+        "recent_8": 32.601,
+        "unchanged_update": 166.327,
+        "first_search": 811.542,
+        "warm_search": 16.476,
+        "new_retriever": 62.942,
+        "index_build": 6045.379,
+        "index_no_change": 35.865,
+        "dense_scores": 13.592,
+        "current_note": 1.597,
+        "runtime_note": 156.312,
+        "runtime_mock_qa": 36.25
+      },
+      "ranking": "7b119a47fa4ba92f"
+    },
+    {
+      "size": 1000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 157.039,
+        "recent_8": 34.841,
+        "unchanged_update": 158.673,
+        "first_search": 795.854,
+        "warm_search": 21.452,
+        "new_retriever": 91.368,
+        "index_build": 6918.076,
+        "index_no_change": 41.88,
+        "dense_scores": 12.07,
+        "current_note": 1.865,
+        "runtime_note": 158.399,
+        "runtime_mock_qa": 37.79
+      },
+      "ranking": "7b119a47fa4ba92f"
+    },
+    {
+      "size": 1000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 160.178,
+        "recent_8": 32.493,
+        "unchanged_update": 159.069,
+        "first_search": 745.841,
+        "warm_search": 29.406,
+        "new_retriever": 105.501,
+        "index_build": 6877.507,
+        "index_no_change": 35.246,
+        "dense_scores": 12.247,
+        "current_note": 1.923,
+        "runtime_note": 164.083,
+        "runtime_mock_qa": 37.756
+      },
+      "ranking": "7b119a47fa4ba92f"
+    },
+    {
+      "size": 5000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 487.075,
+        "recent_8": 32.043,
+        "unchanged_update": 361.484,
+        "first_search": 516.189,
+        "warm_search": 16.205,
+        "new_retriever": 65.783,
+        "index_build": 6829.606,
+        "index_no_change": 36.664,
+        "dense_scores": 22.643,
+        "current_note": 1.551,
+        "runtime_note": 507.529,
+        "runtime_mock_qa": 39.073
+      },
+      "ranking": "89d32bb67380b916"
+    },
+    {
+      "size": 5000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 491.185,
+        "recent_8": 34.233,
+        "unchanged_update": 504.19,
+        "first_search": 596.262,
+        "warm_search": 14.595,
+        "new_retriever": 62.836,
+        "index_build": 6735.604,
+        "index_no_change": 35.749,
+        "dense_scores": 12.55,
+        "current_note": 1.621,
+        "runtime_note": 521.444,
+        "runtime_mock_qa": 40.41
+      },
+      "ranking": "89d32bb67380b916"
+    },
+    {
+      "size": 5000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 458.847,
+        "recent_8": 22.973,
+        "unchanged_update": 452.522,
+        "first_search": 808.484,
+        "warm_search": 21.014,
+        "new_retriever": 85.775,
+        "index_build": 6611.364,
+        "index_no_change": 36.254,
+        "dense_scores": 12.415,
+        "current_note": 1.566,
+        "runtime_note": 520.788,
+        "runtime_mock_qa": 37.864
+      },
+      "ranking": "89d32bb67380b916"
+    }
+  ],
+  "after": [
+    {
+      "size": 1000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 10.496,
+        "recent_8": 0.183,
+        "unchanged_update": 1.161,
+        "first_search": 119.739,
+        "warm_search": 5.812,
+        "new_retriever": 5.859,
+        "index_build": 92.554,
+        "index_no_change": 2.569,
+        "dense_scores": 3.043,
+        "current_note": 0.811,
+        "runtime_note": 8.933,
+        "runtime_mock_qa": 0.407
+      },
+      "ranking": "7b119a47fa4ba92f"
+    },
+    {
+      "size": 1000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 10.052,
+        "recent_8": 0.183,
+        "unchanged_update": 1.169,
+        "first_search": 119.24,
+        "warm_search": 5.852,
+        "new_retriever": 5.887,
+        "index_build": 138.158,
+        "index_no_change": 3.764,
+        "dense_scores": 4.242,
+        "current_note": 1.119,
+        "runtime_note": 11.789,
+        "runtime_mock_qa": 0.638
+      },
+      "ranking": "7b119a47fa4ba92f"
+    },
+    {
+      "size": 1000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 10.298,
+        "recent_8": 0.186,
+        "unchanged_update": 1.156,
+        "first_search": 118.662,
+        "warm_search": 5.893,
+        "new_retriever": 5.903,
+        "index_build": 137.539,
+        "index_no_change": 3.71,
+        "dense_scores": 4.186,
+        "current_note": 1.115,
+        "runtime_note": 11.589,
+        "runtime_mock_qa": 0.579
+      },
+      "ranking": "7b119a47fa4ba92f"
+    },
+    {
+      "size": 5000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 10.268,
+        "recent_8": 0.185,
+        "unchanged_update": 3.81,
+        "first_search": 146.838,
+        "warm_search": 5.878,
+        "new_retriever": 5.856,
+        "index_build": 136.167,
+        "index_no_change": 3.988,
+        "dense_scores": 4.217,
+        "current_note": 1.157,
+        "runtime_note": 12.547,
+        "runtime_mock_qa": 0.668
+      },
+      "ranking": "89d32bb67380b916"
+    },
+    {
+      "size": 5000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 7.357,
+        "recent_8": 0.124,
+        "unchanged_update": 2.659,
+        "first_search": 100.054,
+        "warm_search": 3.7,
+        "new_retriever": 4.022,
+        "index_build": 91.081,
+        "index_no_change": 2.636,
+        "dense_scores": 3.019,
+        "current_note": 0.811,
+        "runtime_note": 8.348,
+        "runtime_mock_qa": 0.386
+      },
+      "ranking": "89d32bb67380b916"
+    },
+    {
+      "size": 5000,
+      "repeats": 9,
+      "median_ms": {
+        "append": 7.473,
+        "recent_8": 0.111,
+        "unchanged_update": 2.671,
+        "first_search": 96.559,
+        "warm_search": 3.783,
+        "new_retriever": 3.601,
+        "index_build": 98.546,
+        "index_no_change": 2.728,
+        "dense_scores": 2.994,
+        "current_note": 0.869,
+        "runtime_note": 12.199,
+        "runtime_mock_qa": 0.669
+      },
+      "ranking": "89d32bb67380b916"
+    }
+  ]
+}

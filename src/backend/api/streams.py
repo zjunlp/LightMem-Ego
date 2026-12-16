@@ -39,13 +39,24 @@ class TextObservationBody(BaseModel):
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
-def build_streams_router() -> APIRouter:
+def _check(ack):
+    if not ack.accepted:
+        code = {"rejected_closed": 404, "rejected_invalid": 422, "backpressure": 429}.get(ack.status, 409)
+        raise HTTPException(code, detail=ack.to_dict())
+
+
+def build_streams_router(*, visitor: bool = False) -> APIRouter:
     router = APIRouter(prefix="/v2/sessions/{session_id}", tags=["streams"])
 
     @router.post("/observations")
     async def ingest_observation(session_id: str, body: ObservationBody, request: Request):
         container = request.app.state.platform
-        raw_bytes = base64.b64decode(body.payload_base64) if body.payload_base64 else None
+        if visitor and body.payload_ref:
+            raise HTTPException(422, "Send observation data directly in public sessions.")
+        try:
+            raw_bytes = base64.b64decode(body.payload_base64, validate=True) if body.payload_base64 else None
+        except ValueError as exc:
+            raise HTTPException(422, "Invalid base64.") from exc
         obs = normalize_observation_payload(
             session_id=session_id,
             schema_version=body.schema_version,
@@ -63,10 +74,7 @@ def build_streams_router() -> APIRouter:
             metadata=body.metadata,
         )
         ack = await container.ingress_gateway.ingest(obs)
-        if not ack.accepted and ack.status == "rejected_invalid":
-            raise HTTPException(status_code=422, detail=ack.to_dict())
-        if not ack.accepted and ack.status == "rejected_closed":
-            raise HTTPException(status_code=404, detail=ack.to_dict())
+        _check(ack)
         return {"status": "ok", "ack": ack.to_dict(), "payload_ref": obs.payload_ref}
 
     @router.post("/frames")
@@ -82,7 +90,7 @@ def build_streams_router() -> APIRouter:
         metadata_json: str | None = Form(None),
     ):
         container = request.app.state.platform
-        data = await frame.read()
+        data = await frame.read(container.settings.max_frame_bytes + 1)
         meta: dict[str, Any] = {}
         if metadata_json:
             try:
@@ -107,10 +115,18 @@ def build_streams_router() -> APIRouter:
             encoding=ext,
             metadata=meta,
         )
-        if not ack.accepted and ack.status == "rejected_closed":
-            raise HTTPException(status_code=404, detail=ack.to_dict())
-        if not ack.accepted and ack.status == "rejected_invalid":
-            raise HTTPException(status_code=422, detail=ack.to_dict())
+        _check(ack)
+        return {"status": "ok", "ack": ack.to_dict()}
+
+    @router.post("/chunks")
+    async def ingest_video(session_id: str, request: Request, video: UploadFile = File(...),
+                           sequence_id: int = Form(0, ge=0)):
+        container = request.app.state.platform
+        data = await video.read(container.settings.max_frame_bytes + 1)
+        obs = normalize_observation_payload(session_id=session_id, modality="video", encoding="mp4",
+                                            payload_bytes=data, sequence_id=sequence_id)
+        ack = await container.ingress_gateway.ingest(obs)
+        _check(ack)
         return {"status": "ok", "ack": ack.to_dict()}
 
     @router.post("/audio")
@@ -125,7 +141,7 @@ def build_streams_router() -> APIRouter:
         duration_ns: int | None = Form(None),
     ):
         container = request.app.state.platform
-        data = await audio.read()
+        data = await audio.read(container.settings.max_audio_bytes + 1)
         ext = "wav"
         if audio.filename and "." in audio.filename:
             ext = audio.filename.rsplit(".", 1)[-1].lower()
@@ -140,10 +156,7 @@ def build_streams_router() -> APIRouter:
             duration_ns=duration_ns,
             encoding=ext,
         )
-        if not ack.accepted and ack.status == "rejected_closed":
-            raise HTTPException(status_code=404, detail=ack.to_dict())
-        if not ack.accepted and ack.status == "rejected_invalid":
-            raise HTTPException(status_code=422, detail=ack.to_dict())
+        _check(ack)
         return {"status": "ok", "ack": ack.to_dict()}
 
     @router.post("/text")
@@ -159,8 +172,7 @@ def build_streams_router() -> APIRouter:
             source_timestamp_ns=body.source_timestamp_ns,
             metadata=body.metadata,
         )
-        if not ack.accepted and ack.status == "rejected_closed":
-            raise HTTPException(status_code=404, detail=ack.to_dict())
+        _check(ack)
         return {"status": "ok", "ack": ack.to_dict()}
 
     @router.get("/stream/metrics")
@@ -176,6 +188,8 @@ def build_streams_router() -> APIRouter:
     @router.get("/media/{payload_ref:path}")
     async def get_media(session_id: str, payload_ref: str, request: Request):
         container = request.app.state.platform
+        if not container.session_store.get(session_id):
+            raise HTTPException(status_code=404, detail="Unknown session.")
         path = container.media_service.resolve_session_media(session_id, payload_ref)
         if not path:
             raise HTTPException(status_code=404, detail="Media file not found.")

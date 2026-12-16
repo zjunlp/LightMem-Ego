@@ -1,2 +1,2 @@
-import '../../history_demo/styles.css'
-import '../../history_demo/app.js'
+import './features/video_replay/styles.css'
+import './features/video_replay/app.js'

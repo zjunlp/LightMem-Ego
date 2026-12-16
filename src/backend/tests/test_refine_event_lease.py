@@ -5,8 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-import refine_mst_micro_events as refine_module
-from online_short_term.mst_store import MSTStore
+import scripts.refine_mst_micro_events as refine_module
+from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
 
 
 def _append_test_event(store: MSTStore, session_id: str, event_id: str) -> None:

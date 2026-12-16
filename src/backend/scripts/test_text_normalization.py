@@ -4,7 +4,7 @@ import sys
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from online_preprocess.text_normalization import normalize_user_visible_text_fields, simplify_chinese_text
+from harnesses.em2mem_online.preprocess.text_normalization import normalize_user_visible_text_fields, simplify_chinese_text
 
 
 def test_simplify_chinese_text():

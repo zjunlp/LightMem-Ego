@@ -74,6 +74,15 @@ class CompatibilityValidator:
             )
 
         if harness and model:
+            if model.metadata.get("planned"):
+                errors.append("This model has not been deployed yet.")
+            if harness.metadata.get("native_streaming") and not model.native_streaming:
+                errors.append("The selected model does not support native streaming input.")
+            if model.provider == "qwen_vl" and not model.available:
+                errors.append("Local VLM endpoint is not configured.")
+            providers = harness.metadata.get("providers", ("mock", "openai_compatible", "qwen_vl"))
+            if model.provider not in providers:
+                errors.append(f"Provider '{model.provider}' is incompatible with '{harness_id}'.")
             overlap = set(harness.modalities) & set(model.modalities)
             if not overlap:
                 errors.append(

@@ -1,5 +1,5 @@
 const AUTO_FOCUS_MAX_ZOOM = 1.45
-const AUTO_FOCUS_PADDING = 120
+const AUTO_FOCUS_PADDING = 54
 
 export function connectedGraphContext(elements) {
   const edges = elements.edges().union(elements.nodes().connectedEdges())

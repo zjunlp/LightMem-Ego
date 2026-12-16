@@ -47,3 +47,14 @@ class MemoryService:
     async def delete_memory(self, session_id: str, memory_id: str) -> bool:
         provider = self._require_provider(session_id)
         return await provider.delete_memory(memory_id)
+
+    def versioned(self, session_id: str):
+        from contracts.errors import HarnessError
+        from contracts.memory import VersionedMemoryProvider
+
+        provider = self.harness_service.get(session_id)
+        if provider is None:
+            raise HarnessError("Active session not found.", 404)
+        if not isinstance(provider, VersionedMemoryProvider):
+            raise HarnessError("This harness does not support versioned memory.", 501)
+        return provider

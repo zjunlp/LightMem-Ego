@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import settings as storage_settings
 import argparse
 import json
 import os
@@ -20,14 +21,14 @@ for path in (PROJECT_ROOT, SRC_ROOT, HIPPO_SRC_ROOT):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from online_current.mcur_query import build_current_prompt
-from online_current.mcur_selector import MCurFrameSelector
-from online_current.mcur_store import MCurStore
-from online_query.evidence_packer import EvidencePacker
-from online_query.query_engine import _build_short_term_llm_prompt
-from online_query.query_router import QueryRouter
-from online_short_term.mst_retriever import MSTRetriever
-from online_short_term.mst_store import MSTStore
+from harnesses.em2mem_online.memory.current.mcur_query import build_current_prompt
+from harnesses.em2mem_online.memory.current.mcur_selector import MCurFrameSelector
+from harnesses.em2mem_online.memory.current.mcur_store import MCurStore
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.query_engine import _build_short_term_llm_prompt
+from harnesses.em2mem_online.query.query_router import QueryRouter
+from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
+from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
 from em2mem.llm import LLMModel
 
 
@@ -274,7 +275,7 @@ def _write_jsonl(path: Path, record: dict[str, Any]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Profile GPT latency for online M_cur/M_st query payloads.")
     parser.add_argument("--session-id", default="11e4b80de954")
-    parser.add_argument("--sessions-root", default=str(PROJECT_ROOT / "online_sessions"))
+    parser.add_argument("--sessions-root", default=str(storage_settings.sessions_root()))
     parser.add_argument("--current-question", default="现在画面里有什么？")
     parser.add_argument("--short-question", default="刚才发生了什么？")
     parser.add_argument("--repeats", type=int, default=1)

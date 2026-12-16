@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import settings as storage_settings
 import argparse
 import json
 import math
@@ -463,8 +464,8 @@ def build_eval(args: argparse.Namespace) -> dict[str, Any]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build session-level eval.json for LightMem-Ego paper evaluation.")
     parser.add_argument("--session-id", required=True)
-    parser.add_argument("--sessions-root", default="online_sessions")
-    parser.add_argument("--tasks-root", default="online_tasks")
+    parser.add_argument("--sessions-root", default=str(storage_settings.sessions_root()))
+    parser.add_argument("--tasks-root", default=str(storage_settings.runtime_root() / "online_tasks"))
     parser.add_argument("--output", default=None)
     parser.add_argument("--pretty", action="store_true")
     return parser.parse_args()

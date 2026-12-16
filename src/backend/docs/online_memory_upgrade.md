@@ -80,7 +80,7 @@ indexes, and successful query initialization before permitting questions. Export
 read the currently published record and can be reimported; media files and local
 paths are not transferred. See [Memory import and export](memory_import_export.md).
 
-The [web frontend](../../frontend/README.md) integrates live capture, saved-video
+The [web frontend](../../clients/web/README.md) integrates live capture, saved-video
 replay/uploads, and an independent memory workspace. It detects optional routes
 through `/openapi.json`; session title editing appears only when a connected
 backend advertises `PUT /session/{session_id}/title`. Existing memory-edit routes

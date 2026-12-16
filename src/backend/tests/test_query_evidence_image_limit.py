@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from online_query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
 
 
 def _frame(path: str, segment_id: str, timestamp: float) -> dict:

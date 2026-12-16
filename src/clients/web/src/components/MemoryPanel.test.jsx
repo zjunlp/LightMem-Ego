@@ -4,12 +4,14 @@ import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
 import { fetchLongTermMemorySessions } from '../api/lightmem_egoApi.js'
+import { buildMemory } from '../test/memoryFixtures.js'
 import MemoryPanel from './MemoryPanel.jsx'
 
 const titleApi = vi.hoisted(() => ({
   getSessionTitle: vi.fn(),
   updateSessionTitle: vi.fn(),
-  fetchLongTermMemoryGraph: vi.fn()
+  fetchLongTermMemoryGraph: vi.fn(),
+  fetchLongTermMemories: vi.fn()
 }))
 
 vi.mock('../api/lightmem_egoApi.js', async (importOriginal) => ({
@@ -164,3 +166,16 @@ function publication(sessionId, version, revision) {
     }
   }
 }
+
+it('opens readable records without polling a missing semantic graph', async () => {
+  vi.stubGlobal('requestAnimationFrame', vi.fn())
+  const item = catalogSession('session-1', 'Episodic only', 1)
+  item.componentVersions.semantic = null
+  fetchLongTermMemorySessions.mockResolvedValue({ items: [item], totalReadySessions: 1, hasMore: false })
+  titleApi.fetchLongTermMemories.mockResolvedValue(buildMemory())
+  render(<MemoryPanel standalone />)
+  await userEvent.setup().click(await screen.findByRole('button', { name: /Episodic only/ }))
+  expect(screen.getByRole('tab', { name: 'Records' }).getAttribute('aria-selected')).toBe('true')
+  expect(titleApi.fetchLongTermMemories).toHaveBeenCalled()
+  expect(titleApi.fetchLongTermMemoryGraph).not.toHaveBeenCalled()
+})

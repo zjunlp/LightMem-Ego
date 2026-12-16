@@ -1,0 +1,5975 @@
+{
+  "video": "IPI_Demo.mp4",
+  "duration": 225.133333,
+  "fps": 2,
+  "sampled_frames": 451,
+  "sha256": "9cf5e0e3c2e9ad87e25d757053da907b17265f86ed67dc586014e59f85e731e8",
+  "provider": "DMXAPI",
+  "models": [
+    "gpt-4.1-mini",
+    "gpt-4o-transcribe",
+    "text-embedding-3-small"
+  ],
+  "units": "seconds unless _ms, video window start in seconds, tokens estimated evidence text only",
+  "text_control": [
+    {
+      "first": 2.0869,
+      "total": 2.0892
+    },
+    {
+      "first": 2.2589,
+      "total": 2.2605
+    },
+    {
+      "first": 0.9608,
+      "total": 0.9642
+    }
+  ],
+  "build_1x_intermediate": {
+    "summary": {
+      "wall": 240.7085,
+      "speed": 1,
+      "lag": [
+        71.4665,
+        41.5097,
+        11.5658,
+        19.8768,
+        17.4167,
+        60.2353,
+        30.3201,
+        17.4097
+      ],
+      "eof": 225.1489,
+      "tail": 15.5596,
+      "lag_median": 25.09845,
+      "facts": 211,
+      "windows": [
+        [
+          0.0,
+          30.0
+        ],
+        [
+          30.0,
+          60.0
+        ],
+        [
+          60.0,
+          90.0
+        ],
+        [
+          90.0,
+          120.0
+        ],
+        [
+          120.0,
+          150.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          180.0,
+          210.0
+        ],
+        [
+          210.0,
+          223.0
+        ]
+      ],
+      "asr": {
+        "n": 35,
+        "median": 2.4399,
+        "total": 162.1265,
+        "maximum": 65.3736
+      },
+      "refined": {
+        "n": 32,
+        "median": 14.1281,
+        "total": 546.158,
+        "maximum": 56.4355
+      },
+      "episode": {
+        "n": 8,
+        "median": 0.0645,
+        "total": 0.5735,
+        "maximum": 0.1386
+      },
+      "published": {
+        "n": 8,
+        "median": 0.0728,
+        "total": 0.5459,
+        "maximum": 0.0895
+      }
+    },
+    "requests": {
+      "stage": "stream",
+      "responses": {
+        "audio/transcriptions 200": 35,
+        "chat/completions 200": 32,
+        "chat/completions 400": 1
+      }
+    },
+    "events": [
+      {
+        "stage": "asr",
+        "video_end": 8.5,
+        "wall": 15.1325,
+        "seconds": 6.5153
+      },
+      {
+        "stage": "asr",
+        "video_end": 12.0,
+        "wall": 17.1922,
+        "seconds": 5.0715
+      },
+      {
+        "stage": "asr",
+        "video_end": 22.5,
+        "wall": 30.438,
+        "seconds": 7.8123
+      },
+      {
+        "stage": "asr",
+        "video_end": 30.5,
+        "wall": 34.476,
+        "seconds": 3.8379
+      },
+      {
+        "stage": "asr",
+        "video_end": 35.5,
+        "wall": 38.0412,
+        "seconds": 2.4109
+      },
+      {
+        "stage": "refined",
+        "video_end": 22.5,
+        "wall": 40.901,
+        "seconds": 10.4625
+      },
+      {
+        "stage": "asr",
+        "video_end": 39.0,
+        "wall": 42.6909,
+        "seconds": 1.7896
+      },
+      {
+        "stage": "refined",
+        "video_end": 30.5,
+        "wall": 46.1077,
+        "seconds": 11.6313
+      },
+      {
+        "stage": "refined",
+        "video_end": 35.5,
+        "wall": 52.3941,
+        "seconds": 14.3525
+      },
+      {
+        "stage": "asr",
+        "video_end": 48.5,
+        "wall": 52.903,
+        "seconds": 4.2851
+      },
+      {
+        "stage": "refined",
+        "video_end": 39.0,
+        "wall": 53.3414,
+        "seconds": 10.6501
+      },
+      {
+        "stage": "refined",
+        "video_end": 48.5,
+        "wall": 61.0126,
+        "seconds": 8.1092
+      },
+      {
+        "stage": "asr",
+        "video_end": 58.0,
+        "wall": 61.2926,
+        "seconds": 3.1289
+      },
+      {
+        "stage": "asr",
+        "video_end": 60.0,
+        "wall": 61.3447,
+        "seconds": 1.1851
+      },
+      {
+        "stage": "refined",
+        "video_end": 8.5,
+        "wall": 64.9193,
+        "seconds": 49.7864
+      },
+      {
+        "stage": "refined",
+        "video_end": 12.0,
+        "wall": 69.3149,
+        "seconds": 52.1222
+      },
+      {
+        "stage": "refined",
+        "video_end": 60.0,
+        "wall": 70.0116,
+        "seconds": 8.6665
+      },
+      {
+        "stage": "asr",
+        "video_end": 70.0,
+        "wall": 72.5847,
+        "seconds": 2.4399
+      },
+      {
+        "stage": "refined",
+        "video_end": 58.0,
+        "wall": 74.8195,
+        "seconds": 13.5265
+      },
+      {
+        "stage": "episode",
+        "video_end": 60,
+        "wall": 74.8482,
+        "seconds": 0.0284
+      },
+      {
+        "stage": "asr",
+        "video_end": 76.5,
+        "wall": 79.2063,
+        "seconds": 2.5737
+      },
+      {
+        "stage": "refined",
+        "video_end": 70.0,
+        "wall": 80.7358,
+        "seconds": 8.1507
+      },
+      {
+        "stage": "asr",
+        "video_end": 79.5,
+        "wall": 82.2046,
+        "seconds": 2.5647
+      },
+      {
+        "stage": "asr",
+        "video_end": 19.5,
+        "wall": 84.9916,
+        "seconds": 65.3736
+      },
+      {
+        "stage": "asr",
+        "video_end": 90.0,
+        "wall": 91.1915,
+        "seconds": 1.0238
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 90.0,
+        "wall": 91.1919,
+        "seconds": 0.0
+      },
+      {
+        "stage": "asr",
+        "video_end": 89.5,
+        "wall": 91.9499,
+        "seconds": 2.2556
+      },
+      {
+        "stage": "refined",
+        "video_end": 79.5,
+        "wall": 94.6008,
+        "seconds": 12.3958
+      },
+      {
+        "stage": "refined",
+        "video_end": 76.5,
+        "wall": 95.5149,
+        "seconds": 16.3082
+      },
+      {
+        "stage": "refined",
+        "video_end": 89.5,
+        "wall": 99.8221,
+        "seconds": 7.8718
+      },
+      {
+        "stage": "episode",
+        "video_end": 90,
+        "wall": 99.8804,
+        "seconds": 0.058
+      },
+      {
+        "stage": "refined",
+        "video_end": 19.5,
+        "wall": 101.3786,
+        "seconds": 16.3866
+      },
+      {
+        "stage": "episode",
+        "video_end": 30,
+        "wall": 101.428,
+        "seconds": 0.0492
+      },
+      {
+        "stage": "published",
+        "video_end": 30,
+        "wall": 101.4665,
+        "seconds": 0.0382
+      },
+      {
+        "stage": "published",
+        "video_end": 60,
+        "wall": 101.5097,
+        "seconds": 0.0431
+      },
+      {
+        "stage": "published",
+        "video_end": 90,
+        "wall": 101.5658,
+        "seconds": 0.0559
+      },
+      {
+        "stage": "asr",
+        "video_end": 100.0,
+        "wall": 102.1696,
+        "seconds": 2.0315
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 100.0,
+        "wall": 102.1698,
+        "seconds": 0.0
+      },
+      {
+        "stage": "asr",
+        "video_end": 104.0,
+        "wall": 106.0386,
+        "seconds": 1.9044
+      },
+      {
+        "stage": "asr",
+        "video_end": 107.5,
+        "wall": 110.1206,
+        "seconds": 2.4552
+      },
+      {
+        "stage": "refined",
+        "video_end": 104.0,
+        "wall": 116.2024,
+        "seconds": 10.1633
+      },
+      {
+        "stage": "asr",
+        "video_end": 117.5,
+        "wall": 119.7334,
+        "seconds": 2.103
+      },
+      {
+        "stage": "refined",
+        "video_end": 107.5,
+        "wall": 122.6799,
+        "seconds": 12.5588
+      },
+      {
+        "stage": "asr",
+        "video_end": 120.0,
+        "wall": 122.8335,
+        "seconds": 2.6593
+      },
+      {
+        "stage": "asr",
+        "video_end": 126.5,
+        "wall": 128.6289,
+        "seconds": 1.9572
+      },
+      {
+        "stage": "refined",
+        "video_end": 117.5,
+        "wall": 134.6208,
+        "seconds": 14.887
+      },
+      {
+        "stage": "asr",
+        "video_end": 136.5,
+        "wall": 138.8363,
+        "seconds": 2.1643
+      },
+      {
+        "stage": "refined",
+        "video_end": 120.0,
+        "wall": 139.7363,
+        "seconds": 16.9025
+      },
+      {
+        "stage": "episode",
+        "video_end": 120,
+        "wall": 139.8126,
+        "seconds": 0.0761
+      },
+      {
+        "stage": "published",
+        "video_end": 120,
+        "wall": 139.8768,
+        "seconds": 0.0639
+      },
+      {
+        "stage": "refined",
+        "video_end": 126.5,
+        "wall": 140.3385,
+        "seconds": 11.7092
+      },
+      {
+        "stage": "asr",
+        "video_end": 147.0,
+        "wall": 149.6641,
+        "seconds": 2.5199
+      },
+      {
+        "stage": "refined",
+        "video_end": 136.5,
+        "wall": 151.7615,
+        "seconds": 12.9248
+      },
+      {
+        "stage": "asr",
+        "video_end": 150.0,
+        "wall": 152.5389,
+        "seconds": 2.3939
+      },
+      {
+        "stage": "asr",
+        "video_end": 160.0,
+        "wall": 162.2992,
+        "seconds": 2.1165
+      },
+      {
+        "stage": "refined",
+        "video_end": 147.0,
+        "wall": 163.8474,
+        "seconds": 14.1829
+      },
+      {
+        "stage": "asr",
+        "video_end": 164.5,
+        "wall": 166.7386,
+        "seconds": 2.0564
+      },
+      {
+        "stage": "refined",
+        "video_end": 150.0,
+        "wall": 167.2766,
+        "seconds": 14.7373
+      },
+      {
+        "stage": "episode",
+        "video_end": 150,
+        "wall": 167.3348,
+        "seconds": 0.058
+      },
+      {
+        "stage": "published",
+        "video_end": 150,
+        "wall": 167.4167,
+        "seconds": 0.0817
+      },
+      {
+        "stage": "refined",
+        "video_end": 160.0,
+        "wall": 168.8841,
+        "seconds": 6.5844
+      },
+      {
+        "stage": "asr",
+        "video_end": 172.0,
+        "wall": 174.2339,
+        "seconds": 2.0495
+      },
+      {
+        "stage": "refined",
+        "video_end": 164.5,
+        "wall": 174.6105,
+        "seconds": 7.8717
+      },
+      {
+        "stage": "asr",
+        "video_end": 180.0,
+        "wall": 183.6156,
+        "seconds": 3.4297
+      },
+      {
+        "stage": "asr",
+        "video_end": 184.0,
+        "wall": 185.6206,
+        "seconds": 1.4738
+      },
+      {
+        "stage": "asr",
+        "video_end": 188.5,
+        "wall": 190.5138,
+        "seconds": 1.7572
+      },
+      {
+        "stage": "refined",
+        "video_end": 172.0,
+        "wall": 191.2011,
+        "seconds": 16.9667
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 188.5,
+        "wall": 196.0492,
+        "seconds": 5.535
+      },
+      {
+        "stage": "asr",
+        "video_end": 198.5,
+        "wall": 200.6693,
+        "seconds": 1.9832
+      },
+      {
+        "stage": "asr",
+        "video_end": 208.5,
+        "wall": 212.0461,
+        "seconds": 3.3886
+      },
+      {
+        "stage": "asr",
+        "video_end": 210.0,
+        "wall": 213.739,
+        "seconds": 3.5523
+      },
+      {
+        "stage": "refined",
+        "video_end": 184.0,
+        "wall": 213.9676,
+        "seconds": 28.3466
+      },
+      {
+        "stage": "refined",
+        "video_end": 198.5,
+        "wall": 214.7431,
+        "seconds": 14.0734
+      },
+      {
+        "stage": "asr",
+        "video_end": 213.0,
+        "wall": 218.5493,
+        "seconds": 5.4176
+      },
+      {
+        "stage": "eof",
+        "video_end": 223.0,
+        "wall": 225.1489,
+        "seconds": 225.1489
+      },
+      {
+        "stage": "asr",
+        "video_end": 223.0,
+        "wall": 225.6343,
+        "seconds": 2.4451
+      },
+      {
+        "stage": "refined",
+        "video_end": 210.0,
+        "wall": 230.0855,
+        "seconds": 16.3462
+      },
+      {
+        "stage": "refined",
+        "video_end": 208.5,
+        "wall": 230.3625,
+        "seconds": 18.3147
+      },
+      {
+        "stage": "episode",
+        "video_end": 210,
+        "wall": 230.4336,
+        "seconds": 0.0709
+      },
+      {
+        "stage": "refined",
+        "video_end": 213.0,
+        "wall": 237.0885,
+        "seconds": 18.5389
+      },
+      {
+        "stage": "refined",
+        "video_end": 223.0,
+        "wall": 239.8283,
+        "seconds": 14.1938
+      },
+      {
+        "stage": "episode",
+        "video_end": 223.0,
+        "wall": 239.9672,
+        "seconds": 0.1386
+      },
+      {
+        "stage": "refined",
+        "video_end": 180.0,
+        "wall": 240.0515,
+        "seconds": 56.4355
+      },
+      {
+        "stage": "episode",
+        "video_end": 180,
+        "wall": 240.1461,
+        "seconds": 0.0943
+      },
+      {
+        "stage": "published",
+        "video_end": 180,
+        "wall": 240.2353,
+        "seconds": 0.0889
+      },
+      {
+        "stage": "published",
+        "video_end": 210,
+        "wall": 240.3201,
+        "seconds": 0.0847
+      },
+      {
+        "stage": "published",
+        "video_end": 223.0,
+        "wall": 240.4097,
+        "seconds": 0.0895
+      }
+    ],
+    "http": []
+  },
+  "build_1_5x": {
+    "summary": {
+      "wall": 164.3881,
+      "speed": 1.5,
+      "lag": [
+        16.3078,
+        47.8458,
+        27.971,
+        16.8749,
+        18.5683,
+        18.0543,
+        24.0685,
+        14.1622
+      ],
+      "eof": 150.203,
+      "tail": 14.1851,
+      "lag_median": 18.311300000000003,
+      "facts": 220,
+      "windows": [
+        [
+          0.0,
+          30.0
+        ],
+        [
+          30.0,
+          60.0
+        ],
+        [
+          60.0,
+          90.0
+        ],
+        [
+          90.0,
+          120.0
+        ],
+        [
+          120.0,
+          150.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          180.0,
+          210.0
+        ],
+        [
+          210.0,
+          225.0
+        ]
+      ],
+      "asr": {
+        "n": 36,
+        "median": 2.1799,
+        "total": 83.5036,
+        "maximum": 3.7222
+      },
+      "refined": {
+        "n": 33,
+        "median": 13.2907,
+        "total": 453.8544,
+        "maximum": 45.937
+      },
+      "episode": {
+        "n": 8,
+        "median": 0.0687,
+        "total": 0.5519,
+        "maximum": 0.1036
+      },
+      "published": {
+        "n": 8,
+        "median": 0.122,
+        "total": 0.9601,
+        "maximum": 0.1845
+      }
+    },
+    "requests": {
+      "stage": "stream",
+      "responses": {
+        "audio/transcriptions 200": 36,
+        "chat/completions 200": 33,
+        "chat/completions transport_error": 1
+      }
+    },
+    "events": [
+      {
+        "stage": "asr",
+        "video_end": 8.5,
+        "wall": 9.5192,
+        "seconds": 3.7222
+      },
+      {
+        "stage": "asr",
+        "video_end": 12.0,
+        "wall": 11.4902,
+        "seconds": 3.3582
+      },
+      {
+        "stage": "asr",
+        "video_end": 19.5,
+        "wall": 15.3101,
+        "seconds": 2.1786
+      },
+      {
+        "stage": "asr",
+        "video_end": 22.5,
+        "wall": 16.5815,
+        "seconds": 1.4559
+      },
+      {
+        "stage": "refined",
+        "video_end": 12.0,
+        "wall": 22.102,
+        "seconds": 10.6113
+      },
+      {
+        "stage": "asr",
+        "video_end": 30.5,
+        "wall": 22.622,
+        "seconds": 2.1146
+      },
+      {
+        "stage": "refined",
+        "video_end": 19.5,
+        "wall": 23.5589,
+        "seconds": 8.2486
+      },
+      {
+        "stage": "asr",
+        "video_end": 35.5,
+        "wall": 25.7166,
+        "seconds": 1.8799
+      },
+      {
+        "stage": "refined",
+        "video_end": 22.5,
+        "wall": 26.205,
+        "seconds": 9.6232
+      },
+      {
+        "stage": "refined",
+        "video_end": 8.5,
+        "wall": 28.1061,
+        "seconds": 18.5866
+      },
+      {
+        "stage": "asr",
+        "video_end": 39.0,
+        "wall": 29.0996,
+        "seconds": 2.9357
+      },
+      {
+        "stage": "asr",
+        "video_end": 48.5,
+        "wall": 35.6127,
+        "seconds": 3.1479
+      },
+      {
+        "stage": "refined",
+        "video_end": 30.5,
+        "wall": 36.1577,
+        "seconds": 13.5355
+      },
+      {
+        "stage": "episode",
+        "video_end": 30,
+        "wall": 36.1847,
+        "seconds": 0.0268
+      },
+      {
+        "stage": "published",
+        "video_end": 30,
+        "wall": 36.3078,
+        "seconds": 0.1191
+      },
+      {
+        "stage": "refined",
+        "video_end": 35.5,
+        "wall": 37.5726,
+        "seconds": 11.8558
+      },
+      {
+        "stage": "refined",
+        "video_end": 39.0,
+        "wall": 39.0728,
+        "seconds": 9.973
+      },
+      {
+        "stage": "asr",
+        "video_end": 60.0,
+        "wall": 41.6566,
+        "seconds": 1.3928
+      },
+      {
+        "stage": "asr",
+        "video_end": 58.0,
+        "wall": 42.2997,
+        "seconds": 3.4125
+      },
+      {
+        "stage": "refined",
+        "video_end": 48.5,
+        "wall": 46.3196,
+        "seconds": 10.7068
+      },
+      {
+        "stage": "asr",
+        "video_end": 70.0,
+        "wall": 48.9068,
+        "seconds": 2.0881
+      },
+      {
+        "stage": "asr",
+        "video_end": 76.5,
+        "wall": 53.5992,
+        "seconds": 2.4079
+      },
+      {
+        "stage": "refined",
+        "video_end": 58.0,
+        "wall": 55.3067,
+        "seconds": 13.0067
+      },
+      {
+        "stage": "asr",
+        "video_end": 79.5,
+        "wall": 55.9391,
+        "seconds": 2.7382
+      },
+      {
+        "stage": "asr",
+        "video_end": 90.0,
+        "wall": 61.4059,
+        "seconds": 1.1712
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 90.0,
+        "wall": 61.4061,
+        "seconds": 0.0
+      },
+      {
+        "stage": "refined",
+        "video_end": 76.5,
+        "wall": 61.495,
+        "seconds": 7.8956
+      },
+      {
+        "stage": "asr",
+        "video_end": 89.5,
+        "wall": 63.4079,
+        "seconds": 3.5435
+      },
+      {
+        "stage": "refined",
+        "video_end": 70.0,
+        "wall": 65.0901,
+        "seconds": 16.1831
+      },
+      {
+        "stage": "asr",
+        "video_end": 100.0,
+        "wall": 69.1025,
+        "seconds": 2.2625
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 100.0,
+        "wall": 69.1027,
+        "seconds": 0.0
+      },
+      {
+        "stage": "refined",
+        "video_end": 79.5,
+        "wall": 69.5446,
+        "seconds": 13.6052
+      },
+      {
+        "stage": "asr",
+        "video_end": 104.0,
+        "wall": 72.041,
+        "seconds": 2.5093
+      },
+      {
+        "stage": "asr",
+        "video_end": 107.5,
+        "wall": 73.2471,
+        "seconds": 1.3584
+      },
+      {
+        "stage": "refined",
+        "video_end": 89.5,
+        "wall": 77.6954,
+        "seconds": 14.2874
+      },
+      {
+        "stage": "episode",
+        "video_end": 90,
+        "wall": 77.7581,
+        "seconds": 0.0624
+      },
+      {
+        "stage": "asr",
+        "video_end": 117.5,
+        "wall": 81.5886,
+        "seconds": 3.066
+      },
+      {
+        "stage": "asr",
+        "video_end": 120.0,
+        "wall": 82.3419,
+        "seconds": 2.0844
+      },
+      {
+        "stage": "asr",
+        "video_end": 126.5,
+        "wall": 86.5762,
+        "seconds": 1.9185
+      },
+      {
+        "stage": "refined",
+        "video_end": 104.0,
+        "wall": 87.544,
+        "seconds": 15.5028
+      },
+      {
+        "stage": "refined",
+        "video_end": 60.0,
+        "wall": 87.5937,
+        "seconds": 45.937
+      },
+      {
+        "stage": "episode",
+        "video_end": 60,
+        "wall": 87.6611,
+        "seconds": 0.0607
+      },
+      {
+        "stage": "published",
+        "video_end": 60,
+        "wall": 87.8458,
+        "seconds": 0.1845
+      },
+      {
+        "stage": "published",
+        "video_end": 90,
+        "wall": 87.971,
+        "seconds": 0.125
+      },
+      {
+        "stage": "refined",
+        "video_end": 107.5,
+        "wall": 88.5702,
+        "seconds": 15.3229
+      },
+      {
+        "stage": "asr",
+        "video_end": 136.5,
+        "wall": 94.7742,
+        "seconds": 3.556
+      },
+      {
+        "stage": "refined",
+        "video_end": 120.0,
+        "wall": 94.8874,
+        "seconds": 12.5453
+      },
+      {
+        "stage": "refined",
+        "video_end": 117.5,
+        "wall": 96.7909,
+        "seconds": 15.2022
+      },
+      {
+        "stage": "episode",
+        "video_end": 120,
+        "wall": 96.8189,
+        "seconds": 0.0277
+      },
+      {
+        "stage": "published",
+        "video_end": 120,
+        "wall": 96.8749,
+        "seconds": 0.0559
+      },
+      {
+        "stage": "asr",
+        "video_end": 147.0,
+        "wall": 99.9896,
+        "seconds": 1.8531
+      },
+      {
+        "stage": "asr",
+        "video_end": 150.0,
+        "wall": 101.5353,
+        "seconds": 1.3981
+      },
+      {
+        "stage": "refined",
+        "video_end": 126.5,
+        "wall": 103.7834,
+        "seconds": 17.2071
+      },
+      {
+        "stage": "refined",
+        "video_end": 136.5,
+        "wall": 108.0653,
+        "seconds": 13.2907
+      },
+      {
+        "stage": "asr",
+        "video_end": 160.0,
+        "wall": 109.063,
+        "seconds": 2.2171
+      },
+      {
+        "stage": "asr",
+        "video_end": 164.5,
+        "wall": 111.9508,
+        "seconds": 2.1053
+      },
+      {
+        "stage": "refined",
+        "video_end": 147.0,
+        "wall": 114.3364,
+        "seconds": 14.3465
+      },
+      {
+        "stage": "asr",
+        "video_end": 172.0,
+        "wall": 117.9413,
+        "seconds": 3.0963
+      },
+      {
+        "stage": "refined",
+        "video_end": 150.0,
+        "wall": 118.3503,
+        "seconds": 16.8146
+      },
+      {
+        "stage": "episode",
+        "video_end": 150,
+        "wall": 118.4256,
+        "seconds": 0.075
+      },
+      {
+        "stage": "published",
+        "video_end": 150,
+        "wall": 118.5683,
+        "seconds": 0.1425
+      },
+      {
+        "stage": "asr",
+        "video_end": 180.0,
+        "wall": 122.6411,
+        "seconds": 2.4888
+      },
+      {
+        "stage": "refined",
+        "video_end": 160.0,
+        "wall": 122.7263,
+        "seconds": 13.6631
+      },
+      {
+        "stage": "asr",
+        "video_end": 184.0,
+        "wall": 124.4823,
+        "seconds": 1.6444
+      },
+      {
+        "stage": "refined",
+        "video_end": 164.5,
+        "wall": 125.3392,
+        "seconds": 13.388
+      },
+      {
+        "stage": "refined",
+        "video_end": 172.0,
+        "wall": 125.907,
+        "seconds": 7.9653
+      },
+      {
+        "stage": "asr",
+        "video_end": 188.5,
+        "wall": 127.3491,
+        "seconds": 1.4891
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 188.5,
+        "wall": 127.3493,
+        "seconds": 0.0
+      },
+      {
+        "stage": "asr",
+        "video_end": 198.5,
+        "wall": 134.6612,
+        "seconds": 2.1812
+      },
+      {
+        "stage": "refined",
+        "video_end": 184.0,
+        "wall": 134.7518,
+        "seconds": 10.2692
+      },
+      {
+        "stage": "refined",
+        "video_end": 180.0,
+        "wall": 137.8433,
+        "seconds": 15.2019
+      },
+      {
+        "stage": "episode",
+        "video_end": 180,
+        "wall": 137.947,
+        "seconds": 0.1036
+      },
+      {
+        "stage": "published",
+        "video_end": 180,
+        "wall": 138.0543,
+        "seconds": 0.107
+      },
+      {
+        "stage": "asr",
+        "video_end": 208.5,
+        "wall": 141.7073,
+        "seconds": 2.5526
+      },
+      {
+        "stage": "asr",
+        "video_end": 210.0,
+        "wall": 141.9293,
+        "seconds": 1.7433
+      },
+      {
+        "stage": "asr",
+        "video_end": 213.0,
+        "wall": 143.6034,
+        "seconds": 1.4454
+      },
+      {
+        "stage": "refined",
+        "video_end": 198.5,
+        "wall": 144.5121,
+        "seconds": 9.8507
+      },
+      {
+        "stage": "refined",
+        "video_end": 208.5,
+        "wall": 149.2612,
+        "seconds": 7.5535
+      },
+      {
+        "stage": "eof",
+        "video_end": 225.0,
+        "wall": 150.203,
+        "seconds": 150.203
+      },
+      {
+        "stage": "asr",
+        "video_end": 225.0,
+        "wall": 151.7519,
+        "seconds": 1.5545
+      },
+      {
+        "stage": "asr",
+        "video_end": 223.0,
+        "wall": 152.2574,
+        "seconds": 3.4321
+      },
+      {
+        "stage": "refined",
+        "video_end": 213.0,
+        "wall": 156.6272,
+        "seconds": 13.0235
+      },
+      {
+        "stage": "refined",
+        "video_end": 225.0,
+        "wall": 159.767,
+        "seconds": 8.0148
+      },
+      {
+        "stage": "refined",
+        "video_end": 223.0,
+        "wall": 160.9889,
+        "seconds": 8.7311
+      },
+      {
+        "stage": "episode",
+        "video_end": 225.0,
+        "wall": 161.0846,
+        "seconds": 0.0954
+      },
+      {
+        "stage": "refined",
+        "video_end": 210.0,
+        "wall": 163.8351,
+        "seconds": 21.9054
+      },
+      {
+        "stage": "episode",
+        "video_end": 210,
+        "wall": 163.9357,
+        "seconds": 0.1003
+      },
+      {
+        "stage": "published",
+        "video_end": 210,
+        "wall": 164.0685,
+        "seconds": 0.1326
+      },
+      {
+        "stage": "published",
+        "video_end": 225.0,
+        "wall": 164.1622,
+        "seconds": 0.0935
+      }
+    ],
+    "http": [
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.7787
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.244
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.074
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.3419
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.5338
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.9144
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.0561
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.582
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.5494
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 18.4505
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.744
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.9005
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 13.325
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.5337
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.9235
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.1762
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.1469
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.4607
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.9623
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.189
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 12.7045
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.6078
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.0075
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.6592
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.2889
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 15.977
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.0092
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 13.5135
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.2833
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.1503
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": "transport_error",
+        "seconds": 35.4314
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 14.0039
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.7319
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.9013
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.7146
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 15.2297
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.4467
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 15.2747
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.4106
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 12.2891
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 14.9347
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.7376
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.2897
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 16.9689
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 13.1028
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.1022
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.9645
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 14.1435
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.9929
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 16.7358
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.3535
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 13.4935
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.5339
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 13.1534
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.7452
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.3544
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.0463
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.2103
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 15.0104
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.4107
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.6332
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.3001
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.6164
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.3495
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.4542
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.305
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 12.9413
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.9408
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.528
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 21.824
+      }
+    ]
+  },
+  "qa_1x_intermediate": {
+    "summary": {
+      "wall": 98.8396,
+      "first": 28.0821,
+      "warm": {
+        "n": 7,
+        "median": 9.649,
+        "total": 70.5334,
+        "maximum": 15.3603
+      },
+      "median": 10.203199999999999,
+      "tokens": 41443,
+      "chat/completions": {
+        "n": 8,
+        "median": 6.9618,
+        "total": 53.147,
+        "maximum": 8.6327
+      },
+      "embeddings": {
+        "n": 13,
+        "median": 1.1547,
+        "total": 33.4101,
+        "maximum": 6.8041
+      },
+      "long_term_retrieval_ms": {
+        "n": 8,
+        "median": 1133.5,
+        "total": 14631,
+        "maximum": 6889
+      },
+      "generation_ms": {
+        "n": 8,
+        "median": 7075.5,
+        "total": 54052,
+        "maximum": 8882
+      },
+      "evidence_pack_ms": {
+        "n": 8,
+        "median": 245.5,
+        "total": 8132,
+        "maximum": 3777
+      }
+    },
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫“IPIBench”，全称为“Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams”（连续流下多模态大模型交互主动智能评测基准）。结尾的标语中与该基准并列出现的智能体叫“IPI-Agent”。（依据时间0.0秒的标题幻灯片及相关描述）",
+        "seconds": 28.0821,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 2301,
+        "frames": [
+          0.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 21541,
+          "long_term_retrieval_ms": 958,
+          "evidence_pack_ms": 35,
+          "generation_ms": 5444,
+          "image_blocks_count": 1,
+          "cache_hit": false
+        },
+        "index": 1,
+        "window_starts": [
+          0
+        ],
+        "covered": false
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "status": "ok",
+        "answer": "根据提供的证据：\n\n- 第55秒左右的户外道路场景中，正在演示一个人骑滑板并努力保持平衡的动作，此人双臂张开以维持平衡，随后失去平衡摔倒（发生在大约48.5秒到55.5秒之间，55秒时人处于骑滑板且双手扩展保持平衡的状态）。\n\n- 第95秒左右的体育场内场景没有直接可见的影像证据，90至100秒间无视觉证据；但在稍后（约100秒）可见运动员完成跳高动作，因此95秒具体动作无法直接确认。\n\n总结：\n\n第55秒左右户外道路上演示的动作是骑滑板并伸展双臂保持平衡；第95秒左右体育场内的动作因缺少直接画面，无法确定具体动作。",
+        "seconds": 4.6216,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 4320,
+        "frames": [],
+        "generation_status": "text_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1196,
+          "evidence_pack_ms": 20,
+          "generation_ms": 3389,
+          "image_blocks_count": 0,
+          "cache_hit": true
+        },
+        "index": 2,
+        "window_starts": [
+          30,
+          90
+        ],
+        "covered": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "status": "ok",
+        "answer": "在约第75秒的第一视角厨房画面（mst_evd_000060_000090证据段60.0-90.0秒）中，没有直接证据显示有家电被打开，画面中主要出现的是放置和举起盘子，并无电器如烤箱、微波炉等明显开启的动作或状态。\n\n在约第155秒的第一视角厨房画面（mst_evd_000150_000180证据段150.0-180.0秒，带图像frame_000310.jpg）中，显然有烤面包机（toaster）处于打开状态，可以看到手正拿着面包片靠近烤面包机内部的金属架，且冰箱门是打开的，但冰箱门状态不算“打开家电”行为，而烤面包机处于使用中状态。\n\n总结：\n- 约75秒时厨房画面中无明确开着的家电。\n- 约155秒时厨房画面中打开且使用的是烤面包机。",
+        "seconds": 8.9573,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 4587,
+        "frames": [
+          155.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1038,
+          "evidence_pack_ms": 33,
+          "generation_ms": 7873,
+          "image_blocks_count": 1,
+          "cache_hit": true
+        },
+        "index": 3,
+        "window_starts": [
+          60,
+          150
+        ],
+        "covered": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "status": "ok",
+        "answer": "根据提供的证据分析：\n\n1. 画面里先出现的是穿红衣服坐在桌旁的人，这人在视频中出现在90秒至150秒的时间段内，尤其在117.5秒-120秒时，明确可见一名穿红色连帽衫并戴眼镜的人坐在沙发上（证据mst_evd_000090_000120，mst_evd_000120_000150，时间117.5-120秒及120-126.5秒）。\n\n2. 之后才出现烘烤中的面包片。具体时间段为126.5秒开始，人开始将面包片放到传送带上送入烤面包机，之后136.5秒至147秒可以看到面包片正在烤箱内部烘烤，随后人取出烤好的面包片（证据mst_evd_000120_000150，时间126.5-147秒）。\n\n总结：\n- 穿红衣服坐在桌旁的人最早明确出现时间为117.5秒-120秒，坐在沙发旁。\n- 机器里烘烤的面包随后出现，始于126.5秒人放面包片进烤箱，136.5秒-147秒面包在烘烤中。\n\n因此画面里是先出现穿红衣服坐在桌旁的人，后出现机器中烘烤的面包。",
+        "seconds": 10.7574,
+        "query_type": "entity_tracking",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 6830,
+        "frames": [
+          120.0,
+          150.0,
+          100.0,
+          210.0,
+          30.5,
+          180.0,
+          60.0,
+          0.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000223",
+          "mst_evd_000030_000060",
+          "mst_evd_000180_000210",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1149,
+          "evidence_pack_ms": 3304,
+          "generation_ms": 6278,
+          "image_blocks_count": 8,
+          "cache_hit": true
+        },
+        "index": 4,
+        "window_starts": [
+          120,
+          150,
+          90,
+          210,
+          30,
+          180,
+          60,
+          0
+        ],
+        "covered": true
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "status": "ok",
+        "answer": "视频中跳高比赛画面最早出现时间是在大约90秒到120秒之间，其中90-100秒段具体有运动员跳过跳高横杆的镜头，场景是在奥运体育场的室外跑道和跳高区，有运动员、观众、计分牌、摄像机等；而三文鱼烤串的画面则出现在210秒到223秒之间，显示三文鱼和柠檬片串在烧烤架上烤制，有烤架、夹子、红色椅子、室内的门和电视等室内环境。  \n\n因此，跳高比赛画面先于三文鱼烤串画面出现。\n\n具体场景描述：\n- 跳高比赛场景是在奥运体育场的室外跳高场地，有运动员准备跳跃，室外环境有跑道、看台、摄像设备和运动员；\n- 三文鱼烤串场景是在室内，有一个人在红色椅子上坐着，旁边有烤架，串好的三文鱼和柠檬片在烤架上烤制，室内还有电视机和门。\n\n综上，跳高比赛先出现，场景为室外体育比赛场地；三文鱼烤串后出现，场景为室内烤串环境。",
+        "seconds": 13.8776,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 6830,
+        "frames": [
+          210.0,
+          191.5,
+          143.5,
+          180.0,
+          37.5,
+          12.0,
+          55.5,
+          164.5,
+          72.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000223",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000000_000030",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1192,
+          "evidence_pack_ms": 3777,
+          "generation_ms": 8882,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 5,
+        "window_starts": [
+          210,
+          90,
+          60,
+          180,
+          150,
+          30,
+          0,
+          120
+        ],
+        "covered": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "status": "ok",
+        "answer": "第135秒左右展示的是两片面包，经过商业烤面包机烘烤后变成烤面包片（轻微焦黄）；第205秒左右展示的是带有三文鱼块和柠檬片的木质串烧，三文鱼串正在烤架上烤制。",
+        "seconds": 7.3102,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 2915,
+        "frames": [
+          205.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1091,
+          "evidence_pack_ms": 41,
+          "generation_ms": 6161,
+          "image_blocks_count": 1,
+          "cache_hit": true
+        },
+        "index": 6,
+        "window_starts": [
+          120,
+          180
+        ],
+        "covered": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "status": "ok",
+        "answer": "根据最后一张清晰包含幻灯片内容的证据（mst_evd_000000_000030，0.0-30.0秒），虽然没有明确提及“最后的幻灯片”，视频中展示的多个幻灯片主题属于IPIbench相关内容，涵盖了以下两个重点项目方向：\n\n1. **Proactive Monitoring（主动监控）** - 这是三个交互分类之一，在多处幻灯片中提到，强调持续且多轮的主动智能监控。\n\n2. **IPI-Agent（IPI代理）框架** - 具体展示了IPI-Agent如何协调查询到达和持续监控，涉及代理的训练无监督框架和多项机制，如Temporal-Gating（时序门控机制）等。\n\n因此，最后的幻灯片中提到的两个项目是**Proactive Monitoring**和**IPI-Agent框架**。\n\n注意：视频和幻灯片中没有显示明确标注“最后一张幻灯片”的情况，但以上内容是基于提供的不同时间段幻灯片中多次重复和突出展示的主题。",
+        "seconds": 9.649,
+        "query_type": "speech_query",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 6830,
+        "frames": [
+          100.0,
+          120.0,
+          0.0,
+          30.5,
+          60.0,
+          210.0,
+          180.0,
+          150.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000090_000120",
+          "mst_evd_000000_000030",
+          "mst_evd_000030_000060",
+          "mst_evd_000060_000090",
+          "mst_evd_000210_000223",
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1118,
+          "evidence_pack_ms": 450,
+          "generation_ms": 8054,
+          "image_blocks_count": 8,
+          "cache_hit": true
+        },
+        "index": 7,
+        "window_starts": [
+          90,
+          0,
+          30,
+          60,
+          210,
+          120,
+          180,
+          150
+        ],
+        "covered": true
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "status": "ok",
+        "answer": "根据提供的所有证据和视频截帧内容，视频中未出现任何明确画面或信息显示红衣人买了一张去巴黎的机票。\n\n具体说明：\n- 视频中红衣人多次出现在沙发上坐着、微笑、移动姿态的画面（90-120秒段），没有任何电子设备界面显示机票购买，亦无显示票据、旅行相关物品或与机票购买有关的对话或文本提示。\n- 其他时间段中也没有关于红衣人购买或持有去巴黎机票的直接视觉证据或文字证据。\n- 视频内容主要关于生活场景、厨房操作、运动赛事和其他无关主题，没有涉及任何旅行或机票购买行为。\n\n综上所述，没有明确证据表明视频中红衣人买了一张去巴黎的机票。",
+        "seconds": 15.3603,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 6830,
+        "frames": [
+          100.0,
+          120.0,
+          210.0,
+          150.0,
+          60.0,
+          180.0,
+          30.5,
+          0.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000223",
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 6889,
+          "evidence_pack_ms": 472,
+          "generation_ms": 7971,
+          "image_blocks_count": 8,
+          "cache_hit": true
+        },
+        "index": 8,
+        "window_starts": [
+          90,
+          210,
+          120,
+          150,
+          60,
+          180,
+          30,
+          0
+        ]
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.6043
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.2773
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 5.4258
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 5.0102
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.9851
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.9073
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.3914
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1547
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.3791
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0006
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.8345
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0715
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.0999
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0774
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.6327
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0422
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.0832
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0496
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.9026
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 6.8041
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.8236
+      }
+    ]
+  },
+  "qa_1_5x_before": {
+    "summary": {
+      "wall": 69.0659,
+      "first": 14.3885,
+      "warm": {
+        "n": 7,
+        "median": 7.2593,
+        "total": 54.4601,
+        "maximum": 11.7706
+      },
+      "median": 7.98785,
+      "tokens": 38951,
+      "chat/completions": {
+        "n": 8,
+        "median": 4.4149,
+        "total": 41.1065,
+        "maximum": 9.8918
+      },
+      "embeddings": {
+        "n": 11,
+        "median": 1.1309,
+        "total": 16.4799,
+        "maximum": 3.0014
+      },
+      "long_term_retrieval_ms": {
+        "n": 8,
+        "median": 1151.0,
+        "total": 9060,
+        "maximum": 1300
+      },
+      "generation_ms": {
+        "n": 8,
+        "median": 4487.0,
+        "total": 41710,
+        "maximum": 9947
+      },
+      "evidence_pack_ms": {
+        "n": 8,
+        "median": 71.5,
+        "total": 8113,
+        "maximum": 3738
+      }
+    },
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫“IPIBench”，全称为“IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams”（图0.0秒处证据）。  \n结尾的标语中与这个基准并列出现的智能体叫“IPI-Agent”（图225.0秒处证据）。标语为“IPIBench reveals the gap. IPI-Agent closes it.”（IPIBench揭示差距，IPI-Agent弥补差距）。",
+        "seconds": 14.3885,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 3464,
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 9715,
+          "long_term_retrieval_ms": 904,
+          "evidence_pack_ms": 58,
+          "generation_ms": 3604,
+          "image_blocks_count": 2,
+          "cache_hit": false
+        },
+        "index": 1,
+        "window_starts": [
+          0,
+          210
+        ],
+        "covered": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "status": "ok",
+        "answer": "第55秒左右（具体画面为53秒、55.5秒、56秒）的户外道路上，有一个人正在滑滑板。到55.5秒时，该人双臂张开，呈现出失去平衡的状态，接着56秒时人已经摔倒在地，显示他正在滑滑板过程中失去平衡并摔倒。\n\n第95秒左右（93~97秒）体育场内的画面缺失，没有直接视觉证据显示该时间段有人物动作，因此无法确定体育场里在演示什么动作。\n\n总结：\n- 55秒左右户外道路：滑滑板并逐渐失去平衡摔倒的动作；\n- 95秒左右体育场：无同步直接视觉证据，动作不明。",
+        "seconds": 7.2593,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 5041,
+        "frames": [
+          53.0,
+          55.5,
+          56.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 983,
+          "evidence_pack_ms": 60,
+          "generation_ms": 6202,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 2,
+        "window_starts": [
+          30,
+          90
+        ],
+        "covered": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "status": "ok",
+        "answer": "第75秒（73.0-77.0秒）第一视角厨房画面中，没有直接或明确证据显示有家电被打开，画面显示有人将碗放在厨房操作台附近，操作台上有灶台但未见开火，且76.5秒图片显示厨房操作台空无手或人，整体无开家电的直接可见动作。\n\n第155秒（155.0秒）第一视角厨房画面中，有明显显示烤面包机内有金属架（toaster），且人在手持一片面包靠近烤面包机，有证据说明此时烤面包机处于“打开”状态（显示有人正在用烤面包机操作或使用）。此外，此时冰箱门打开，且有生肉等食材取出，但冰箱门是否开足以判定为“家电打开”不是重点，重点是烤面包机明确存在加热使用状态。\n\n综上：\n- 约第75秒时厨房画面没有可确认打开的家电。\n- 约第155秒时厨房画面中打开并使用的家电是烤面包机。",
+        "seconds": 6.4917,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 4334,
+        "frames": [
+          73.0,
+          155.0,
+          76.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1273,
+          "evidence_pack_ms": 68,
+          "generation_ms": 5136,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 3,
+        "window_starts": [
+          60,
+          150
+        ],
+        "covered": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "status": "ok",
+        "answer": "根据提供的证据，画面中先出现的是穿红衣服坐在桌旁的人，然后才是机器里烘烤的面包。\n\n具体描述如下：\n\n1. 先出现穿红衣服坐在桌旁的人：\n- 120.0秒画面显示，一名穿红色夹克的男子坐在靠近白色桌子的沙发上，桌上有紫色花瓶和黄色花朵（mst_evd_000120_000150，120.0-126.5秒）。\n- 此人坐着，双手置于桌边，房间明亮，背景有大窗户，位置固定在沙发上直到150秒左右。\n\n2. 先出现机器里烘烤的面包的场景：\n- 从136.5秒开始，画面出现两片面包放入烤面包机内，烘烤中，面包在加热元件下发出微红光（mst_evd_000120_000150，136.5-147.0秒）。\n- 147.0-150.0秒，面包片仍在加热架上烘烤，人手靠近面包准备操作。\n\n综上，观察到穿红衣服的人坐着的画面最早出现在120秒，面包机内的烘烤面包画面出现在136.5秒之后，因此画面中先出现的是穿红衣服坐在桌旁的人，后出现机器里烘烤的面包。",
+        "seconds": 11.7706,
+        "query_type": "entity_tracking",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          164.5,
+          64.5,
+          67.5,
+          191.5,
+          70.0,
+          164.0,
+          30.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1300,
+          "evidence_pack_ms": 3738,
+          "generation_ms": 6703,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 4,
+        "window_starts": [
+          120,
+          150,
+          30,
+          180,
+          90,
+          210,
+          60,
+          0
+        ],
+        "covered": true
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "status": "ok",
+        "answer": "跳高比赛的画面先出现，时间段约在60秒到120秒之间（具体高跳过程见60s到90s及100s到120s时间段），场景是在伦敦2012年奥运会体育场内，有运动员准备和完成跳高动作，背景是有观众和比赛设施的户外体育场。\n\n三文鱼烤串的画面随后出现，时间段约在210秒到225秒之间，场景是在室内厨房或类似烹饪环境，有多条插着柠檬片和三文鱼的串放在烤架上烤制，有夹子在翻转其中一串，背景有红色椅子和门等室内物品。\n\n总结：跳高比赛比三文鱼烤串的场景先出现，跳高比赛是在奥运体育场的室外运动现场，三文鱼烤串是在室内烹饪场景。",
+        "seconds": 8.7164,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          210.0,
+          117.5,
+          120.0,
+          67.0,
+          180.0,
+          160.0,
+          191.5,
+          162.0,
+          182.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000150_000180",
+          "mst_evd_000000_000030",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1145,
+          "evidence_pack_ms": 3708,
+          "generation_ms": 3838,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 5,
+        "window_starts": [
+          210,
+          90,
+          60,
+          180,
+          30,
+          150,
+          0,
+          120
+        ],
+        "covered": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "status": "ok",
+        "answer": "第135秒左右（具体以136.5秒和137秒的图像为依据）展示了两片正在烤面包机中烘烤的面包片。\n\n第205秒左右（具体以205秒、206.5秒及207秒的图像和文字说明为依据）展示的是放有腌制生三文鱼块和柠檬片的金属托盘，上面已有用木签串起来的三文鱼柠檬串，部分三文鱼串正在烤架上翻转烤制。 \n\n总结：  \n- 第135秒左右展示的是烤面包片。  \n- 第205秒左右展示的是三文鱼和柠檬串（生的三文鱼块和柠檬片串在一起），部分已在烤架上烤制。",
+        "seconds": 11.2503,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 3385,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1212,
+          "evidence_pack_ms": 75,
+          "generation_ms": 9947,
+          "image_blocks_count": 5,
+          "cache_hit": true
+        },
+        "index": 6,
+        "window_starts": [
+          120,
+          180
+        ],
+        "covered": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "status": "ok",
+        "answer": "根据最后一张幻灯片（时间段223.0秒到225.0秒）显示的文字内容，提到的两个项目是“IPIBench”和“IPI-Agent”。具体文字为：\n\n“IPIBench reveals the gap.  \nIPI-Agent closes it.”\n\n这两个项目分别是IPIBench和IPI-Agent。",
+        "seconds": 4.1529,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 1418,
+        "frames": [
+          223.0,
+          224.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1157,
+          "evidence_pack_ms": 34,
+          "generation_ms": 2947,
+          "image_blocks_count": 2,
+          "cache_hit": true
+        },
+        "index": 7,
+        "window_starts": [
+          210
+        ],
+        "covered": true
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "status": "ok",
+        "answer": "综合全部提供的视频证据和画面内容，没有任何直接或间接的画面或叙述明确显示红衣人在视频中购买了去巴黎的机票。\n\n具体依据包括：\n\n- 在时间点60秒至150秒区间，红衣人主要是在室内休息坐着，无购买机票相关动作（mst_evd_000090_000120、mst_evd_000120_000150）。\n- 其他时间段的视频内容主要围绕室内活动、厨房烹饪、办公室交流和运动赛事等，均无涉及机票购买的迹象（mst_evd_000150_000180、mst_evd_000180_000210、mst_evd_000210_000225等）。\n- 视频中没有展现机场、票务柜台、手机或电脑上购票界面，即使有电话或手持物品，也未显示其为机票或购买行为。\n\n因此，当前提供的视频证据无法确认红衣人购买了一张去巴黎的机票。",
+        "seconds": 4.8189,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          180.0,
+          100.0,
+          60.0,
+          210.0,
+          30.5,
+          0.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1086,
+          "evidence_pack_ms": 372,
+          "generation_ms": 3333,
+          "image_blocks_count": 8,
+          "cache_hit": true
+        },
+        "index": 8,
+        "window_starts": [
+          120,
+          180,
+          90,
+          60,
+          210,
+          150,
+          30,
+          0
+        ]
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.5178
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.0014
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.5374
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.8473
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.5303
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.9398
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.158
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.193
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.0926
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1931
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.5549
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0465
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.7372
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1309
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.8918
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0941
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 2.9153
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.9786
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.2264
+      }
+    ]
+  },
+  "qa_1_5x_budget-1": {
+    "summary": {
+      "wall": 24.5185,
+      "first": 24.3688,
+      "warm": null,
+      "median": 24.3688,
+      "tokens": 7103,
+      "chat/completions": {
+        "n": 1,
+        "median": 7.9706,
+        "total": 7.9706,
+        "maximum": 7.9706
+      },
+      "embeddings": {
+        "n": 4,
+        "median": 2.6244,
+        "total": 11.3564,
+        "maximum": 5.2541
+      },
+      "long_term_retrieval_ms": {
+        "n": 1,
+        "median": 910,
+        "total": 910,
+        "maximum": 910
+      },
+      "generation_ms": {
+        "n": 1,
+        "median": 8082,
+        "total": 8082,
+        "maximum": 8082
+      },
+      "evidence_pack_ms": {
+        "n": 1,
+        "median": 3269,
+        "total": 3269,
+        "maximum": 3269
+      }
+    },
+    "answers": [
+      {
+        "question": "视频里介绍的基准叫什么名字？",
+        "status": "ok",
+        "answer": "视频里介绍的基准叫做“IPIBench”（Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams）。这是在视频0-30秒的内容中多次出现的基准名称，且配有详细的介绍幻灯片和任务说明（见0.0-30.0秒证据）。",
+        "seconds": 24.3688,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "fact",
+          "images": 4,
+          "tokens": 3600
+        },
+        "tokens": 7103,
+        "frames": [
+          60.0,
+          117.5,
+          120.0,
+          67.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000090_000120",
+          "mst_evd_000000_000030",
+          "mst_evd_000030_000060",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000180_000210",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 12054,
+          "long_term_retrieval_ms": 910,
+          "evidence_pack_ms": 3269,
+          "generation_ms": 8082,
+          "image_blocks_count": 4,
+          "cache_hit": false
+        }
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.6935
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 5.2541
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.5554
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.8534
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.9706
+      }
+    ]
+  },
+  "qa_1_5x_budget-0": {
+    "summary": {
+      "wall": 68.5215,
+      "first": 68.3327,
+      "warm": null,
+      "median": 68.3327,
+      "tokens": 7103,
+      "chat/completions": {
+        "n": 1,
+        "median": 4.744,
+        "total": 4.744,
+        "maximum": 4.744
+      },
+      "embeddings": {
+        "n": 4,
+        "median": 13.2051,
+        "total": 58.2568,
+        "maximum": 30.8058
+      },
+      "long_term_retrieval_ms": {
+        "n": 1,
+        "median": 1121,
+        "total": 1121,
+        "maximum": 1121
+      },
+      "generation_ms": {
+        "n": 1,
+        "median": 4885,
+        "total": 4885,
+        "maximum": 4885
+      },
+      "evidence_pack_ms": {
+        "n": 1,
+        "median": 3682,
+        "total": 3682,
+        "maximum": 3682
+      }
+    },
+    "answers": [
+      {
+        "question": "视频里介绍的基准叫什么名字？",
+        "status": "ok",
+        "answer": "视频里介绍的基准名称是“IPIBench”。该基准全称是“Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams”，即用于评估多模态大模型在连续流环境下交互式主动智能的基准（0.0-30.5秒，mst_evd_000000_000030）。",
+        "seconds": 68.3327,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          60.0,
+          117.5,
+          120.0,
+          67.0,
+          180.0,
+          160.0,
+          191.5,
+          162.0,
+          182.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000090_000120",
+          "mst_evd_000000_000030",
+          "mst_evd_000030_000060",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000180_000210",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 58591,
+          "long_term_retrieval_ms": 1121,
+          "evidence_pack_ms": 3682,
+          "generation_ms": 4885,
+          "image_blocks_count": 9,
+          "cache_hit": false
+        }
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.7193
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 30.8058
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 23.691
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0407
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.744
+      }
+    ]
+  },
+  "qa_1_5x_near": {
+    "summary": {
+      "wall": 55.8085,
+      "first": 17.7218,
+      "warm": {
+        "n": 2,
+        "median": 18.9271,
+        "total": 37.8541,
+        "maximum": 28.8309
+      },
+      "median": 17.7218,
+      "tokens": 12760,
+      "chat/completions": {
+        "n": 3,
+        "median": 7.4514,
+        "total": 39.1381,
+        "maximum": 27.7266
+      },
+      "embeddings": {
+        "n": 6,
+        "median": 2.626,
+        "total": 13.7276,
+        "maximum": 3.5763
+      },
+      "long_term_retrieval_ms": {
+        "n": 3,
+        "median": 1296,
+        "total": 4865,
+        "maximum": 2614
+      },
+      "generation_ms": {
+        "n": 3,
+        "median": 7543,
+        "total": 39353,
+        "maximum": 27774
+      },
+      "evidence_pack_ms": {
+        "n": 3,
+        "median": 74,
+        "total": 310,
+        "maximum": 168
+      }
+    },
+    "answers": [
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "status": "ok",
+        "answer": "约第73秒到77秒第一视角厨房画面中，厨房炉灶上的抽油烟机处于打开状态（可见蓝色瓷砖背景下的抽油烟机下方）。未见有其他家电开启的直接可视证据。\n\n约第155秒的第一视角厨房画面中，烤面包机内部的金属架清晰可见，且有人手正持面包片准备放入烤面包机，说明烤面包机处于打开状态（用来放进面包片）。同时，冰箱门被打开，手正从冰箱拿取食材，但冰箱本身是门打开状态，属于家电开启范畴。\n\n总结：\n- 约73-77秒：抽油烟机开启。\n- 约155秒：烤面包机开启，冰箱门打开。",
+        "seconds": 17.7218,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 4334,
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 10957,
+          "long_term_retrieval_ms": 2614,
+          "evidence_pack_ms": 68,
+          "generation_ms": 4036,
+          "image_blocks_count": 3,
+          "cache_hit": false
+        },
+        "index": 3,
+        "window_starts": [
+          60,
+          150
+        ],
+        "covered": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "status": "ok",
+        "answer": "第55秒左右的户外道路画面显示，一个人踩着滑板在弯曲的黑色道路上滑行，并且在55.5秒时手臂张开，身体呈现出失去平衡的状态（支持证据见53.0秒、55.5秒、56.0秒的帧）。所以，这段时间户外道路上演示的是滑板滑行及失去平衡的动作。\n\n第95秒左右的体育场画面缺少直接图像证据，该时间段（93-97秒）无可见画面，因此无法确认体育场里具体演示的动作。仅有后续时间段（100秒以后）有显示女子跳高的动作，但不在所要求的95秒附近时间范围内。\n\n总结：\n- 55秒左右（户外道路）：滑板滑行中，出现失去平衡动作。\n- 95秒左右（体育场）：无直接画面证据，无法确定具体动作。",
+        "seconds": 28.8309,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 5041,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 955,
+          "evidence_pack_ms": 74,
+          "generation_ms": 27774,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 2,
+        "window_starts": [
+          30,
+          90
+        ],
+        "covered": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "status": "ok",
+        "answer": "第135秒左右（133.0-137.0秒区间）展示的是两片放在烤面包机里正在烘烤的面包片（toasting slices of bread）。证据中有多张显示两片面包片在烤面包机内以及加热元件发光加热的画面。\n\n第205秒左右（203.0-207.0秒区间）展示的食物是生三文鱼块和柠檬片串成的串烧（salmon and lemon skewers）。画面中可见生的三文鱼块和柠檬片穿在木签上，随后被放置在烤架上进行翻动烤制。\n\n总结：  \n- 135秒左右展示了正在烤的面包片。  \n- 205秒左右展示的是生的三文鱼柠檬串。",
+        "seconds": 9.0232,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 3385,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1296,
+          "evidence_pack_ms": 168,
+          "generation_ms": 7543,
+          "image_blocks_count": 5,
+          "cache_hit": true
+        },
+        "index": 6,
+        "window_starts": [
+          120,
+          180
+        ],
+        "covered": true
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.6791
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.5763
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.8058
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.5728
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.9601
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.8726
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 27.7266
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.221
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.4514
+      }
+    ]
+  },
+  "qa_1_5x_localized": {
+    "summary": {
+      "wall": 40.511,
+      "first": 20.821,
+      "warm": {
+        "n": 2,
+        "median": 9.7281,
+        "total": 19.4562,
+        "maximum": 10.7594
+      },
+      "median": 10.7594,
+      "tokens": 3921,
+      "chat/completions": {
+        "n": 3,
+        "median": 7.4427,
+        "total": 22.4482,
+        "maximum": 9.4358
+      },
+      "embeddings": {
+        "n": 6,
+        "median": 2.4754,
+        "total": 20.5133,
+        "maximum": 8.3076
+      },
+      "long_term_retrieval_ms": {
+        "n": 3,
+        "median": 1116,
+        "total": 3375,
+        "maximum": 1149
+      },
+      "generation_ms": {
+        "n": 3,
+        "median": 7503,
+        "total": 22638,
+        "maximum": 9491
+      },
+      "evidence_pack_ms": {
+        "n": 3,
+        "median": 69,
+        "total": 239,
+        "maximum": 106
+      }
+    },
+    "answers": [
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "status": "ok",
+        "answer": "约第75秒的第一视角厨房画面（对应74.5秒和73秒样张），可以看到冰箱门是打开的，里边的光亮和食物清晰可见；灶台上的电磁炉没有明显通电或使用迹象，灶台上放着碗碟和面包等，但没有开启的电器明显动作。因此，75秒时打开的家电是冰箱。\n\n约第155秒的第一视角厨房画面（对应155秒样张）显示冰箱门依然打开，手正在从冰箱拿取食物，冰箱内食物丰富且照明开启。没有发现灶台或其他家电处于使用或开启状态的直接证据。因此，155秒时打开的家电依然是冰箱。\n\n总结：\n- 约75秒时打开的是冰箱；\n- 约155秒时打开的也是冰箱。",
+        "seconds": 20.821,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 703,
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 13949,
+          "long_term_retrieval_ms": 1110,
+          "evidence_pack_ms": 69,
+          "generation_ms": 5644,
+          "image_blocks_count": 3,
+          "cache_hit": false
+        },
+        "index": 3,
+        "window_starts": [
+          60,
+          150
+        ],
+        "covered": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "status": "ok",
+        "answer": "第55秒左右的户外道路，上有直接画面显示一个人站在滑板上，双臂张开，似乎正在失去平衡，准备摔倒（参考55.5秒的图像描述和53秒、56秒画面可见同一场景）。\n\n第95秒左右的体育场场景没有直接影像证据，因此无法明确描述该时刻具体演示的动作。已有的体育场动作画面都是从100秒之后出现的跳高动作，没有覆盖93-97秒时间段。\n\n总结：\n- 53-57秒户外道路：演示的是一个人在滑板上站立并且正在失去平衡、即将摔倒的动作。\n- 93-97秒体育场段缺少直接画面，不足以判断当时的动作。",
+        "seconds": 8.6968,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 2397,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1116,
+          "evidence_pack_ms": 64,
+          "generation_ms": 7503,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 2,
+        "window_starts": [
+          30,
+          90
+        ],
+        "covered": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "status": "ok",
+        "answer": "第135秒左右（具体确认时间136.5秒和137秒），画面展示了两片面包放在烤面包机里，烤面包机的加热线处于开启状态，显示的是正在烤面包。\n\n第205秒左右（具体确认时间205秒至207秒）画面中主要是一个人站在洗手池前照镜子，镜子和洗手池台面上有清洁用品，但没有直接展示食物，无法确认此时展示了什么食物。\n\n综上，第135秒左右展示的是“面包（在烤面包机中）”，第205秒左右没有直接展示食物，无法确认。",
+        "seconds": 10.7594,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 821,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1149,
+          "evidence_pack_ms": 106,
+          "generation_ms": 9491,
+          "image_blocks_count": 5,
+          "cache_hit": true
+        },
+        "index": 6,
+        "window_starts": [
+          120,
+          180
+        ],
+        "covered": true
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 5.1357
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 8.3076
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.8434
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.066
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.5697
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0532
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.4427
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1074
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.4358
+      }
+    ]
+  },
+  "qa_1_5x_final": {
+    "summary": {
+      "wall": 107.7585,
+      "first": 36.3649,
+      "warm": {
+        "n": 7,
+        "median": 9.675,
+        "total": 71.1784,
+        "maximum": 22.6473
+      },
+      "median": 9.89375,
+      "tokens": 30112,
+      "chat/completions": {
+        "n": 8,
+        "median": 6.0143,
+        "total": 58.8729,
+        "maximum": 20.9423
+      },
+      "embeddings": {
+        "n": 11,
+        "median": 1.1421,
+        "total": 38.2364,
+        "maximum": 23.1725
+      },
+      "long_term_retrieval_ms": {
+        "n": 8,
+        "median": 1183.5,
+        "total": 9351,
+        "maximum": 1237
+      },
+      "generation_ms": {
+        "n": 8,
+        "median": 6116.0,
+        "total": 59557,
+        "maximum": 21054
+      },
+      "evidence_pack_ms": {
+        "n": 8,
+        "median": 108.0,
+        "total": 7235,
+        "maximum": 3484
+      }
+    },
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫“IPIBench”，全称是“Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams”（多模态大模型在连续流下的交互式主动智能评估基准）。  \n视频结尾标语中与这个基准并列出现的智能体叫“IPI-Agent”。  \n\n（依据0.0秒处幻灯片和225.0秒处结束幻灯片文字内容）",
+        "seconds": 36.3649,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 3464,
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 31151,
+          "long_term_retrieval_ms": 1176,
+          "evidence_pack_ms": 54,
+          "generation_ms": 3881,
+          "image_blocks_count": 2,
+          "cache_hit": false
+        },
+        "index": 1,
+        "window_starts": [
+          0,
+          210
+        ],
+        "covered": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "status": "ok",
+        "answer": "第55秒左右的户外道路场景中，有一人站在滑板上，双臂张开，明显处于失去平衡、即将摔倒的状态（时间点55.5秒，证据图像frame_000111.jpg）。因此该时段演示的是滑板上失去平衡准备摔倒的动作。\n\n第95秒左右的体育场场景缺乏直接图像证据，无法确认该时间段的具体动作内容。已知的相关体育场动作是后续时间段（大约100秒以上）有运动员执行跳高动作，但95秒左右无直接视觉证据，无法确定。\n\n总结：\n- 53~57秒户外道路：拍摄一人站滑板上失衡、快要摔倒的动作。\n- 93~97秒体育场：无直接视觉证据，动作内容不确定。",
+        "seconds": 4.7682,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 2397,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1116,
+          "evidence_pack_ms": 81,
+          "generation_ms": 3538,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 2,
+        "window_starts": [
+          30,
+          90
+        ],
+        "covered": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "status": "ok",
+        "answer": "第75秒左右（73.0秒-77.0秒）第一视角厨房画面中，未观察到任何家电处于开启状态。画面主要显示厨房台面及冰箱门打开但无完全开启冰箱内灯光，灶台上无火焰或加热迹象，冰箱门虽打开，但没有明显的电器开灯或正在运转迹象。\n\n第155秒左右（155.0秒）第一视角厨房画面中，可见冰箱门打开，里面灯亮，冰箱处于开启状态。未见其他家电明显开启。\n\n总结：  \n- 约第75秒时，没有明显开启的家电。  \n- 约第155秒时，冰箱门开启且灯亮，冰箱为开启状态。\n\n以上结论基于提供的第一视角画面，未见其他家电明确开启。",
+        "seconds": 4.8732,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 703,
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1139,
+          "evidence_pack_ms": 81,
+          "generation_ms": 3635,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 3,
+        "window_starts": [
+          60,
+          150
+        ],
+        "covered": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "status": "ok",
+        "answer": "根据提供的证据：\n\n- 穿红衣服坐在桌旁的人 最早出现时间为120.0秒左右（mst_evd_000120_000150），画面中显示一名穿红色夹克的男子坐在沙发上，旁边有白色桌子、紫色花瓶和黄色花。\n\n- 机器里烘烤的面包 最早出现时间为136.5秒左右（同一事件mst_evd_000120_000150），两片面包开始在烤面包机内烘烤，随后被取出，接着又放在加热元件下继续加热。\n\n综上，画面中先出现的是穿红衣服坐在桌旁的人（大约120秒），之后才出现机器里烘烤的面包（从136.5秒开始）。  \n\n分别描述两幕如下：\n\n1. 穿红衣服坐在桌旁的人：  \n时间约为120.0-126.5秒，红衣男子坐在有大窗户的明亮房间内的沙发上，旁边的白色桌子上摆放着紫色花瓶和黄色花，男子偶尔调整坐姿，手搭桌面或休息。\n\n2. 机器里烘烤的面包：  \n时间约为136.5-150秒，两片面包先被放入烤面包机内，此时加热元件发红发光，对面包进行加热。随后有人伸手将面包取出或调整位置，面包在加热架上继续加热。\n\n因此，画面里先出现的是坐在桌旁穿红色衣服的人，然后才是机器中烘烤的面包。",
+        "seconds": 11.3791,
+        "query_type": "entity_tracking",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          164.5,
+          64.5,
+          67.5,
+          191.5,
+          70.0,
+          164.0,
+          30.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1048,
+          "evidence_pack_ms": 3484,
+          "generation_ms": 6823,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 4,
+        "window_starts": [
+          120,
+          150,
+          30,
+          180,
+          90,
+          210,
+          60,
+          0
+        ],
+        "covered": true
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "status": "ok",
+        "answer": "根据视频和提供的关键帧证据，跳高比赛和三文鱼烤串的画面先后顺序和场景如下：\n\n1. 跳高比赛画面首次出现时间段在90.0秒至120.0秒之间（mst_evd_000090_000120），画面中可见一个女性运动员在伦敦2012奥运会上进行跳高，场景为奥林匹克体育场的田径场，背景有观众和运动员，整体环境是体育赛事现场。\n\n2. 三文鱼烤串画面出现时间段较晚，在210.0秒至225.0秒之间（mst_evd_000210_000225），画面显示多串三文鱼和柠檬片串在烧烤架上烤制，一只夹子夹着一串三文鱼烤串，场景为厨房或烧烤环境，背景有桌椅和室内门。\n\n因此，视频中跳高比赛画面先出现，场景为奥运田径体育场；三文鱼烤串画面后出现，场景为室内厨房或烧烤区。",
+        "seconds": 10.1125,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          210.0,
+          117.5,
+          120.0,
+          67.0,
+          180.0,
+          160.0,
+          191.5,
+          162.0,
+          182.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000150_000180",
+          "mst_evd_000000_000030",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1237,
+          "evidence_pack_ms": 2973,
+          "generation_ms": 5883,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 5,
+        "window_starts": [
+          210,
+          90,
+          60,
+          180,
+          30,
+          150,
+          0,
+          120
+        ],
+        "covered": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "status": "ok",
+        "answer": "第135秒左右（具体时间136.5秒、137.0秒）展示的是两片面包放入烤面包机中，正在加热。\n\n第205秒左右（具体时间205.0秒，206.5秒，207.0秒）画面显示一个男子站在洗手池旁边照镜子，环境中看到一些清洁用品，没有显示食物。没有直接显示有食物出现在这一时段的画面。\n\n总结：  \n- 第135秒左右展示的是正在烤的面包片。  \n- 第205秒左右没有清晰展示任何食物，仅有人物和洗手池环境，缺少直接食物画面证据。",
+        "seconds": 7.7231,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 821,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1224,
+          "evidence_pack_ms": 135,
+          "generation_ms": 6349,
+          "image_blocks_count": 5,
+          "cache_hit": true
+        },
+        "index": 6,
+        "window_starts": [
+          120,
+          180
+        ],
+        "covered": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "status": "ok",
+        "answer": "最后的幻灯片里提到的两个项目是“IPIBench”和“IPI-Agent”。幻灯片上的文字是：“IPIBench reveals the gap.” 和 “IPI-Agent closes it.”，即“IPIBench揭示了差距”，“IPI-Agent弥补了差距”。（时间段223.0秒和224.0秒的图像证据）",
+        "seconds": 9.675,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 1418,
+        "frames": [
+          223.0,
+          224.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1220,
+          "evidence_pack_ms": 47,
+          "generation_ms": 8394,
+          "image_blocks_count": 2,
+          "cache_hit": true
+        },
+        "index": 7,
+        "window_starts": [
+          210
+        ],
+        "covered": true
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "status": "ok",
+        "answer": "根据视频中所有提供的证据片段和关键帧观察：\n\n- 在视频的多个时间段（0-225秒）中，涉及厨房烹饪、室内活动、运动赛事、人物对话等内容，但没有任何直接显示红衣人购买机票的场景或证据。\n\n- 120秒到150秒时，红衣人坐在沙发上，周围是室内环境，有桌子、花瓶、报纸等，画面中没有出现任何关于机票、旅行或机场的物品或动作。\n\n- 其他时段如180秒以后，主要是炒菜、室内谈话和烧烤食物的镜头，均无机票相关信息。\n\n- 没有证据显示红衣人曾持有、查看、支付或展示任何去巴黎的机票。\n\n- 同时，没有看到红衣人使用电脑或手机进行购票操作的镜头，也未见相关票据、行李准备或旅行场景。\n\n综上所述：视频中没有明确或间接的证据表明红衣人买了一张去巴黎的机票。",
+        "seconds": 22.6473,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          180.0,
+          100.0,
+          60.0,
+          210.0,
+          30.5,
+          0.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1191,
+          "evidence_pack_ms": 380,
+          "generation_ms": 21054,
+          "image_blocks_count": 8,
+          "cache_hit": true
+        },
+        "index": 8,
+        "window_starts": [
+          120,
+          180,
+          90,
+          60,
+          210,
+          150,
+          30,
+          0
+        ]
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.9134
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.3466
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 23.1725
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1253
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.8058
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0706
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.4881
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0692
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.5855
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.9616
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.6655
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1507
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.7478
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1421
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.2807
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1534
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.3572
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.131
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 20.9423
+      }
+    ]
+  },
+  "qa_1_5x_optimized": {
+    "summary": {
+      "wall": 86.8308,
+      "first": 16.4827,
+      "warm": {
+        "n": 7,
+        "median": 9.5852,
+        "total": 70.1163,
+        "maximum": 14.8623
+      },
+      "median": 9.677700000000002,
+      "tokens": 30112,
+      "chat/completions": {
+        "n": 8,
+        "median": 6.3692,
+        "total": 55.2369,
+        "maximum": 10.9803
+      },
+      "embeddings": {
+        "n": 11,
+        "median": 1.3173,
+        "total": 21.3527,
+        "maximum": 4.225
+      },
+      "long_term_retrieval_ms": {
+        "n": 8,
+        "median": 1293.5,
+        "total": 11399,
+        "maximum": 2348
+      },
+      "generation_ms": {
+        "n": 8,
+        "median": 6462.5,
+        "total": 55929,
+        "maximum": 11077
+      },
+      "evidence_pack_ms": {
+        "n": 8,
+        "median": 127.0,
+        "total": 7228,
+        "maximum": 3205
+      }
+    },
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫做“IPIBench”（全名为“IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams”），如0.0秒时的幻灯片所示。\n\n结尾标语中与该基准并列出现的智能体叫做“IPI-Agent”，如225.0秒时幻灯片上的文字“IPIBench reveals the gap. IPI-Agent closes it.”所示。",
+        "seconds": 16.4827,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 3464,
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 11765,
+          "long_term_retrieval_ms": 981,
+          "evidence_pack_ms": 57,
+          "generation_ms": 3567,
+          "image_blocks_count": 2,
+          "cache_hit": false
+        },
+        "index": 1,
+        "window_starts": [
+          0,
+          210
+        ],
+        "covered": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "status": "ok",
+        "answer": "第55秒左右的户外道路场景中，有一个人站在滑板上，双臂张开，似乎正在失去平衡，准备摔倒（图像时间55.5秒）。多张图显示这个人在骑滑板过程中失去平衡并可能发生摔倒。\n\n第95秒左右的体育场内的图像缺失，无法直接观察到该时段的画面，因此无法确认体育场中具体演示了什么动作。根据整体证据，95秒到97秒时间段内无直接视觉影像支持，故该时段动作不明。",
+        "seconds": 9.5852,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 2397,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1963,
+          "evidence_pack_ms": 115,
+          "generation_ms": 7475,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 2,
+        "window_starts": [
+          30,
+          90
+        ],
+        "covered": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "status": "ok",
+        "answer": "在约73秒到77秒的第一视角厨房画面中，没有看到任何家电处于打开状态。画面显示一个人的手靠近白色碗并将其放在厨房台面上，台面上的电陶炉和冰箱门都是关闭的（参考73.0秒和74.5秒截图）。\n\n在约155秒的第一视角厨房画面中，冰箱门处于打开状态，有人正从冰箱中取东西，冰箱内灯亮且门开着（参考155.0秒截图）。画面中没有其他家电显示为打开。\n\n综上：\n- 约75秒时，厨房家电均为关闭状态（电陶炉关闭，冰箱门关闭，未见打开的其他家电）。\n- 约155秒时，冰箱门打开，冰箱灯亮，显示冰箱处于打开状态；其他家电未见打开。\n\n因此，两段时间各自打开的家电分别为：\n- 75秒左右：无家电打开。\n- 155秒左右：冰箱打开。",
+        "seconds": 9.7702,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 703,
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1236,
+          "evidence_pack_ms": 82,
+          "generation_ms": 8431,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 3,
+        "window_starts": [
+          60,
+          150
+        ],
+        "covered": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "status": "ok",
+        "answer": "根据提供的证据：\n\n1. 穿红衣服坐在桌旁的人画面首先出现的时间段是120.0秒到126.5秒（mst_evd_000120_000150），画面中一个穿红色夹克的男子坐在沙发上，旁边有白色桌子和花瓶，房间明亮有大窗户。\n\n2. 机器里烘烤的面包画面则出现在136.5秒到150.0秒之间（mst_evd_000120_000150），画面展示两片面包在烤面包机内烘烤的过程，接着从烤面包机里取出。\n\n综上，画面中是先出现穿红衣服坐在桌旁的人，然后才出现机器里烘烤的面包。\n\n描述两幕：\n\n- 穿红衣服坐在桌旁的人幕：时间在120.0-126.5秒间，一名穿红夹克的男子坐在灰色沙发上，旁边有白色茶几，上面摆放着紫色花瓶和黄色花朵，环境明亮且靠近大窗户，男子姿态坐着并有调整动作。\n\n- 机器里烘烤的面包幕：时间大约在136.5-150.0秒间，画面显示两片面包放入烤面包机中烘烤（加热元件发光），随后有人伸手取出烤好的面包片。\n\n因此，穿红衣服坐在桌旁的人画面比机器里烘烤面包的画面先出现。",
+        "seconds": 14.8623,
+        "query_type": "entity_tracking",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          164.5,
+          64.5,
+          67.5,
+          191.5,
+          70.0,
+          164.0,
+          30.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1103,
+          "evidence_pack_ms": 3205,
+          "generation_ms": 10529,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 4,
+        "window_starts": [
+          120,
+          150,
+          30,
+          180,
+          90,
+          210,
+          60,
+          0
+        ],
+        "covered": true
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "status": "ok",
+        "answer": "根据视频证据：\n\n1. 跳高比赛的画面最早出现在60-120秒区间内，具体的跳高动作出现在100.0-104.0秒，有一名穿蓝色运动服的女子以Fosbury Flop技巧跨越一根粉色杆子，场景是在伦敦2012年奥林匹克运动会的体育场内，背景有观众和跑道等典型奥运赛场元素。\n\n2. 三文鱼烤串的画面出现在210秒左右（210.0-213.0秒），画面显示多串带有三文鱼片和柠檬片的烤串正在烧烤架上烤制，有夹子夹着其中一串烤串，场景是在厨房或室外带烧烤架的地方，有明显的烤架设备。\n\n结论：跳高比赛画面先出现（大约100秒），三文鱼烤串的画面随后出现（约210秒）。跳高比赛的场景是奥运体育场，三文鱼烤串的场景是烤架烧烤的厨房或户外环境。",
+        "seconds": 9.5813,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          210.0,
+          117.5,
+          120.0,
+          67.0,
+          180.0,
+          160.0,
+          191.5,
+          162.0,
+          182.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000150_000180",
+          "mst_evd_000000_000030",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1377,
+          "evidence_pack_ms": 3169,
+          "generation_ms": 5011,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 5,
+        "window_starts": [
+          210,
+          90,
+          60,
+          180,
+          30,
+          150,
+          0,
+          120
+        ],
+        "covered": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "status": "ok",
+        "answer": "第135秒左右（136.5秒和137.0秒）展示的是两片面包正在放入烤面包机中加热，烤面包机内有加热元件发光。\n\n第205秒左右（205.0秒至207.0秒）画面中是一个男人站在洗手池旁的镜子前，但画面中没有显示食物，只有一些清洁用品。没有直接展示食物的图像或画面内容。\n\n总结：  \n- 第135秒左右展示的是面包（两片面包放入烤面包机内）  \n- 第205秒左右没有展示任何食物，仅有人站在镜子前的画面。",
+        "seconds": 13.5812,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 821,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 2348,
+          "evidence_pack_ms": 139,
+          "generation_ms": 11077,
+          "image_blocks_count": 5,
+          "cache_hit": true
+        },
+        "index": 6,
+        "window_starts": [
+          120,
+          180
+        ],
+        "covered": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "status": "ok",
+        "answer": "最后的幻灯片里提到了两个项目：“IPIBench”和“IPI-Agent”。具体文字是：“IPIBench reveals the gap. IPI-Agent closes it.”（IPIBench揭示差距，IPI-Agent弥补差距）。这是在223秒到225秒之间的幻灯片画面中直接看到的内容。",
+        "seconds": 5.7956,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 1418,
+        "frames": [
+          223.0,
+          224.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1351,
+          "evidence_pack_ms": 41,
+          "generation_ms": 4389,
+          "image_blocks_count": 2,
+          "cache_hit": true
+        },
+        "index": 7,
+        "window_starts": [
+          210
+        ],
+        "covered": true
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "status": "ok",
+        "answer": "根据提供的所有时段视频和图像证据，视频中未显示红衣人在任何时间段明确购买了去巴黎的机票。\n\n具体分析：\n- 从0秒到225秒间的画面或事件描述，没有出现任何关于红衣人办理机票、在票务柜台或手机/电脑上购买机票的动作或凭证。\n- 红衣人主要出现在120秒到150秒的时间段，画面中显示他坐在沙发上，或者与周围环境（如桌子、烤面包等）互动，但并无携带或展示机票相关凭证。\n- 其他时间段出现的场景主要是厨房烹饪、办公环境、运动赛事回放等，与机票购买无关。\n- 视频中没有出现任何票据、发票、屏幕显示机票信息或红衣人手持机票的直接证据。\n\n结论：现有视频和图像证据中，没有任何明确的画面或事件证实红衣人买了一张去巴黎的机票。",
+        "seconds": 6.9405,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          180.0,
+          100.0,
+          60.0,
+          210.0,
+          30.5,
+          0.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1040,
+          "evidence_pack_ms": 420,
+          "generation_ms": 5450,
+          "image_blocks_count": 8,
+          "cache_hit": true
+        },
+        "index": 8,
+        "window_starts": [
+          120,
+          180,
+          90,
+          60,
+          210,
+          150,
+          30,
+          0
+        ]
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.1925
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 4.225
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.0668
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.9205
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.5067
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.8925
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.4062
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.156
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.3854
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0427
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.3705
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.2957
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.903
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.2837
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.9803
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.3173
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.3526
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.96
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.3322
+      }
+    ]
+  },
+  "qa_1_5x_prof": {
+    "summary": {
+      "wall": 41.0872,
+      "first": 22.2223,
+      "warm": {
+        "n": 2,
+        "median": 9.3152,
+        "total": 18.6304,
+        "maximum": 14.7255
+      },
+      "median": 14.7255,
+      "tokens": 15033,
+      "chat/completions": {
+        "n": 3,
+        "median": 9.8698,
+        "total": 24.1944,
+        "maximum": 11.8461
+      },
+      "embeddings": {
+        "n": 3,
+        "median": 1.1852,
+        "total": 3.5132,
+        "maximum": 1.1885
+      },
+      "long_term_retrieval_ms": {
+        "n": 3,
+        "median": 1258,
+        "total": 4246,
+        "maximum": 1744
+      },
+      "generation_ms": {
+        "n": 3,
+        "median": 10045,
+        "total": 24666,
+        "maximum": 12087
+      },
+      "evidence_pack_ms": {
+        "n": 3,
+        "median": 3388,
+        "total": 7897,
+        "maximum": 4402
+      }
+    },
+    "answers": [
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "status": "ok",
+        "answer": "根据提供的证据和画面：\n\n1. 穿红衣服坐在桌旁的人最早出现在120.0秒的画面中（mst_evd_000120_000150）。画面中，有一位穿红色夹克的男性坐在沙发上，旁边有一张白色的桌子，上面摆放着紫色花瓶和黄色花朵，房间内光线明亮，有大窗户。\n\n2. 机器里烘烤的面包出现时间更晚一些，最早明确可见是在136.5秒至147.0秒间（mst_evd_000120_000150），当时可以看到两片面包在烤面包机中烘烤。之后在147.0秒至150.0秒的段落里，面包片还在加热，且有一只手伸进烤面包机附近。\n\n综述：\n- 先出现的是穿红衣服坐在桌旁的人（最早120.0秒）。\n- 机器里烘烤面包的画面随后出现，从136.5秒开始可见面包烘烤状态。\n\n因此，画面中先出现的是穿红衣服坐在桌旁的人，其次才是机器中正在烘烤的面包。",
+        "seconds": 22.2223,
+        "query_type": "entity_tracking",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          164.5,
+          64.5,
+          67.5,
+          191.5,
+          70.0,
+          164.0,
+          30.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 3931,
+          "long_term_retrieval_ms": 1744,
+          "evidence_pack_ms": 4402,
+          "generation_ms": 12087,
+          "image_blocks_count": 9,
+          "cache_hit": false
+        },
+        "index": 4,
+        "window_starts": [
+          120,
+          150,
+          30,
+          180,
+          90,
+          210,
+          60,
+          0
+        ],
+        "covered": true
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "status": "ok",
+        "answer": "根据提供的证据，跳高比赛的画面最早出现在90.0秒到120.0秒之间，其中100.0秒至104.0秒的画面显示一位蓝色运动服的女性运动员进行跳高，比赛场景是在2012年伦敦奥运会的体育场内，有观众和跳高设备。\n\n三文鱼烤串的画面出现在210.0秒到225.0秒之间，画面显示多串带有三文鱼块和柠檬片的烤串在户外的烤架上烧烤，使用钳子翻转烤串，背景有门和一位坐在红椅子上的男子。\n\n因此，跳高比赛的画面先出现，场景为奥运会体育场；三文鱼烤串的画面后出现，场景是户外烤架处。\n\n总结：\n- 跳高比赛出现在约100秒，场景为奥运体育场内，女性运动员跳过粉色横杆。\n- 三文鱼烤串出现在约210秒，场景为户外烤架，多串三文鱼和柠檬片串烤制中，有一男子坐在红椅子旁。",
+        "seconds": 14.7255,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          210.0,
+          117.5,
+          120.0,
+          67.0,
+          180.0,
+          160.0,
+          191.5,
+          162.0,
+          182.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000150_000180",
+          "mst_evd_000000_000030",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1258,
+          "evidence_pack_ms": 3388,
+          "generation_ms": 10045,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 5,
+        "window_starts": [
+          210,
+          90,
+          60,
+          180,
+          30,
+          150,
+          0,
+          120
+        ],
+        "covered": true
+      },
+      {
+        "question": "第75秒左右和第155秒左右，分别能看到哪种家电的门敞开着？",
+        "status": "ok",
+        "answer": "第75秒左右（73.0秒和74.5秒截图）可以看到冰箱门敞开着，冰箱内有灯光，食物摆放清晰可见。\n\n第155秒左右（154.0秒和155.0秒截图）也可以看到冰箱门敞开着，正有手伸进去拿物品。\n\n综上，第75秒左右和第155秒左右，都是冰箱的门敞开着。",
+        "seconds": 3.9049,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 827,
+        "frames": [
+          74.5,
+          155.0,
+          73.0,
+          154.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1244,
+          "evidence_pack_ms": 107,
+          "generation_ms": 2534,
+          "image_blocks_count": 4,
+          "cache_hit": true
+        }
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1395
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.8461
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1852
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.8698
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1885
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 2.4785
+      }
+    ]
+  },
+  "qa_1_5x_direct": {
+    "summary": {
+      "wall": 97.0276,
+      "first": 16.6517,
+      "warm": {
+        "n": 7,
+        "median": 10.5991,
+        "total": 80.1138,
+        "maximum": 26.4756
+      },
+      "median": 10.60205,
+      "tokens": 28803,
+      "chat/completions": {
+        "n": 8,
+        "median": 7.1086,
+        "total": 68.5743,
+        "maximum": 23.9764
+      },
+      "embeddings": {
+        "n": 11,
+        "median": 1.2642,
+        "total": 17.9699,
+        "maximum": 3.0979
+      },
+      "long_term_retrieval_ms": {
+        "n": 8,
+        "median": 1225.5,
+        "total": 10780,
+        "maximum": 2514
+      },
+      "generation_ms": {
+        "n": 8,
+        "median": 7243.0,
+        "total": 69546,
+        "maximum": 24308
+      },
+      "evidence_pack_ms": {
+        "n": 8,
+        "median": 125.5,
+        "total": 5568,
+        "maximum": 3935
+      }
+    },
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫做“IPIBench”（全称为“IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams”），这是一个用于评估多模态大模型（MLLMs）在连续视频流中交互性和主动智能的基准（参考0.0秒时的幻灯片）。\n\n视频结尾的标语中与该基准并列出现的智能体叫做“IPI-Agent”，标语内容为“IPIBench reveals the gap. IPI-Agent closes it.”（参考225.0秒时的白色卡片文本）。\n\n总结：  \n- 基准名称：IPIBench  \n- 与基准并列出现的智能体名称：IPI-Agent",
+        "seconds": 16.6517,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 3464,
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 10575,
+          "long_term_retrieval_ms": 947,
+          "evidence_pack_ms": 55,
+          "generation_ms": 4965,
+          "image_blocks_count": 2,
+          "cache_hit": false
+        },
+        "index": 1,
+        "window_starts": [
+          0,
+          210
+        ],
+        "covered": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "status": "ok",
+        "answer": "第55秒左右（53.0秒、55.5秒、56.0秒）的户外道路场景中，画面显示一人在弯道道路上行走，随后失去平衡并跌倒，伴随扬起的尘土，动作是在演示“失去平衡摔倒”。\n\n第95秒左右（93.0-97.0秒）体育场内的时段没有直接可用的视觉证据，无法确认此时间点具体演示的动作。但后续画面显示的是一名穿蓝色运动服的女子在伦敦2012奥运会上进行跳高动作，具体是在跨越粉色横杆。\n\n总结：\n- 55秒左右户外道路：演示一个人失去平衡并摔倒。\n- 95秒左右体育场：无直接画面，有后续时段显示女子跳高动作，但95秒时段画面缺失无法确认。",
+        "seconds": 10.5991,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 2264,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 2514,
+          "evidence_pack_ms": 61,
+          "generation_ms": 7993,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 2,
+        "window_starts": [
+          30,
+          90
+        ],
+        "covered": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "status": "ok",
+        "answer": "约第73秒至77秒的第一视角厨房画面中，冰箱门是打开的，炉灶面板上有燃烧的红色指示灯显示炉灶正处于使用状态（打开状态）。具体证明来自73.0秒和74.5秒两帧画面，冰箱门明显打开，炉灶上灯光亮起。\n\n约第155秒的第一视角厨房画面中，冰箱门依然处于打开状态，画面显示有手正从冰箱内拿取物品，炉灶未见点亮或有操作痕迹，炉灶处于关闭状态。\n\n总结：\n- 约73秒左右，冰箱门和炉灶都打开使用中。\n- 约155秒时，仅冰箱门打开，炉灶关闭。",
+        "seconds": 10.605,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 171,
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1184,
+          "evidence_pack_ms": 81,
+          "generation_ms": 9324,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 3,
+        "window_starts": [
+          60,
+          150
+        ],
+        "covered": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "status": "ok",
+        "answer": "根据提供的证据，画面中先出现的是穿红衣服坐在桌旁的人，再出现机器里烘烤的面包。\n\n具体描述如下：\n\n1. 穿红衣服坐在桌旁的人出现在120.0秒到126.5秒的时间段内（mst_evd_000120_000150）。画面显示一名穿红色夹克的男子坐在带有白色桌子的灰色沙发上，桌上摆有紫色花瓶和黄色花朵，背景是带大窗户的明亮房间。\n\n2. 机器里烘烤的面包出现在136.5秒到147.0秒的时间段内（mst_evd_000120_000150）。画面中可以看到两片面包正放在烤面包机中加热，发出微红的光芒，然后有人手伸进烤面包机取出面包。\n\n因此，穿红衣服坐在桌旁的人出现时间明显早于机器里烘烤面包的画面。",
+        "seconds": 26.4756,
+        "query_type": "entity_tracking",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          164.5,
+          64.5,
+          67.5,
+          191.5,
+          70.0,
+          164.0,
+          30.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1267,
+          "evidence_pack_ms": 878,
+          "generation_ms": 24308,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 4,
+        "window_starts": [
+          120,
+          150,
+          30,
+          180,
+          90,
+          210,
+          60,
+          0
+        ],
+        "covered": true
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "status": "ok",
+        "answer": "根据提供的证据：\n\n1. 跳高比赛的画面出现在90.0秒到120.0秒之间。其中，100.0秒到104.0秒可见一名穿蓝色运动服的女子正在伦敦2012奥运会现场跳过粉色的跳高横杆，背景为奥运体育场和观众（mst_evd_000090_000120，117.5秒帧，120秒帧描述）。\n\n2. 三文鱼烤串的画面出现在210.0秒到225.0秒之间。画面中可以看到多个插有三文鱼片和柠檬片的烤串，在烤架上烤制，一把夹子夹着一串三文鱼烤串（mst_evd_000210_000225，210秒帧描述）。\n\n因此，跳高比赛画面先出现，随后才出现三文鱼烤串的画面。\n\n场景描述：\n\n- 跳高比赛场景是奥运体育场，背景有跑道、观众、Olympic标志，运动员穿运动服，跳过粉色横杆。\n\n- 三文鱼烤串场景是在室内厨房或烧烤环境，有烤架，烤制的三文鱼与柠檬串放在烤架上，有男性坐在红色椅子旁，环境中还有门和桌子等室内物品。\n\n总结：跳高比赛率先出现，场景为奥运体育场户外运动场；三文鱼烤串画面后来出现，场景为室内厨房或烧烤环境。",
+        "seconds": 11.4921,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          210.0,
+          117.5,
+          120.0,
+          67.0,
+          180.0,
+          160.0,
+          191.5,
+          162.0,
+          182.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000150_000180",
+          "mst_evd_000000_000030",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1333,
+          "evidence_pack_ms": 3935,
+          "generation_ms": 6197,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 5,
+        "window_starts": [
+          210,
+          90,
+          60,
+          180,
+          30,
+          150,
+          0,
+          120
+        ],
+        "covered": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "status": "ok",
+        "answer": "第135秒左右（具体图像时间约136.5秒和137秒）展示的是烤箱中烤着的食物，画面中可以看到托盘上放着几个圆形的食品，疑似布丁或奶酪类烘焙食品，属于烤制中的甜品或小食。\n\n第205秒左右（具体图像时间约205秒、206.5秒、207秒）展示的是三张宣传图或菜谱式图片，内容为烤制野生三文鱼串（Grilled Wild Salmon Kebabs）、以及调料红辣椒片（Red Pepper Flakes）和串好的野生三文鱼串食材（Skewer Wild Salmon），显示的是三文鱼串的烹饪准备和原料。\n\n总结：135秒左右展示的是烤箱内正烤着的圆形烘焙甜品或小食，205秒左右展示的是烤野生三文鱼串及其配料的食材准备图。",
+        "seconds": 8.8909,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 177,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1413,
+          "evidence_pack_ms": 170,
+          "generation_ms": 7258,
+          "image_blocks_count": 5,
+          "cache_hit": true
+        },
+        "index": 6,
+        "window_starts": [
+          120,
+          180
+        ],
+        "covered": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "status": "ok",
+        "answer": "在最后的幻灯片里提到了两个项目名称：“IPIBench”和“IPI-Agent”。具体内容是“IPIBench reveals the gap.”（IPIBench揭示了差距）和“IPI-Agent closes it.”（IPI-Agent弥补了差距）。这些是幻灯片上显示的主要项目。",
+        "seconds": 3.4632,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 1418,
+        "frames": [
+          223.0,
+          224.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1137,
+          "evidence_pack_ms": 37,
+          "generation_ms": 2273,
+          "image_blocks_count": 2,
+          "cache_hit": true
+        },
+        "index": 7,
+        "window_starts": [
+          210
+        ],
+        "covered": true
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "status": "ok",
+        "answer": "根据提供的视频内容和关键帧分析：\n\n- 在所有时间段（0秒至225秒）中，红衣人（或穿红色夹克的人）只在120秒至150秒间出现，且仅显示其坐在沙发上，及附近有桌子和物品。无任何画面或对话显示他购买机票的动作或机票实物。\n- 其他时间段主要涉及厨房烹饪、体育赛事、室内办公和生活场景，无任何与机票或旅行相关的明显线索。\n- 画面和文字记录中，无任何直接证据指向红衣人买了一张去巴黎的机票。\n\n综上，这段视频里没有明确证据表明红衣人买了一张去巴黎的机票。",
+        "seconds": 8.5879,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          180.0,
+          100.0,
+          60.0,
+          210.0,
+          30.5,
+          0.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 985,
+          "evidence_pack_ms": 351,
+          "generation_ms": 7228,
+          "image_blocks_count": 8,
+          "cache_hit": true
+        },
+        "index": 8,
+        "window_starts": [
+          120,
+          180,
+          90,
+          60,
+          210,
+          150,
+          30,
+          0
+        ]
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.0334
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.0979
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.5559
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.8946
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.8934
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.4339
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.9474
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1362
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.2825
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.2049
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 23.9764
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.2642
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.0274
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.3371
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.1059
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0898
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 2.2299
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.922
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.1114
+      }
+    ]
+  },
+  "qa_1_5x_verified": {
+    "summary": {
+      "wall": 109.6321,
+      "first": 19.9211,
+      "warm": {
+        "n": 7,
+        "median": 13.5495,
+        "total": 89.4544,
+        "maximum": 24.272
+      },
+      "median": 13.7335,
+      "tokens": 28803,
+      "chat/completions": {
+        "n": 8,
+        "median": 9.0349,
+        "total": 82.642,
+        "maximum": 22.3873
+      },
+      "embeddings": {
+        "n": 11,
+        "median": 1.2007,
+        "total": 18.865,
+        "maximum": 3.8504
+      },
+      "long_term_retrieval_ms": {
+        "n": 8,
+        "median": 1212.0,
+        "total": 9801,
+        "maximum": 1617
+      },
+      "generation_ms": {
+        "n": 8,
+        "median": 9187.0,
+        "total": 83499,
+        "maximum": 22576
+      },
+      "evidence_pack_ms": {
+        "n": 8,
+        "median": 43.5,
+        "total": 1295,
+        "maximum": 488
+      }
+    },
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫做“IPIBench”（全称是“IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams”）。视频结尾的标语中与该基准并列出现的智能体叫做“IPI-Agent”。（依据0.0秒和225.0秒画面及文字内容）",
+        "seconds": 19.9211,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 3464,
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 14509,
+          "long_term_retrieval_ms": 1068,
+          "evidence_pack_ms": 19,
+          "generation_ms": 4216,
+          "image_blocks_count": 2,
+          "cache_hit": false
+        },
+        "index": 1,
+        "window_starts": [
+          0,
+          210
+        ],
+        "covered": true,
+        "manual_core_grade": "pass"
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "status": "ok",
+        "answer": "第55秒左右的户外道路画面中，有一个人在路上跑步，随后出现失去平衡摔倒的动作（证据时间53.0秒、55.5秒和56.0秒的连续画面都显示此过程）。  \n第95秒左右的体育场场景画面缺失，无法看到直接的视觉证据，但后续描述描述显示在100秒左右有一名穿蓝色运动服的女性运动员正在进行撑杆跳高动作，跳跃越过粉色横杆。因此，第95秒左右的具体动作无法确定，只有100秒之后跳高动作的证据。",
+        "seconds": 7.5181,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 2264,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 969,
+          "evidence_pack_ms": 50,
+          "generation_ms": 6469,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 2,
+        "window_starts": [
+          30,
+          90
+        ],
+        "covered": true,
+        "manual_core_grade": "partial"
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "status": "ok",
+        "answer": "约第73秒到77秒的第一视角厨房画面中，冰箱门是打开的，电磁炉和抽油烟机都是关闭的（73秒和74.5秒画面显示冰箱内灯亮且门开着，电磁炉上无炊具加热迹象，抽油烟机未运行）。\n\n第155秒的第一视角厨房画面中，冰箱门同样是打开状态（可以看到手正在冰箱内拿物品），但没有其他家电明显被打开。\n\n总结：\n- 约75秒时打开的是冰箱；\n- 第155秒时打开的也是冰箱，其他家电未见打开迹象。",
+        "seconds": 7.3415,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 171,
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1278,
+          "evidence_pack_ms": 28,
+          "generation_ms": 6020,
+          "image_blocks_count": 3,
+          "cache_hit": true
+        },
+        "index": 3,
+        "window_starts": [
+          60,
+          150
+        ],
+        "covered": true,
+        "manual_core_grade": "pass"
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "status": "ok",
+        "answer": "根据提供的证据：\n\n1. 画面中先出现穿红衣服坐在桌旁的人：\n\n- 在时间120.0秒至126.5秒内，画面显示一位穿红色夹克的男子坐在沙发上，旁边有一张白色桌子，桌上放有紫色花瓶和黄色鲜花，房间明亮，有大窗户（证据mst_evd_000120_000150, capture_time 120.0s）。\n- 他的坐姿和位置持续出现，且桌子、沙发、窗户等背景环境保持一致，说明他是先出现的主体。\n\n2. 画面中先出现机器里烘烤的面包：\n\n- 在126.5秒至147.0秒间，有两个人站在传送带旁，一人放置装有物品的红色箱子在传送带上。\n- 136.5秒至147.0秒有两片面包在烤面包机里烘烤，随后被取出；接着在147.0秒至150.0秒两片面包再次放在加热元件下继续烘烤，有人伸手接近面包（证据mst_evd_000120_000150，具体capture_time 147.0秒和150.0秒均有烤面包的画面）。\n\n综合上述，穿红衣服坐着的人出现在120.0秒画面中，而机器里的面包烘烤画面首次出现在136.5秒以后。因此，穿红衣服坐在桌旁的人先出现，机器里烘烤的面包随后出现。\n\n简要描述两幕：\n- 穿红衣服坐在桌旁的人幕：一位穿红夹克的男子坐在沙发上，靠近摆有紫色花瓶和黄色鲜花的白色桌子，背景是明亮带大窗的室内环境。（时间区间120.0-126.5秒）\n- 机器里烘烤面包幕：面包机中放置两片面包，处于烘烤状态，面包颜色变红且有加热元件发光，面包被取出后又继续烤制，有手伸入操作。（时间区间136.5-150.0秒）\n\n总结：穿红衣服坐在桌旁的人画面出现时间早于机器里烘烤面包的画面。",
+        "seconds": 24.272,
+        "query_type": "entity_tracking",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          164.5,
+          64.5,
+          67.5,
+          191.5,
+          70.0,
+          164.0,
+          30.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1182,
+          "evidence_pack_ms": 488,
+          "generation_ms": 22576,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 4,
+        "window_starts": [
+          120,
+          150,
+          30,
+          180,
+          90,
+          210,
+          60,
+          0
+        ],
+        "covered": true,
+        "manual_core_grade": "pass"
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "status": "ok",
+        "answer": "根据提供的证据：\n\n跳高比赛画面首次出现的时间区间是在90.0秒到120.0秒之间（参考mst_evd_000090_000120），具体画面显示一名穿蓝色运动服的女性运动员在伦敦2012奥运会上跳高，场景为户外的奥林匹克体育场，带有观众和跳高杆。\n\n展示三文鱼烤串的画面首次出现时间是在210.0秒到225.0秒之间（参考mst_evd_000210_000225），画面中有多串带柠檬片的三文鱼烤串在烧烤架上，有烤叉夹住烤串，背景为室内环境和一位坐着的男子。\n\n两者先后顺序明显：跳高比赛画面先出现（约90-120秒），随后出现三文鱼烤串的画面（约210秒以后）。\n\n具体场景描述：  \n- 跳高比赛的场景是在伦敦奥运体育场，户外，有体育设施、跳高杆和观众背景。  \n- 三文鱼烤串的场景是在室内厨房或类似环境，带烤架，室内光线，且有人坐在红色椅子上。\n\n总结：跳高比赛的画面先出现，场景是在室外奥运体育场；三文鱼烤串的画面后来出现，场景是在室内有烧烤架的环境。",
+        "seconds": 13.5495,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          210.0,
+          117.5,
+          120.0,
+          67.0,
+          180.0,
+          160.0,
+          191.5,
+          162.0,
+          182.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000150_000180",
+          "mst_evd_000000_000030",
+          "mst_evd_000120_000150"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1242,
+          "evidence_pack_ms": 371,
+          "generation_ms": 11905,
+          "image_blocks_count": 9,
+          "cache_hit": true
+        },
+        "index": 5,
+        "window_starts": [
+          210,
+          90,
+          60,
+          180,
+          30,
+          150,
+          0,
+          120
+        ],
+        "covered": true,
+        "manual_core_grade": "pass"
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "status": "ok",
+        "answer": "第135秒左右（136.5秒和137.0秒）的画面展示的是面包片放入烤面包机中烤制的过程，具体为一片面包片被放进烤面包机，烤面包机内部有加热元件亮起，可以确认是烤面包。\n\n第205秒左右（205.0秒至207.0秒）的画面展示的是烤制野生三文鱼串（Grilled Wild Salmon Kebabs），包括生鲜的三文鱼串、柠檬片以及调料（红辣椒片Red Pepper Flakes）等配料的准备过程。\n\n总结：\n- 第135秒左右展示的是将面包片放入烤面包机烤制。\n- 第205秒左右展示的是野生三文鱼串的烤制准备及相关配料。",
+        "seconds": 13.9175,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 177,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1265,
+          "evidence_pack_ms": 29,
+          "generation_ms": 12606,
+          "image_blocks_count": 5,
+          "cache_hit": true
+        },
+        "index": 6,
+        "window_starts": [
+          120,
+          180
+        ],
+        "covered": true,
+        "manual_core_grade": "pass"
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "status": "ok",
+        "answer": "最后的幻灯片里提到了两个项目，分别是“IPIBench”和“IPI-Agent”。幻灯片上文字是：“IPIBench reveals the gap.” 和 “IPI-Agent closes it.”（IPIBench揭示了差距，IPI-Agent弥补了它）。",
+        "seconds": 5.6385,
+        "query_type": "temporal_localization",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 1418,
+        "frames": [
+          223.0,
+          224.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1180,
+          "evidence_pack_ms": 37,
+          "generation_ms": 4406,
+          "image_blocks_count": 2,
+          "cache_hit": true
+        },
+        "index": 7,
+        "window_starts": [
+          210
+        ],
+        "covered": true,
+        "manual_core_grade": "pass"
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "status": "ok",
+        "answer": "根据提供的视频证据和图像信息，视频中没有任何直接或间接的明确证据显示红衣人买了一张去巴黎的机票。\n\n具体说明：\n- 120秒到150秒的片段中，红衣人坐在沙发上，周围环境是室内，有桌子、花瓶和面包烤箱等物品，但没有任何与机票、旅行或订票相关的物品或动作出现。\n- 其他时间段（0-60秒、60-120秒、150-210秒等）中均未见红衣人或其他人持有或操作机票、订票设备或显示相关信息。\n- 视频内容多与日常生活（烤面包、做饭、待室内等）及体育赛事直播画面切换有关，没有涉及旅行或机票的情节。\n\n总结：在所给的全部时间段和图像中，均无红衣人购买巴黎机票的明确视像或物理证据，因此不能确认红衣人买了去巴黎的机票。",
+        "seconds": 17.2173,
+        "query_type": "general_qa",
+        "budget": {
+          "mode": "full",
+          "images": 9,
+          "tokens": 6000
+        },
+        "tokens": 7103,
+        "frames": [
+          120.0,
+          150.0,
+          180.0,
+          100.0,
+          60.0,
+          210.0,
+          30.5,
+          0.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "sources": [
+          "M_lt"
+        ],
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000030_000060",
+          "mst_evd_000000_000030"
+        ],
+        "latency": {
+          "engine_load_ms": 0,
+          "long_term_retrieval_ms": 1617,
+          "evidence_pack_ms": 273,
+          "generation_ms": 15301,
+          "image_blocks_count": 8,
+          "cache_hit": true
+        },
+        "index": 8,
+        "window_starts": [
+          120,
+          180,
+          90,
+          60,
+          210,
+          150,
+          30,
+          0
+        ],
+        "manual_core_grade": "pass"
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.6893
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.1235
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.8504
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0123
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.1431
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.897
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.4069
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.2383
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.9783
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0825
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 22.3873
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1541
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.6628
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.2007
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 12.5432
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1097
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.3314
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.5072
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 15.189
+      }
+    ],
+    "rubric": "Core facts in ipi_questions.json only. Additional details can be inaccurate. See stream_performance.md."
+  },
+  "pack_replay": {
+    "before": [
+      {
+        "question": 4,
+        "seconds": 4.3269,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 3.4265,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      },
+      {
+        "question": 4,
+        "seconds": 4.2015,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 2.7661,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      },
+      {
+        "question": 4,
+        "seconds": 2.8722,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 2.5034,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      }
+    ],
+    "after": [
+      {
+        "question": 4,
+        "seconds": 0.9448,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 2.5445,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      },
+      {
+        "question": 4,
+        "seconds": 0.8532,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 3.4787,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      },
+      {
+        "question": 4,
+        "seconds": 0.5975,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 2.3883,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      }
+    ],
+    "clean": [
+      {
+        "question": 4,
+        "seconds": 0.885,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 0.3237,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      },
+      {
+        "question": 4,
+        "seconds": 0.7226,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 0.4081,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      },
+      {
+        "question": 4,
+        "seconds": 0.8302,
+        "fingerprint": "56637f7b77b62ac3b43a2795275313b2bbc1d6d9474d01434f3b9cec827a08c2"
+      },
+      {
+        "question": 5,
+        "seconds": 0.4375,
+        "fingerprint": "a604587ca150de7d78260ff74206a7c33ec70349f08c3931a32e9bcd4238aaf8"
+      }
+    ]
+  }
+}

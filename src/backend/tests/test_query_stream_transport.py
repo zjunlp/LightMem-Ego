@@ -2,7 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from online_query.stream_transport import (
+from harnesses.em2mem_online.query.stream_transport import (
     QueryStreamEventWriter,
     read_query_stream_events,
 )

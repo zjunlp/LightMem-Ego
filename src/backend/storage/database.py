@@ -9,6 +9,7 @@ SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS sessions (
     session_id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
+    title_revision INTEGER NOT NULL DEFAULT 0,
     profile_id TEXT,
     harness_id TEXT NOT NULL,
     harness_version TEXT NOT NULL,
@@ -21,6 +22,12 @@ CREATE TABLE IF NOT EXISTS sessions (
     frozen_config_json TEXT NOT NULL,
     capabilities_json TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS visitor_sessions (
+    session_id TEXT PRIMARY KEY REFERENCES sessions(session_id) ON DELETE CASCADE,
+    owner TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS visitor_by_owner ON visitor_sessions(owner);
 
 CREATE TABLE IF NOT EXISTS devices (
     device_id TEXT PRIMARY KEY,
@@ -59,6 +66,9 @@ class PlatformDatabase:
         self._conn.row_factory = sqlite3.Row
         with self._lock:
             self._conn.executescript(SCHEMA_SQL)
+            columns = {row["name"] for row in self._conn.execute("PRAGMA table_info(sessions)")}
+            if "title_revision" not in columns:
+                self._conn.execute("ALTER TABLE sessions ADD COLUMN title_revision INTEGER NOT NULL DEFAULT 0")
             self._conn.commit()
 
     def execute(self, sql: str, params: tuple = ()) -> sqlite3.Cursor:

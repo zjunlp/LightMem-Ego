@@ -1,0 +1,1950 @@
+{
+  "snapshot_sha256": "f5e62c732c3d1f48eb52a6d1164a2ba3217b49f1a6ca3a8d8aedf9fca541bd28",
+  "stream": {
+    "timings": {
+      "build": 162.7199,
+      "preload_drain": 2.858,
+      "stream": 165.5789,
+      "qa": 56.8342
+    },
+    "preload": [
+      {
+        "status": "loaded",
+        "version": 1,
+        "seconds": 5.4193,
+        "wall": 42.4743
+      },
+      {
+        "status": "loaded",
+        "version": 2,
+        "seconds": 4.7489,
+        "wall": 58.2287
+      },
+      {
+        "status": "loaded",
+        "version": 3,
+        "seconds": 3.8682,
+        "wall": 77.1096
+      },
+      {
+        "status": "loaded",
+        "version": 4,
+        "seconds": 4.3637,
+        "wall": 100.4835
+      },
+      {
+        "status": "loaded",
+        "version": 5,
+        "seconds": 3.4722,
+        "wall": 112.9594
+      },
+      {
+        "status": "loaded",
+        "version": 6,
+        "seconds": 8.4348,
+        "wall": 144.4052
+      },
+      {
+        "status": "loaded",
+        "version": 7,
+        "seconds": 4.7145,
+        "wall": 158.1247
+      },
+      {
+        "status": "loaded",
+        "version": 8,
+        "seconds": 2.8572,
+        "wall": 165.6189
+      }
+    ],
+    "events": [
+      {
+        "stage": "asr",
+        "video_end": 8.5,
+        "wall": 9.9162,
+        "seconds": 4.1289
+      },
+      {
+        "stage": "asr",
+        "video_end": 12.0,
+        "wall": 11.0741,
+        "seconds": 2.9531
+      },
+      {
+        "stage": "asr",
+        "video_end": 19.5,
+        "wall": 15.1363,
+        "seconds": 2.0158
+      },
+      {
+        "stage": "refined",
+        "video_end": 8.5,
+        "wall": 17.2703,
+        "seconds": 7.3537
+      },
+      {
+        "stage": "asr",
+        "video_end": 22.5,
+        "wall": 17.4472,
+        "seconds": 2.3215
+      },
+      {
+        "stage": "refined",
+        "video_end": 12.0,
+        "wall": 20.104,
+        "seconds": 9.029
+      },
+      {
+        "stage": "asr",
+        "video_end": 30.5,
+        "wall": 22.9395,
+        "seconds": 2.4796
+      },
+      {
+        "stage": "refined",
+        "video_end": 22.5,
+        "wall": 24.8102,
+        "seconds": 7.3626
+      },
+      {
+        "stage": "refined",
+        "video_end": 19.5,
+        "wall": 26.5469,
+        "seconds": 11.4103
+      },
+      {
+        "stage": "asr",
+        "video_end": 35.5,
+        "wall": 26.6005,
+        "seconds": 2.8134
+      },
+      {
+        "stage": "asr",
+        "video_end": 39.0,
+        "wall": 28.5211,
+        "seconds": 2.3769
+      },
+      {
+        "stage": "asr",
+        "video_end": 48.5,
+        "wall": 34.3346,
+        "seconds": 1.8777
+      },
+      {
+        "stage": "refined",
+        "video_end": 30.5,
+        "wall": 36.481,
+        "seconds": 13.5412
+      },
+      {
+        "stage": "episode",
+        "video_end": 30,
+        "wall": 36.51,
+        "seconds": 0.0278
+      },
+      {
+        "stage": "published",
+        "video_end": 30,
+        "wall": 36.5485,
+        "seconds": 0.0382
+      },
+      {
+        "stage": "refined",
+        "video_end": 39.0,
+        "wall": 37.4095,
+        "seconds": 8.8881
+      },
+      {
+        "stage": "refined",
+        "video_end": 35.5,
+        "wall": 37.5931,
+        "seconds": 10.9922
+      },
+      {
+        "stage": "asr",
+        "video_end": 58.0,
+        "wall": 42.3336,
+        "seconds": 3.2018
+      },
+      {
+        "stage": "refined",
+        "video_end": 48.5,
+        "wall": 43.2582,
+        "seconds": 8.9235
+      },
+      {
+        "stage": "asr",
+        "video_end": 60.0,
+        "wall": 43.4142,
+        "seconds": 3.2135
+      },
+      {
+        "stage": "asr",
+        "video_end": 70.0,
+        "wall": 48.8355,
+        "seconds": 2.0382
+      },
+      {
+        "stage": "refined",
+        "video_end": 60.0,
+        "wall": 52.8147,
+        "seconds": 9.4001
+      },
+      {
+        "stage": "asr",
+        "video_end": 76.5,
+        "wall": 53.0641,
+        "seconds": 1.9375
+      },
+      {
+        "stage": "refined",
+        "video_end": 58.0,
+        "wall": 53.0765,
+        "seconds": 10.7425
+      },
+      {
+        "stage": "episode",
+        "video_end": 60,
+        "wall": 53.144,
+        "seconds": 0.0672
+      },
+      {
+        "stage": "published",
+        "video_end": 60,
+        "wall": 53.2645,
+        "seconds": 0.1203
+      },
+      {
+        "stage": "asr",
+        "video_end": 79.5,
+        "wall": 54.8506,
+        "seconds": 1.6561
+      },
+      {
+        "stage": "refined",
+        "video_end": 70.0,
+        "wall": 58.5316,
+        "seconds": 9.6959
+      },
+      {
+        "stage": "asr",
+        "video_end": 90.0,
+        "wall": 61.5683,
+        "seconds": 1.3409
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 90.0,
+        "wall": 61.5688,
+        "seconds": 0.0001
+      },
+      {
+        "stage": "refined",
+        "video_end": 76.5,
+        "wall": 62.3046,
+        "seconds": 9.2376
+      },
+      {
+        "stage": "refined",
+        "video_end": 79.5,
+        "wall": 62.5812,
+        "seconds": 7.7303
+      },
+      {
+        "stage": "asr",
+        "video_end": 89.5,
+        "wall": 62.7991,
+        "seconds": 2.9952
+      },
+      {
+        "stage": "asr",
+        "video_end": 100.0,
+        "wall": 69.231,
+        "seconds": 2.4378
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 100.0,
+        "wall": 69.2314,
+        "seconds": 0.0
+      },
+      {
+        "stage": "asr",
+        "video_end": 104.0,
+        "wall": 71.2931,
+        "seconds": 1.8377
+      },
+      {
+        "stage": "refined",
+        "video_end": 89.5,
+        "wall": 71.9065,
+        "seconds": 9.107
+      },
+      {
+        "stage": "episode",
+        "video_end": 90,
+        "wall": 71.9759,
+        "seconds": 0.0692
+      },
+      {
+        "stage": "published",
+        "video_end": 90,
+        "wall": 72.0869,
+        "seconds": 0.1106
+      },
+      {
+        "stage": "asr",
+        "video_end": 107.5,
+        "wall": 73.3985,
+        "seconds": 1.5742
+      },
+      {
+        "stage": "refined",
+        "video_end": 107.5,
+        "wall": 80.4303,
+        "seconds": 7.0315
+      },
+      {
+        "stage": "asr",
+        "video_end": 117.5,
+        "wall": 80.9585,
+        "seconds": 2.4936
+      },
+      {
+        "stage": "refined",
+        "video_end": 104.0,
+        "wall": 81.0762,
+        "seconds": 9.7829
+      },
+      {
+        "stage": "asr",
+        "video_end": 120.0,
+        "wall": 81.4119,
+        "seconds": 1.2455
+      },
+      {
+        "stage": "asr",
+        "video_end": 126.5,
+        "wall": 86.4108,
+        "seconds": 1.9059
+      },
+      {
+        "stage": "refined",
+        "video_end": 117.5,
+        "wall": 92.5784,
+        "seconds": 11.6197
+      },
+      {
+        "stage": "asr",
+        "video_end": 136.5,
+        "wall": 92.9086,
+        "seconds": 1.7419
+      },
+      {
+        "stage": "refined",
+        "video_end": 120.0,
+        "wall": 94.9389,
+        "seconds": 13.5265
+      },
+      {
+        "stage": "episode",
+        "video_end": 120,
+        "wall": 95.0042,
+        "seconds": 0.0651
+      },
+      {
+        "stage": "published",
+        "video_end": 120,
+        "wall": 95.0907,
+        "seconds": 0.0862
+      },
+      {
+        "stage": "refined",
+        "video_end": 126.5,
+        "wall": 99.1385,
+        "seconds": 12.7273
+      },
+      {
+        "stage": "asr",
+        "video_end": 147.0,
+        "wall": 100.056,
+        "seconds": 1.9208
+      },
+      {
+        "stage": "asr",
+        "video_end": 150.0,
+        "wall": 101.8114,
+        "seconds": 1.6232
+      },
+      {
+        "stage": "refined",
+        "video_end": 136.5,
+        "wall": 104.2273,
+        "seconds": 11.3185
+      },
+      {
+        "stage": "refined",
+        "video_end": 147.0,
+        "wall": 108.1637,
+        "seconds": 8.1033
+      },
+      {
+        "stage": "asr",
+        "video_end": 160.0,
+        "wall": 108.6399,
+        "seconds": 1.8501
+      },
+      {
+        "stage": "refined",
+        "video_end": 150.0,
+        "wall": 109.0162,
+        "seconds": 7.2045
+      },
+      {
+        "stage": "episode",
+        "video_end": 150,
+        "wall": 109.0992,
+        "seconds": 0.0828
+      },
+      {
+        "stage": "published",
+        "video_end": 150,
+        "wall": 109.1809,
+        "seconds": 0.0814
+      },
+      {
+        "stage": "asr",
+        "video_end": 164.5,
+        "wall": 112.0954,
+        "seconds": 2.3055
+      },
+      {
+        "stage": "asr",
+        "video_end": 172.0,
+        "wall": 116.5471,
+        "seconds": 1.7115
+      },
+      {
+        "stage": "refined",
+        "video_end": 160.0,
+        "wall": 120.771,
+        "seconds": 12.1308
+      },
+      {
+        "stage": "asr",
+        "video_end": 180.0,
+        "wall": 121.9114,
+        "seconds": 1.7899
+      },
+      {
+        "stage": "asr",
+        "video_end": 184.0,
+        "wall": 124.2148,
+        "seconds": 1.447
+      },
+      {
+        "stage": "refined",
+        "video_end": 164.5,
+        "wall": 125.8171,
+        "seconds": 13.7207
+      },
+      {
+        "stage": "asr",
+        "video_end": 188.5,
+        "wall": 127.3685,
+        "seconds": 1.5792
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 188.5,
+        "wall": 127.3687,
+        "seconds": 0.0
+      },
+      {
+        "stage": "refined",
+        "video_end": 172.0,
+        "wall": 127.7424,
+        "seconds": 11.195
+      },
+      {
+        "stage": "refined",
+        "video_end": 184.0,
+        "wall": 132.8046,
+        "seconds": 8.5895
+      },
+      {
+        "stage": "refined",
+        "video_end": 180.0,
+        "wall": 134.6516,
+        "seconds": 12.7399
+      },
+      {
+        "stage": "asr",
+        "video_end": 198.5,
+        "wall": 134.6634,
+        "seconds": 2.1925
+      },
+      {
+        "stage": "episode",
+        "video_end": 180,
+        "wall": 134.7363,
+        "seconds": 0.0844
+      },
+      {
+        "stage": "published",
+        "video_end": 180,
+        "wall": 134.8525,
+        "seconds": 0.1159
+      },
+      {
+        "stage": "asr",
+        "video_end": 210.0,
+        "wall": 142.3376,
+        "seconds": 2.2199
+      },
+      {
+        "stage": "refined",
+        "video_end": 198.5,
+        "wall": 142.6156,
+        "seconds": 7.9516
+      },
+      {
+        "stage": "asr",
+        "video_end": 208.5,
+        "wall": 143.0239,
+        "seconds": 3.9199
+      },
+      {
+        "stage": "asr",
+        "video_end": 213.0,
+        "wall": 143.7222,
+        "seconds": 1.6201
+      },
+      {
+        "stage": "eof",
+        "video_end": 225.0,
+        "wall": 150.1415,
+        "seconds": 150.1415
+      },
+      {
+        "stage": "asr",
+        "video_end": 223.0,
+        "wall": 150.9392,
+        "seconds": 2.1438
+      },
+      {
+        "stage": "asr",
+        "video_end": 225.0,
+        "wall": 151.3277,
+        "seconds": 1.1907
+      },
+      {
+        "stage": "refined",
+        "video_end": 208.5,
+        "wall": 151.3641,
+        "seconds": 8.3333
+      },
+      {
+        "stage": "refined",
+        "video_end": 210.0,
+        "wall": 152.5263,
+        "seconds": 10.1883
+      },
+      {
+        "stage": "episode",
+        "video_end": 210,
+        "wall": 152.5776,
+        "seconds": 0.051
+      },
+      {
+        "stage": "published",
+        "video_end": 210,
+        "wall": 152.6756,
+        "seconds": 0.0977
+      },
+      {
+        "stage": "refined",
+        "video_end": 213.0,
+        "wall": 153.0162,
+        "seconds": 9.2753
+      },
+      {
+        "stage": "refined",
+        "video_end": 225.0,
+        "wall": 158.4131,
+        "seconds": 7.0851
+      },
+      {
+        "stage": "refined",
+        "video_end": 223.0,
+        "wall": 162.417,
+        "seconds": 11.4773
+      },
+      {
+        "stage": "episode",
+        "video_end": 225.0,
+        "wall": 162.4725,
+        "seconds": 0.0551
+      },
+      {
+        "stage": "published",
+        "video_end": 225.0,
+        "wall": 162.5508,
+        "seconds": 0.078
+      }
+    ],
+    "http": [
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.1678
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.8357
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.8946
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.1454
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.2095
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.9346
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.3356
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.2848
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.2105
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.6911
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.2547
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.7561
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 13.3374
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.7937
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.7533
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.47,
+        "vectors": 3
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.9061,
+        "vectors": 23
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.0802
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.7831
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.0973
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.8677
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.3196
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.8114
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.5394
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.5196
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.2255,
+        "vectors": 3
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 4.2339,
+        "vectors": 34
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.4049
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.2245
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.9877
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.6571
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.8545
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.3077
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.7059
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.8995
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.4533
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.9749,
+        "vectors": 26
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.6267,
+        "vectors": 3
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.9879
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.3642
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.5884
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.1055
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.7473
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.3887
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.598
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 13.3846
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 12.504
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.6399,
+        "vectors": 3
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.8044,
+        "vectors": 22
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.7773
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.4667
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.1241
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.8703
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.7361
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.1242
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.5587,
+        "vectors": 3
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.1808
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.8048,
+        "vectors": 30
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.5908
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.9065
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.6648
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.3283
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 13.384
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.4734
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.978
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.5105
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 12.5032
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.0602
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 2.1111
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.6975
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 6.7933,
+        "vectors": 3
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 3.8114
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 7.7086,
+        "vectors": 34
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.4985
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.9881
+      },
+      {
+        "stage": "stream",
+        "endpoint": "audio/transcriptions",
+        "status": 200,
+        "seconds": 1.0621
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.1188
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.1078
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.1602
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.9911,
+        "vectors": 3
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 4.0282,
+        "vectors": 25
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.0284
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.2103
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.3959,
+        "vectors": 3
+      },
+      {
+        "stage": "stream",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.2204,
+        "vectors": 15
+      }
+    ]
+  },
+  "cold": {
+    "summary": {
+      "wall": 70.215,
+      "first": 18.063,
+      "median": 7.0164,
+      "images": 41,
+      "evidence_tokens": 26600,
+      "warm_median": 5.8078,
+      "long_term_retrieval_ms": 1115.5,
+      "evidence_pack_ms": 30.5,
+      "generation_ms": 4359.5
+    },
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "seconds": 18.063,
+        "tokens": 3239,
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "answer": "视频开头介绍的基准叫做“IPIBench”，全称是“Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams”（多模态大模型在连续流视频下的交互式主动智能评测基准）。\n\n视频结尾标语中与这个基准并列出现的智能体叫做“IPI-Agent”。\n\n（依据0秒处的开头幻灯片和225秒处的结尾幻灯片）",
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 12891,
+          "cache_hit": false,
+          "long_term_retrieval_ms": 862,
+          "evidence_pack_ms": 21,
+          "generation_ms": 4171,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "seconds": 5.8078,
+        "tokens": 2136,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "answer": "第55秒左右（53.0秒至56.0秒）在户外道路上，画面显示一名人物在路边失去平衡开始摔倒，动作是“人失去平衡并摔倒”，此过程伴随着尘土飞扬，显然是摔倒动作的演示。\n\n第95秒左右（93.0秒至97.0秒）体育场内无直接视觉证据，画面缺失，这段时间内没有直接展示的动作，因此无法确定当时体育场里在演示什么动作。\n\n总结：  \n- 55秒左右（户外道路）演示的是人物失去平衡摔倒的动作。  \n- 95秒左右（体育场）缺少直接视觉证据，动作不确定。",
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1691,
+          "evidence_pack_ms": 30,
+          "generation_ms": 4065,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "seconds": 4.667,
+        "tokens": 171,
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "answer": "在约第75秒（具体为73秒和74.5秒）第一视角厨房画面中，右侧的冰箱门是打开的，其他家电如灶台、抽油烟机均关闭。\n\n在约第155秒的第一视角厨房画面中，冰箱门依然是打开状态，从画面可见有人正从冰箱内取物，但未见其他家电开启。\n\n综上，第75秒和第155秒两段时间内，均打开的是冰箱，其它家电未见打开。",
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1010,
+          "evidence_pack_ms": 31,
+          "generation_ms": 3610,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "seconds": 9.8318,
+        "tokens": 6592,
+        "frames": [
+          120.0,
+          150.0,
+          60.0,
+          180.0,
+          210.0,
+          100.0,
+          59.5,
+          89.5,
+          0.0
+        ],
+        "answer": "根据提供的证据：\n\n1. 画面里先出现的是穿红衣服（红色外套或红色帽衫）坐在桌旁（具体为沙发旁带桌子的位置）的人。  \n   - 相关时间点为约117.5秒到120秒，画面显示一名穿红色帽衫的男子坐在灰色沙发上，背景为室内办公室环境，有桌子、花瓶、窗户等（mst_evd_000090_000120，120秒画面）。  \n   - 这段时间内该人是静坐状态，无明显食物或烘烤动作。\n\n2. 机器里烘烤面包的画面出现在稍后的时间段，明显晚于红衣服男子坐着的画面。  \n   - 面包被放入烤面包机的动作以及烘烤中、取出面包片的画面出现在约126秒至150秒（mst_evd_000120_000150）。  \n   - 画面显示有人持面包片将其放入烤面包机，随后烘烤，最后用手从烤面包机中取出面包片。\n\n综上，先出现的是穿红衣服坐在桌旁/沙发上的人，之后才出现机器里烘烤面包的画面。\n\n简述两幕画面分别为：  \n- 第一幕（约117.5-120秒）：穿红色帽衫男士坐在带桌子的沙发旁，室内光线充足，有花瓶、窗户和其他办公家具，男士安静坐着。  \n- 第二幕（约126-150秒）：厨房场景，有人将面包片放入烤面包机中，烘烤过程中面包片发热，最后有人伸手从烤面包机中取出烤好的面包。",
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000180_000210",
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000030_000060",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 2740,
+          "evidence_pack_ms": 508,
+          "generation_ms": 6560,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 8,
+          "retained_count": 8
+        },
+        "covered": true,
+        "covered_first_two": false
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "seconds": 13.1073,
+        "tokens": 6592,
+        "frames": [
+          210.0,
+          58.0,
+          60.0,
+          180.0,
+          160.0,
+          143.5,
+          120.0,
+          198.5,
+          76.5
+        ],
+        "answer": "根据提供的证据：\n\n1. 跳高比赛画面最早出现在90.0秒至104.0秒之间，104.0-107.5秒段为提示信息展示，跳高运动员在体育场的跑道和跳高区域活动，这一场景明显是田径场（室外体育场）。\n\n2. 三文鱼烤串的画面出现在210.0秒至213.0秒之间，画面显示数串三文鱼串、柠檬片放在黑色烧烤炉上，有金属夹子调整串的位置，整个场景为烧烤环境。\n\n总结：跳高比赛画面先出现（约100秒左右），场景为体育场；三文鱼烤串画面稍后出现（约210秒左右），场景为烧烤炉旁的厨房或户外烧烤环境。",
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000000_000030",
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180",
+          "mst_evd_000120_000150"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1170,
+          "evidence_pack_ms": 260,
+          "generation_ms": 11652,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 8,
+          "retained_count": 8
+        },
+        "covered": true,
+        "covered_first_two": false
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "seconds": 8.2249,
+        "tokens": 177,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "answer": "第135秒左右（具体帧136.5秒和137.0秒）展示了吐司机内正在烤制的圆形面包片（烤面包）。\n\n第205秒左右（具体帧205.0秒、206.5秒和207.0秒）展示的是准备烤制的烤野生三文鱼串（Grilled Wild Salmon Kebabs），画面中还有调料如红辣椒片（Red Pepper Flakes）和切好的柠檬片。\n\n总结：\n- 135秒左右展示的是烤吐司面包片；\n- 205秒左右展示的是野生三文鱼烤串及其配料。",
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1118,
+          "evidence_pack_ms": 30,
+          "generation_ms": 7059,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "seconds": 5.6944,
+        "tokens": 1101,
+        "frames": [
+          223.0,
+          224.0
+        ],
+        "answer": "最后的幻灯片中提到了两个项目：“IPIBench”和“IPI-Agent”。内容是“IPIBench reveals the gap.”（IPIBench揭示差距），“IPI-Agent closes it.”（IPI-Agent弥补差距）。",
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1113,
+          "evidence_pack_ms": 18,
+          "generation_ms": 4548,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 1,
+          "retained_count": 1
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "seconds": 4.6079,
+        "tokens": 6592,
+        "frames": [
+          120.0,
+          150.0,
+          30.5,
+          100.0,
+          180.0,
+          210.0,
+          60.0,
+          0.0
+        ],
+        "answer": "这段视频及附带的多时段图像和事件描述未提供任何直接或间接的证据显示红衣人买了一张去巴黎的机票。所有观察到的关于红衣人的内容仅限于他在室内坐着、拿面包片、笑、以及厨房中做饭等日常行为，没有任何与购买机票或显示机票相关的信息或画面。\n\n因此，可以明确回答：视频中没有明确证据表明红衣人买了一张去巴黎的机票。",
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120",
+          "mst_evd_000180_000210",
+          "mst_evd_000150_000180",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1024,
+          "evidence_pack_ms": 224,
+          "generation_ms": 3336,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 8,
+          "retained_count": 8
+        }
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.254,
+        "vectors": 11
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 4.0166,
+        "vectors": 128
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 3.959,
+        "vectors": 81
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.8086,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.0931
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.6474,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.0127
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.9542,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.5623
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.6637,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.369
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0935,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.5211
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0581,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.9992
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.054,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.5066
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.9426,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.2305
+      }
+    ]
+  },
+  "warm": {
+    "summary": {
+      "wall": 56.8342,
+      "first": 7.1862,
+      "median": 6.7159,
+      "images": 35,
+      "evidence_tokens": 24576,
+      "warm_median": 6.5171,
+      "long_term_retrieval_ms": 1386.0,
+      "evidence_pack_ms": 33.0,
+      "generation_ms": 4553.0
+    },
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "seconds": 7.1862,
+        "tokens": 3239,
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "answer": "视频开头介绍的基准叫“IPIBench”，全称是“Interactive Proactive Intelligence of MLLMs under Continuous Streams”（多模态大模型在连续流下的交互式主动智能评测基准）（参考0.0秒处的幻灯片）。\n\n视频结尾的标语中，“IPIBench”与另一个智能体“IPI-Agent”并列出现，标语为“IPIBench reveals the gap. IPI-Agent closes it.”（IPIBench揭示差距，IPI-Agent弥合差距）（参考225.0秒处幻灯片）。\n\n综上，基准名称是IPIBench，结尾标语中与之并列出现的智能体名称是IPI-Agent。",
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 2573,
+          "evidence_pack_ms": 21,
+          "generation_ms": 4481,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "seconds": 11.1855,
+        "tokens": 2136,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "answer": "第55秒左右的户外道路画面中，有人在道路上跑步，随后失去平衡摔倒，演示的是一个人奔跑后摔倒的动作（53.0秒、55.5秒和56.0秒画面均显示此情形）。\n\n第95秒左右的体育场画面缺失，无法直接观察到对应动作，但90秒到120秒的时段说明体育场中有一位穿蓝色运动服的运动员正在进行跳高动作，具体是在助跑、腾空跃起并成功越过高杆的运动过程。\n\n总结：  \n- 约55秒户外道路上演示的是一个人跑步后失去平衡摔倒的动作。  \n- 约95秒体育场里缺少直接视觉证据，但根据事件描述，是一名运动员在进行跳高中跃过高杆的动作。",
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1367,
+          "evidence_pack_ms": 34,
+          "generation_ms": 9747,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "seconds": 4.4367,
+        "tokens": 171,
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "answer": "在第73秒至77秒的第一视角厨房画面中（73.0秒和74.5秒截图），冰箱门是打开着的，炉灶是关闭状态，没有加热迹象。\n\n在第155秒的第一视角厨房画面中（155.0秒截图），冰箱门依然是打开的，画面显示有人正在取东西，未见其他家电处于打开状态。\n\n总结：\n- 约第75秒时，冰箱门打开，炉灶未打开。\n- 约第155秒时，冰箱门打开。此时没有发现其他家电处于打开状态。",
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1405,
+          "evidence_pack_ms": 32,
+          "generation_ms": 2981,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "seconds": 10.5088,
+        "tokens": 5501,
+        "frames": [
+          120.0,
+          150.0,
+          100.0
+        ],
+        "answer": "根据提供的视频证据和图像，可以得出以下关于先后出现顺序的描述：\n\n1. 穿红衣服坐在桌旁的人出现时间：\n- 在90秒到120秒区间内的证据（特别是107.5秒至120秒）中，有一位穿红衣服（红色连帽衫或夹克）、戴眼镜的男子坐在办公室内的灰色沙发上，旁边有白色的桌子和绿色的杯子，房间内光线充足，有大窗户。\n- 具体画面中，该穿红衣服的人是坐着并且笑着的状态，时间为107.5秒到120秒之间（mst_evd_000090_000120段落）。\n\n2. 机器里烘烤面包的画面出现时间：\n- 在120秒到150秒区间内，先是穿红衣服的人坐着的画面，然后画面切换到两个人准备面包的过程（大约从126.5秒左右开始）。\n- 在136.5秒到150秒的时间段，出现烘烤中的两片面包在烤面包机中，烤面包机内部金属红光加热，随后有人伸手取出一片面包。这一段描述和多帧图像均有直接证据（mst_evd_000120_000150段落）。\n- 150秒之后还有继续烘烤面包的动作和塞入面包的动作（mst_evd_000150_000180段落）。\n\n总结先后：\n- 先出现的是穿红衣服坐在桌旁（沙发旁）的人，画面时间段约为107.5秒至120秒。\n- 随后出现的是机器里烘烤的面包，时间大约从136.5秒开始到150秒左右，期间烤面包机内有两片面包在烘烤，有人取出面包。\n\n因此，画面中先出现的是穿红衣服坐在桌旁的人，后来才出现烘烤机里烤面包的镜头。\n\n具体描述：\n- 穿红衣服坐在桌旁的人：时间约107.5-120秒，男子戴眼镜，坐在灰色沙发上，背后是明亮大窗，旁边有白色桌子和摆放的杯子、杂志和花瓶。\n- 机器里烘烤的面包：时间约136.5-150秒，烤面包机内有两片面包在加热发红，期间有手伸向烤面包机取出面包片。之后还继续有面包放入烤面包机的动作。\n\n以上结论完全依据提供的视频时间戳和图像证据。",
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000090_000120"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1189,
+          "evidence_pack_ms": 217,
+          "generation_ms": 9083,
+          "comparison_embedding_ms": 1119,
+          "candidate_count": 8,
+          "retained_count": 3
+        },
+        "covered": true,
+        "covered_first_two": false
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "seconds": 6.5171,
+        "tokens": 5659,
+        "frames": [
+          210.0,
+          160.5,
+          180.0,
+          64.5,
+          198.5,
+          76.5,
+          117.5,
+          100.0,
+          60.0
+        ],
+        "answer": "根据提供的证据：\n\n1. 跳高比赛场景：\n- 出现时间段为60.0秒至120.0秒之间，其中运动员跳高成功的画面出现在约102.0秒至104.0秒（mst_evd_000090_000120）。\n- 场景是运动员身穿运动服，在体育场跑道上跳过高跳横杆，背景有观众和计分牌，属于竞技体育场景。\n\n2. 三文鱼烤串的画面：\n- 出现时间段为210.0秒至225.0秒之间（mst_evd_000210_000225）。\n- 场景是在一个室内或室外带烧烤架的地方，黑色烧烤炉上放有带柠檬片的三文鱼串，有金属夹子在调整烤串。\n\n结论：\n- 跳高比赛的画面先出现，发生在60秒 - 120秒区间。\n- 三文鱼烤串的画面后出现，发生在210秒 - 225秒区间。\n- 两者场景分别是体育场内的跳高比赛和带烧烤架的烤串准备场景。",
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000180_000210",
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1657,
+          "evidence_pack_ms": 205,
+          "generation_ms": 4625,
+          "comparison_embedding_ms": 1575,
+          "candidate_count": 8,
+          "retained_count": 5
+        },
+        "covered": true,
+        "covered_first_two": false
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "seconds": 4.3032,
+        "tokens": 177,
+        "frames": [
+          136.5,
+          205.0,
+          137.0,
+          206.5,
+          207.0
+        ],
+        "answer": "第135秒左右（具体图片时间为136.5秒和137秒）展示的是有人将一片面包放入烤面包机内烘烤的过程。\n\n第205秒左右（具体图片时间为205秒、206.5秒和207秒）展示的是与烤制三文鱼串相关的食材和步骤，包括带有“GRILLED WILD SALMON KEBABS”（烤野生三文鱼串）字样的画面，红辣椒片（RED PEPPER FLAKES）的调料碗，以及摆放有柠檬片和三文鱼串的托盘。\n\n总结：\n- 135秒左右展示的食物是面包片（用于烤面包机）。\n- 205秒左右展示的食物是烤制的野生三文鱼串及相关配料。",
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1016,
+          "evidence_pack_ms": 30,
+          "generation_ms": 3237,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "seconds": 6.9148,
+        "tokens": 1101,
+        "frames": [
+          223.0,
+          224.0
+        ],
+        "answer": "最后的幻灯片里提到了两个项目：“IPIBench”和“IPI-Agent”。具体内容是“IPIBench reveals the gap.”（IPIBench揭示了差距）和“IPI-Agent closes it.”（IPI-Agent弥补了差距）。这两个项目名字和对应作用在223秒和224秒的幻灯片画面中清晰可见。",
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1802,
+          "evidence_pack_ms": 12,
+          "generation_ms": 5084,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 1,
+          "retained_count": 1
+        },
+        "covered": true,
+        "covered_first_two": true
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "seconds": 5.7786,
+        "tokens": 6592,
+        "frames": [
+          120.0,
+          150.0,
+          30.5,
+          100.0,
+          180.0,
+          210.0,
+          60.0,
+          0.0
+        ],
+        "answer": "根据所提供的所有视频证据和画面，视频中没有任何明确的迹象、动作或对话表明红衣人买了一张去巴黎的机票。\n\n具体说明：\n- 0秒至225秒的画面及描述主要包含人物坐在沙发上、做面包、烹饪食物、运动比赛片段、办公室交流等场景；\n- 120秒至150秒区间的镜头中，红衣人坐在沙发上，附近有桌子、杯子、花瓶等，无任何显示机票、旅行或订票行为的画面；\n- 其它时间段也未见有任何与机票购买、旅行计划相关的直接证据或提示；\n- 视频中无任何人物手持机票、查看电子机票、付款屏幕或对话中提及前往巴黎；\n- 也没有航班信息、旅行文件或车站、机场等场景出现。\n\n综上，没有明确证据表明视频中的红衣人买了一张去巴黎的机票。",
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120",
+          "mst_evd_000180_000210",
+          "mst_evd_000150_000180",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000000_000030"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 0,
+          "cache_hit": true,
+          "long_term_retrieval_ms": 1138,
+          "evidence_pack_ms": 226,
+          "generation_ms": 4385,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 8,
+          "retained_count": 8
+        }
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 2.5147,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.4309
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.287,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.6892
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.3241,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 2.9317
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0817,
+        "vectors": 3
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.9954
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.5443,
+        "vectors": 3
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.5036
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 0.9743,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.1766
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.7495,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.0474
+      },
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.0454,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.2773
+      }
+    ]
+  }
+}

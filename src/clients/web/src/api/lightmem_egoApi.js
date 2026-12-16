@@ -1,5 +1,5 @@
 import { normalizeMemoryGraphResponse } from '../utils/memoryGraphUtils.js'
-import { getRuntimeApiBaseUrl } from './platformApi.js'
+import { getRuntimeApiBaseUrl, buildPlatformUrl } from './platformApi.js'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
 const DEMO_API_BASE_URL = import.meta.env.VITE_DEMO_API_BASE_URL || API_BASE_URL
@@ -27,7 +27,7 @@ function joinUrl(baseUrl, path) {
   }
   const base = String(baseUrl || getRuntimeApiBaseUrl() || API_BASE_URL).replace(/\/+$/, '')
   const suffix = String(path || '').startsWith('/') ? path : `/${path}`
-  return `${base}${suffix}`
+  return buildPlatformUrl(suffix, base)
 }
 
 export function buildApiUrl(path, options = {}) {
@@ -1126,15 +1126,15 @@ export function validateSessionTitle(value) {
   return ''
 }
 
-export async function getSessionTitle({ sessionId, signal } = {}) {
+export async function getSessionTitle({ sessionId, signal, platform = false } = {}) {
   if (!sessionId) throw createSessionTitleError('invalid_session_id')
-  const raw = await requestJson(`/session/${encodeURIComponent(sessionId)}/title`, {
+  const raw = await requestJson(`${platform ? '/v2/sessions' : '/session'}/${encodeURIComponent(sessionId)}/title`, {
     signal
   })
   return normalizeSessionTitleResponse(raw, sessionId)
 }
 
-export async function updateSessionTitle({ sessionId, title, expectedRevision, signal } = {}) {
+export async function updateSessionTitle({ sessionId, title, expectedRevision, signal, platform = false } = {}) {
   if (!sessionId) throw createSessionTitleError('invalid_session_id')
   const validationError = validateSessionTitle(title)
   if (validationError) throw createSessionTitleError(validationError)
@@ -1143,7 +1143,7 @@ export async function updateSessionTitle({ sessionId, title, expectedRevision, s
   }
 
   try {
-    const raw = await requestJson(`/session/${encodeURIComponent(sessionId)}/title`, {
+    const raw = await requestJson(`${platform ? '/v2/sessions' : '/session'}/${encodeURIComponent(sessionId)}/title`, {
       method: 'PATCH',
       signal,
       body: { title: String(title).trim(), expected_revision: expectedRevision }

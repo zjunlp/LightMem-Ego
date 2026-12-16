@@ -11,6 +11,7 @@
       "type": "string",
       "enum": [
         "agent.response",
+        "agent.response.delta",
         "agent.proactive_alert",
         "task.updated",
         "memory.updated",

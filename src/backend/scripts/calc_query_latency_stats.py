@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import settings as storage_settings
 import argparse
 import json
 import math
@@ -225,7 +226,7 @@ def print_table(rows: list[dict[str, Any]], session_ids: list[str]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compute query latency stats from query_done task JSON files.")
     parser.add_argument("session_ids", nargs="+")
-    parser.add_argument("--tasks-root", default=str(PROJECT_ROOT / "online_tasks"))
+    parser.add_argument("--tasks-root", default=str(storage_settings.runtime_root() / "online_tasks"))
     parser.add_argument("--no-dedupe", action="store_true", help="Do not dedupe repeated questions within the same session.")
     parser.add_argument("--show-dropped", action="store_true")
     parser.add_argument(

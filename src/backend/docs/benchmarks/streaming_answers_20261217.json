@@ -1,0 +1,1710 @@
+{
+  "video": "IPI_Demo.mp4",
+  "video_sha256": "9cf5e0e3c2e9ad87e25d757053da907b17265f86ed67dc586014e59f85e731e8",
+  "snapshot_sha256": "f5e62c732c3d1f48eb52a6d1164a2ba3217b49f1a6ca3a8d8aedf9fca541bd28",
+  "fps": 2,
+  "verified_frames": {
+    "samples": 451,
+    "retained_jpegs": 315
+  },
+  "before": {
+    "summary": {
+      "median_ttft_ms": 6939.13,
+      "median_model_ttft_ms": 5467.5,
+      "median_before_generation_ms": 1500.02,
+      "median_seconds": 8.82,
+      "mean_ttft_ms": 7204.7,
+      "mean_qa_seconds": 69.002,
+      "mean_preload_seconds": 3.181
+    },
+    "runs": [
+      {
+        "summary": {
+          "first": 11.706,
+          "median": 8.0323,
+          "images": 35,
+          "evidence_tokens": 22606,
+          "warm_median": 7.7354,
+          "long_term_retrieval_ms": 1354.0,
+          "evidence_pack_ms": 31.0,
+          "generation_ms": 6709.5,
+          "wall_including_barriers": 79.3585,
+          "active_qa_seconds": 71.2997
+        },
+        "answers": [
+          {
+            "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+            "seconds": 11.706,
+            "tokens": 3239,
+            "frames": [
+              0.0,
+              225.0
+            ],
+            "answer": "视频开头介绍的基准叫IPIBench（InteractiveProactiveIntelligenceofMLLMsunderContinuousStreams）。结尾标语中与这个基准并列出现的智能体叫IPI-Agent。依据时间点及画面内容：0.0秒处的幻灯片标题明确显示“IPIBench”作为基准名称。225.0秒处的幻灯片标语显示“IPIBenchrevealsthegap.IPI-Agentclosesit.”，即IPI-Agent与IPIBench并列提及。",
+            "ids": [
+              "mst_evd_000000_000030",
+              "mst_evd_000210_000225"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 11332.06,
+            "model_ttft_ms": 9510,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1648,
+              "evidence_pack_ms": 21,
+              "generation_ms": 9883,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 1822.06
+          },
+          {
+            "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+            "seconds": 7.0214,
+            "tokens": 166,
+            "frames": [
+              55.5,
+              53.0,
+              56.0
+            ],
+            "answer": "根据提供的证据：1.在第55秒左右的户外道路（53秒、55.5秒、56秒的画面），显示的是一名人物在室外道路上行走，随后该人物失去平衡并摔倒在地上，动作包含“行走”到“失去平衡跌倒”。2.在第95秒左右的体育场内，没有视觉证据覆盖该时间段（93秒到97秒缺少图像），因此无法确认该时间段体育场内演示的具体动作。总结：-55秒左右的户外道路演示一个人走路并摔倒的动作。-95秒左右的体育场里动作情况未知，缺少图像证据。",
+            "ids": [
+              "mst_evd_000030_000060",
+              "mst_evd_000090_000120"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 6599.95,
+            "model_ttft_ms": 5134,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1395,
+              "evidence_pack_ms": 31,
+              "generation_ms": 5557,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 1465.95
+          },
+          {
+            "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+            "seconds": 7.7354,
+            "tokens": 171,
+            "frames": [
+              74.5,
+              155.0,
+              73.0
+            ],
+            "answer": "约第73秒到77秒的厨房第一视角画面中，冰箱门是打开的，能看到冰箱内部亮着灯，冰箱处于打开状态；灶台和其他家电处于关闭状态。约第155秒的厨房第一视角画面中，冰箱门依然是打开的，可以看到手正在冰箱里面取放物品，冰箱处于打开状态；画面中没有其他家电被打开的直接证据。总结：-73s~77s时段，冰箱打开；-155s时，冰箱打开；无其他家电打开的直接视觉证据。",
+            "ids": [
+              "mst_evd_000060_000090",
+              "mst_evd_000150_000180"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 7402.88,
+            "model_ttft_ms": 6173,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1166,
+              "evidence_pack_ms": 31,
+              "generation_ms": 6507,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 1229.88
+          },
+          {
+            "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+            "seconds": 11.1995,
+            "tokens": 5501,
+            "frames": [
+              120.0,
+              150.0,
+              100.0
+            ],
+            "answer": "根据提供的证据和画面信息：1.穿红衣服坐在桌旁的人出现的情况：-在90.0-120.0秒区间，有明确的画面显示一名穿红色帽衫（红衣）且戴眼镜的男子坐在灰色沙发上，旁边有白色桌子和一些物品（证据mst_evd_000090_000120，特别是107.5-120.0秒时）。-这个人坐姿稳定，伴有微笑和笑声，画面较为清晰。2.机器里烘烤的面包出现的情况：-在120.0-150.0秒区间，画面显示两片面包放入烤面包机内开始烘烤，到136.5秒后面包开始烘烤发热，随后有手拿出面包片的动作（证据mst_evd_000120_000150）。-面包进入烤面包机、烘烤和取出动作明显发生在126.5秒之后，且烤面包机内有两片正在加热的面包。综合时间顺序：-穿红衣服坐在桌旁的人（或沙发上）最早出现在107.5秒左右，且一直持续到120秒甚至之后。-机器内烘烤面包的动作最早在126.5秒后开始，面包片进入烤面包机，随后烘烤和取出。因此，画面里是先出现穿红衣服坐在桌旁的人，再出现机器里烘烤的面包。分别描述两幕：-穿红衣服坐在桌旁的人（约107.5-120秒）：男子穿红色夹克和眼镜，坐在客厅的灰色沙发上，身旁有白色桌子，桌上有绿杯、紫色花瓶和杂志，背景有大窗户和书架，男子状态放松，表情微笑甚至笑出声。-机器里烘烤的面包（约126.5-150秒）：之后画面中出现两名男性准备面包，其中一人持有几片面包接近大型烤面包机，将两片面包放入烤面包机内，面包片开始烘烤发热，烤至中途有人将其中一片面包取出，另一片继续烘烤，随后再有手移近取出动作。总结：穿红衣服坐在桌旁的人画面出现早于机器里烘烤面包的画面。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000150_000180",
+              "mst_evd_000090_000120"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 4887.75,
+            "model_ttft_ms": 3156,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1515,
+              "evidence_pack_ms": 157,
+              "generation_ms": 9496,
+              "comparison_embedding_ms": 1450,
+              "candidate_count": 8,
+              "retained_count": 3
+            },
+            "covered": true,
+            "covered_first_two": false,
+            "before_generation_ms": 1731.75
+          },
+          {
+            "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+            "seconds": 15.0146,
+            "tokens": 5659,
+            "frames": [
+              210.0,
+              160.5,
+              180.0,
+              64.5,
+              198.5,
+              76.5,
+              117.5,
+              100.0,
+              60.0
+            ],
+            "answer": "根据提供的证据：1.跳高比赛的画面最早出现在60.0秒到104.0秒之间，其中100.0秒至104.0秒有运动员蓝色运动服跳过跳高横杆的清晰画面（证据ID：mst_evd_000090_000120，时间区间90.0-120.0秒，具体跳高跳跃发生在100.0-104.0秒）。2.三文鱼烤串的画面出现在210.0秒至225.0秒之间（证据ID：mst_evd_000210_000225，时间区间210.0-225.0秒），包括将三文鱼串和柠檬片放置在黑色烤架上，用金属夹子调整烤串的画面。3.场景分别为：-跳高比赛场景是在有跳高场地和粉色软垫的体育场内，有观众和摄像师，运动员身穿运动服正在跳过高杆。-三文鱼烤串场景是在有烤架的烧烤环境，画面近距离显示放置在烤架上的三文鱼块和柠檬片，使用金属夹子翻动烤串。结论：视频中跳高比赛画面先出现，随后较晚出现三文鱼烤串的画面。跳高比赛的场景是体育场内的竞技跳高区域，三文鱼烤串的场景是烧烤环境的烤架旁。",
+            "ids": [
+              "mst_evd_000210_000225",
+              "mst_evd_000090_000120",
+              "mst_evd_000180_000210",
+              "mst_evd_000060_000090",
+              "mst_evd_000150_000180"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 12732.04,
+            "model_ttft_ms": 9216,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 3320,
+              "evidence_pack_ms": 124,
+              "generation_ms": 11536,
+              "comparison_embedding_ms": 3281,
+              "candidate_count": 8,
+              "retained_count": 5
+            },
+            "covered": true,
+            "covered_first_two": false,
+            "before_generation_ms": 3516.04
+          },
+          {
+            "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+            "seconds": 6.0676,
+            "tokens": 177,
+            "frames": [
+              136.5,
+              205.0,
+              137.0,
+              206.5,
+              207.0
+            ],
+            "answer": "第135秒左右（具体有136.5秒和137秒的画面）展示的是将面包片放入烤面包机中烘烤的食物，画面中可以看到面包片在烤面包机内的状态。第205秒左右（具体有205秒、206.5秒和207秒的画面）展示的是烤制野生三文鱼串（GrilledWildSalmonKebabs）的食物，画面包含三文鱼串、柠檬片以及调料（如红辣椒碎RedPepperFlakes）的镜头。总结：135秒左右展示的是面包片，205秒左右展示的是烤野生三文鱼串。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000180_000210"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 5014.2,
+            "model_ttft_ms": 3634,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1313,
+              "evidence_pack_ms": 30,
+              "generation_ms": 4699,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 1380.2
+          },
+          {
+            "question": "最后的幻灯片里提到了哪两个项目？",
+            "seconds": 4.2261,
+            "tokens": 1101,
+            "frames": [
+              223.0,
+              224.0
+            ],
+            "answer": "根据最后一张幻灯片内容，提到的两个项目是“IPIBench”和“IPI-Agent”。幻灯片上写着“IPIBenchrevealsthegap.”（IPIBench揭示了差距）和“IPI-Agentclosesit.”（IPI-Agent弥补了差距）。这两个项目是幻灯片中提到的主要内容。",
+            "ids": [
+              "mst_evd_000210_000225"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 3561.74,
+            "model_ttft_ms": 2612,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 928,
+              "evidence_pack_ms": 9,
+              "generation_ms": 3274,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 1,
+              "retained_count": 1
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 949.74
+          },
+          {
+            "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+            "seconds": 8.3291,
+            "tokens": 6592,
+            "frames": [
+              120.0,
+              150.0,
+              30.5,
+              100.0,
+              180.0,
+              210.0,
+              60.0,
+              0.0
+            ],
+            "answer": "根据提供的所有视频证据和画面，在这段视频中没有任何明确的画面或文字证据显示红衣人购买了去巴黎的机票。视频内容主要涉及红衣人坐在沙发上、做面包片、厨房做饭等日常情景，及其它与运动、办公室等无关场景。没有出现红衣人办理机票、显示机票信息、出示机票、机票电子邮件或对话提及巴黎机票的任何片段。因此，无法确认视频中有红衣人购买去巴黎机票的明确证据。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000030_000060",
+              "mst_evd_000090_000120",
+              "mst_evd_000180_000210",
+              "mst_evd_000150_000180",
+              "mst_evd_000210_000225",
+              "mst_evd_000060_000090",
+              "mst_evd_000000_000030"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 7278.31,
+            "model_ttft_ms": 5801,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1160,
+              "evidence_pack_ms": 226,
+              "generation_ms": 6912,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 8,
+              "retained_count": 8
+            },
+            "before_generation_ms": 1477.31
+          }
+        ],
+        "http": [
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.1492,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 9.4554
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.3267,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 5.0975
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.0932,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 6.1401
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.405,
+            "vectors": 3
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 3.1179
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 3.2414,
+            "vectors": 3
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 9.1675
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.2337,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 3.5928
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 0.8976,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 2.5822
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.0623,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 5.7651
+          }
+        ],
+        "preload_seconds": 3.2292,
+        "preload_http": []
+      },
+      {
+        "summary": {
+          "first": 9.3185,
+          "median": 9.6605,
+          "images": 35,
+          "evidence_tokens": 22606,
+          "warm_median": 10.0025,
+          "long_term_retrieval_ms": 1438.0,
+          "evidence_pack_ms": 31.5,
+          "generation_ms": 7125.5,
+          "wall_including_barriers": 83.6517,
+          "active_qa_seconds": 66.705
+        },
+        "answers": [
+          {
+            "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+            "seconds": 9.3185,
+            "tokens": 3239,
+            "frames": [
+              0.0,
+              225.0
+            ],
+            "answer": "视频开头介绍的基准叫“IPIBench”，即“EvaluatingInteractiveProactiveIntelligenceofMLLMsunderContinuousStreams”（多模态大模型在连续视觉流下的交互式主动智能评测）。结尾标语中与这个基准并列出现的智能体叫“IPI-Agent”。这些信息分别可以从视频开头0.0秒的幻灯片（显示“IPIBench”标题）和225.0秒的结尾幻灯片（文字“IPIBenchrevealsthegap.IPI-Agentclosesit.”）直接确认。",
+            "ids": [
+              "mst_evd_000000_000030",
+              "mst_evd_000210_000225"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 9167.18,
+            "model_ttft_ms": 6172,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 2833,
+              "evidence_pack_ms": 21,
+              "generation_ms": 6328,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 2995.18
+          },
+          {
+            "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+            "seconds": 10.0705,
+            "tokens": 166,
+            "frames": [
+              55.5,
+              53.0,
+              56.0
+            ],
+            "answer": "第55秒左右的户外道路场景中，根据53秒、55.5秒和56秒的画面，演示的是一个人失去平衡并摔倒的动作，拍摄者提醒系统“当这个人失去平衡和摔倒时提醒我”，系统也确认了“这个人正在失去平衡和摔倒”。第95秒左右的体育场场景没有直接的画面证据，因该时间段图像缺失，无法确认具体演示的动作状态。",
+            "ids": [
+              "mst_evd_000030_000060",
+              "mst_evd_000090_000120"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 9711.42,
+            "model_ttft_ms": 7561,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 2091,
+              "evidence_pack_ms": 31,
+              "generation_ms": 7923,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 2150.42
+          },
+          {
+            "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+            "seconds": 6.1945,
+            "tokens": 171,
+            "frames": [
+              74.5,
+              155.0,
+              73.0
+            ],
+            "answer": "在约第73秒到77秒（具体图像时间73.0秒和74.5秒）的第一视角厨房画面中，冰箱的门是打开状态，炉灶上的电磁炉面板处于关闭状态，没有显示开启迹象。在第155秒的第一视角厨房画面中，冰箱的门依然是打开状态，可以看到有人正从冰箱里取物，其他家电未见开启。总结：-约第75秒时，打开的家电是冰箱，炉灶未开启。-第155秒时，冰箱继续打开，未见其他家电开启。因此，两时段画面中都打开的是冰箱门，没有打开其他家电。",
+            "ids": [
+              "mst_evd_000060_000090",
+              "mst_evd_000150_000180"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 4786.73,
+            "model_ttft_ms": 3264,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1456,
+              "evidence_pack_ms": 32,
+              "generation_ms": 4673,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 1522.73
+          },
+          {
+            "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+            "seconds": 10.0025,
+            "tokens": 5501,
+            "frames": [
+              120.0,
+              150.0,
+              100.0
+            ],
+            "answer": "根据提供的证据描述和图像信息：1.画面中**先出现穿红色衣服坐在桌旁（或坐在沙发上的人）**的时段是在90.0秒到120.0秒之间的片段中出现的。具体来说，从约107.5秒开始，可以清楚看到一位穿红色衣服（红色连帽衫或红色外套）的人坐在灰色沙发上，室内环境明亮，周围有白色桌子和花瓶等物品（证据mst_evd_000090_000120，图像时间点约在100秒到120秒范围）。这段时间内该人表现为坐着、微笑和笑。2.画面中**先出现机器里烘烤的面包片**的时段是在120.0秒到150.0秒之间的片段。动作顺序是：大约在120秒时，穿红色衣服的人仍旧是坐着的状态，之后（约126.5秒以后）两人开始准备面包，拿面包片靠近烤面包机；然后（约136.5秒至150秒期间）面包片被放入烤面包机内开始烘烤，随后有手取出已烤好的面包片（mst_evd_000120_000150，图像时间点主要为120秒、147秒以及150秒等）。这时穿红衣者仍处于坐着状态，但实际手操作面包的是另一穿白衬衫带围裙的人。所以总结：-**先出现的是穿红色衣服坐在沙发上的人（约107.5秒开始可见）。**-**之后才出现机器里正在烘烤的面包片（约136.5秒后开始明显出现面包片在烤面包机内部烘烤的画面）。**两幕描述：-穿红衣服坐着的人幕（约107.5秒至120秒），画面中人物坐在室内沙发上，环境明亮，有桌子、花瓶等家具摆放，人物表情微笑或笑。-机器烘烤面包幕（约126.5秒至150秒），人物手中拿面包片准备放入烤面包机，随即面包片在烤面包机内加热变红，之后有人手取出烤好的面包片。以上结论直接根据提供的影像时间点和描述得出。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000150_000180",
+              "mst_evd_000090_000120"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 5672.23,
+            "model_ttft_ms": 3558,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1779,
+              "evidence_pack_ms": 249,
+              "generation_ms": 7935,
+              "comparison_embedding_ms": 1685,
+              "candidate_count": 8,
+              "retained_count": 3
+            },
+            "covered": true,
+            "covered_first_two": false,
+            "before_generation_ms": 2114.23
+          },
+          {
+            "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+            "seconds": 10.3188,
+            "tokens": 5659,
+            "frames": [
+              210.0,
+              160.5,
+              180.0,
+              64.5,
+              198.5,
+              76.5,
+              117.5,
+              100.0,
+              60.0
+            ],
+            "answer": "根据提供的证据，跳高比赛画面最早出现在60秒至104秒区间，具体104秒左右运动员跳过横杆（mst_evd_000060_000090，时间约100.0-104.0秒）；之后的108秒以后场景转为室内办公环境，有人在沙发上坐着笑。展示三文鱼烤串的画面出现在210秒左右（mst_evd_000210_000225，时间210.0-213.0秒），画面显示多串带柠檬片的三文鱼串放在黑色烧烤架上，金属夹子夹着其中一串在调整位置。两者场景不同：-跳高比赛场景为室外田径体育场，有运动员、跳高横杆、着装为运动服，周围有观众和摄像人员。-三文鱼烤串场景为户内或室外烧烤场地，烧烤架上摆放着烤串，镜头特写烤串，有金属夹子和柠檬片。结论：跳高比赛的画面先出现，三文鱼烤串的展示在跳高之后较晚时间出现。两者分别发生在体育场跳高比赛场景和烧烤食物制作场景。",
+            "ids": [
+              "mst_evd_000210_000225",
+              "mst_evd_000090_000120",
+              "mst_evd_000180_000210",
+              "mst_evd_000060_000090",
+              "mst_evd_000150_000180"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 8671.86,
+            "model_ttft_ms": 7021,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1420,
+              "evidence_pack_ms": 154,
+              "generation_ms": 8716,
+              "comparison_embedding_ms": 1349,
+              "candidate_count": 8,
+              "retained_count": 5
+            },
+            "covered": true,
+            "covered_first_two": false,
+            "before_generation_ms": 1650.86
+          },
+          {
+            "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+            "seconds": 10.6653,
+            "tokens": 177,
+            "frames": [
+              136.5,
+              205.0,
+              137.0,
+              206.5,
+              207.0
+            ],
+            "answer": "第135秒左右（具体截图时间为136.5秒和137秒）展示的是吐司机里烤着的食物，画面中可以看到两只小烤碗，推测是正在加热或烘烤的食物，但具体食物种类视频中未直接标明。第205秒左右（具体截图时间为205秒、206.5秒和207秒）展示的是烤三文鱼串。画面上有字样“GRILLEDWILDSALMONKEBABS”（烤野生三文鱼串）、“REDPEPPERFLAKES”（红辣椒片）、“SKEWERWILDSALMON”（三文鱼串）,并且画面中能清楚看到串好的三文鱼块和柠檬片，明显是三文鱼为主的烤串食物。总结：-135秒左右：吐司机内加热的食物（具体种类不明，疑似烤碗中某种菜品）-205秒左右：烤野生三文鱼串（带柠檬片和调味料）",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000180_000210"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 9564.27,
+            "model_ttft_ms": 8305,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1188,
+              "evidence_pack_ms": 30,
+              "generation_ms": 9417,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 1259.27
+          },
+          {
+            "question": "最后的幻灯片里提到了哪两个项目？",
+            "seconds": 5.7043,
+            "tokens": 1101,
+            "frames": [
+              223.0,
+              224.0
+            ],
+            "answer": "最后的幻灯片里提到了两个项目：IPIBench和IPI-Agent。具体文字是“IPIBenchrevealsthegap.”（IPIBench揭示差距）和“IPI-Agentclosesit.”（IPI-Agent弥补差距）。这是唯一直接在220秒到225秒区间内出现的幻灯片内容。",
+            "ids": [
+              "mst_evd_000210_000225"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 5553.26,
+            "model_ttft_ms": 4380,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1141,
+              "evidence_pack_ms": 9,
+              "generation_ms": 4532,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 1,
+              "retained_count": 1
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 1173.26
+          },
+          {
+            "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+            "seconds": 4.4306,
+            "tokens": 6592,
+            "frames": [
+              120.0,
+              150.0,
+              30.5,
+              100.0,
+              180.0,
+              210.0,
+              60.0,
+              0.0
+            ],
+            "answer": "这段视频里没有明确证据表明红衣人买了一张去巴黎的机票。视频中有关红衣人的画面出现在120秒到150秒区间，显示他坐在沙发上，没有出现任何与购买机票相关的动作、对话或物品。其它时间段和画面也未见有涉及机票购买或红衣人有去巴黎相关行为的直接证据。因此，基于现有提供的影像和信息，无法确认红衣人购买了去巴黎的机票。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000030_000060",
+              "mst_evd_000090_000120",
+              "mst_evd_000180_000210",
+              "mst_evd_000150_000180",
+              "mst_evd_000210_000225",
+              "mst_evd_000060_000090",
+              "mst_evd_000000_000030"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 3339.28,
+            "model_ttft_ms": 2063,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 965,
+              "evidence_pack_ms": 224,
+              "generation_ms": 3211,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 8,
+              "retained_count": 8
+            },
+            "before_generation_ms": 1276.28
+          }
+        ],
+        "http": [
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 2.2385,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 6.1212
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 2.0415,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 7.524
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.3767,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 3.2296
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.653,
+            "vectors": 3
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 3.5097
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.3125,
+            "vectors": 3
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 6.9704
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.1282,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 8.2611
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.0934,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 4.3493
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 0.9026,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 2.0258
+          }
+        ],
+        "preload_seconds": 3.1318,
+        "preload_http": []
+      }
+    ]
+  },
+  "after": {
+    "summary": {
+      "median_ttft_ms": 6138.5,
+      "median_model_ttft_ms": 4303.5,
+      "median_before_generation_ms": 113.86,
+      "median_seconds": 7.2,
+      "mean_ttft_ms": 5959.89,
+      "mean_qa_seconds": 51.845,
+      "mean_preload_seconds": 13.295
+    },
+    "runs": [
+      {
+        "summary": {
+          "first": 9.9601,
+          "median": 5.4207,
+          "images": 32,
+          "evidence_tokens": 8642,
+          "warm_median": 3.0785,
+          "long_term_retrieval_ms": 1.0,
+          "evidence_pack_ms": 56.5,
+          "generation_ms": 3440.5,
+          "wall_including_barriers": 71.2603,
+          "active_qa_seconds": 47.8793
+        },
+        "answers": [
+          {
+            "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+            "seconds": 9.9601,
+            "tokens": 168,
+            "frames": [
+              0.0,
+              225.0
+            ],
+            "answer": "视频开头介绍的基准叫“IPI Bench”；结尾标语中与该基准并列出现的智能体叫“IPI-Agent”。",
+            "ids": [
+              "mst_evd_000000_000030",
+              "mst_evd_000210_000225"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 9853.2,
+            "model_ttft_ms": 9767,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1,
+              "evidence_pack_ms": 14,
+              "generation_ms": 9867,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 86.2
+          },
+          {
+            "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+            "seconds": 2.6796,
+            "tokens": 166,
+            "frames": [
+              55.5,
+              53.0,
+              56.0
+            ],
+            "answer": "第55秒左右的户外道路（53.0秒、55.5秒、56.0秒画面）演示的是一个人在跑步过程中失去平衡即将摔倒的动作，路边有灌木和树，地面为弯曲的道路。\n\n第95秒左右的体育场里（93.0秒到97.0秒）因缺失相关视觉证据，无法确定具体演示动作。",
+            "ids": [
+              "mst_evd_000030_000060",
+              "mst_evd_000090_000120"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 1717.1,
+            "model_ttft_ms": 1622,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1,
+              "evidence_pack_ms": 50,
+              "generation_ms": 2587,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 95.1
+          },
+          {
+            "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+            "seconds": 2.7039,
+            "tokens": 171,
+            "frames": [
+              74.5,
+              155.0,
+              73.0
+            ],
+            "answer": "约第75秒时（73.0-77.0秒区间），第一视角厨房画面中打开的是冰箱（可见冰箱门半开，里面灯光亮起，且明显看到冰箱内物品）。  \n约第155秒时（155.0秒），第一视角厨房画面中打开的也是冰箱（镜头看到手正从冰箱内拿东西，冰箱门全开）。  \n\n总结：两个时间点均为打开冰箱，其他家电未见开启证据。",
+            "ids": [
+              "mst_evd_000060_000090",
+              "mst_evd_000150_000180"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 1785.36,
+            "model_ttft_ms": 1693,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1,
+              "evidence_pack_ms": 55,
+              "generation_ms": 2613,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 92.36
+          },
+          {
+            "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+            "seconds": 11.4768,
+            "tokens": 654,
+            "frames": [
+              120.0,
+              148.0,
+              117.5,
+              136.5
+            ],
+            "answer": "先出现的是穿红衣服坐在桌旁的人，画面中他戴着墨镜，时间为117.5秒。随后出现机器里烘烤的面包，画面显示面包正在烤箱中烘烤，时间为136.5秒。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000150_000180",
+              "mst_evd_000090_000120"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 11239.83,
+            "model_ttft_ms": 7225,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 3850,
+              "evidence_pack_ms": 126,
+              "generation_ms": 7467,
+              "comparison_embedding_ms": 3770,
+              "candidate_count": 8,
+              "retained_count": 3,
+              "time_lookup": false,
+              "frame_lookup": true
+            },
+            "covered": true,
+            "covered_first_two": false,
+            "before_generation_ms": 4014.83
+          },
+          {
+            "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+            "seconds": 7.763,
+            "tokens": 625,
+            "frames": [
+              102.5,
+              210.0,
+              100.0,
+              208.5
+            ],
+            "answer": "跳高比赛画面最早出现在100秒左右，场景中有运动员在比赛场地准备起跳，背景可见奥运五环标志。  \n三文鱼烤串画面最早出现在208.5秒左右，场景是多串三文鱼和柠檬片在烤架上烤制。",
+            "ids": [
+              "mst_evd_000210_000225",
+              "mst_evd_000090_000120",
+              "mst_evd_000180_000210",
+              "mst_evd_000060_000090",
+              "mst_evd_000150_000180"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 7158.49,
+            "model_ttft_ms": 4601,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 2389,
+              "evidence_pack_ms": 131,
+              "generation_ms": 5208,
+              "comparison_embedding_ms": 2321,
+              "candidate_count": 8,
+              "retained_count": 5,
+              "time_lookup": false,
+              "frame_lookup": true
+            },
+            "covered": true,
+            "covered_first_two": false,
+            "before_generation_ms": 2557.49
+          },
+          {
+            "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+            "seconds": 3.0785,
+            "tokens": 179,
+            "frames": [
+              135.0,
+              205.0,
+              136.5,
+              206.5,
+              137.0,
+              207.0
+            ],
+            "answer": "第135秒左右展示的是两块面包正在放入烤面包机中烘烤的画面。  \n第205秒左右展示的是烤制的野生三文鱼串（Grilled Wild Salmon Kebabs），画面中有柠檬片和三文鱼块的串。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000180_000210"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 2251.4,
+            "model_ttft_ms": 2147,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1,
+              "evidence_pack_ms": 58,
+              "generation_ms": 2985,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 104.4
+          },
+          {
+            "question": "最后的幻灯片里提到了哪两个项目？",
+            "seconds": 2.243,
+            "tokens": 87,
+            "frames": [
+              223.0,
+              224.0
+            ],
+            "answer": "最后的幻灯片里提到了两个项目：IPIbench 和 IPI-Agent。",
+            "ids": [
+              "mst_evd_000210_000225"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 2104.99,
+            "model_ttft_ms": 2053,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1,
+              "evidence_pack_ms": 25,
+              "generation_ms": 2191,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 1,
+              "retained_count": 1,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 51.99
+          },
+          {
+            "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+            "seconds": 7.9744,
+            "tokens": 6592,
+            "frames": [
+              120.0,
+              150.0,
+              30.5,
+              100.0,
+              180.0,
+              210.0,
+              60.0,
+              0.0
+            ],
+            "answer": "根据所有提供的视频证据和截图，视频中没有任何画面或描述明确显示红衣人购买了去巴黎的机票。\n\n具体说明：\n\n1. 在视频120秒到150秒区间内，红衣人穿着红外套坐在沙发上，有制作烤面包的动作，但画面中无任何机场、机票、旅行规划、购票界面或相关对话的直接证据（mst_evd_000120_000150）。\n\n2. 其他时间段内的视频内容主要是展示食物准备、高跳运动、室内行为和演示文稿内容，都与机票或旅行无关（mst_evd_000000_000030、mst_evd_000030_000060、mst_evd_000090_000120、mst_evd_000150_000180、mst_evd_000180_000210等）。\n\n3. 没有任何画面显示红衣人或其他人手持机票、进行机票购买操作或讨论去巴黎旅行的内容。\n\n综上所述，视频内没有明确证据证明红衣人买了一张去巴黎的机票。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000030_000060",
+              "mst_evd_000090_000120",
+              "mst_evd_000180_000210",
+              "mst_evd_000150_000180",
+              "mst_evd_000210_000225",
+              "mst_evd_000060_000090",
+              "mst_evd_000000_000030"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 6065.23,
+            "model_ttft_ms": 1945,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 3859,
+              "evidence_pack_ms": 175,
+              "generation_ms": 3896,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 8,
+              "retained_count": 8,
+              "time_lookup": false,
+              "frame_lookup": false
+            },
+            "before_generation_ms": 4120.23
+          }
+        ],
+        "http": [
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 9.7151
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 1.5836
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 1.65
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 3.7293,
+            "vectors": 3
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 7.1891
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 2.2828,
+            "vectors": 3
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 4.5632
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 2.1068
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 2.0221
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 3.7933,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 1.9042
+          }
+        ],
+        "preload_seconds": 10.8951,
+        "preload_http": [
+          {
+            "stage": "preload",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 4.2838,
+            "vectors": 128
+          },
+          {
+            "stage": "preload",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 2.5279,
+            "vectors": 28
+          }
+        ]
+      },
+      {
+        "summary": {
+          "first": 4.3653,
+          "median": 7.7314,
+          "images": 32,
+          "evidence_tokens": 8642,
+          "warm_median": 8.8327,
+          "long_term_retrieval_ms": 1.5,
+          "evidence_pack_ms": 58.0,
+          "generation_ms": 5790.0,
+          "wall_including_barriers": 73.2175,
+          "active_qa_seconds": 55.8114
+        },
+        "answers": [
+          {
+            "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+            "seconds": 4.3653,
+            "tokens": 168,
+            "frames": [
+              0.0,
+              225.0
+            ],
+            "answer": "视频开头介绍的基准叫“IPI Bench”。  \n结尾标语中与该基准并列出现的智能体叫“IPI-Agent”。",
+            "ids": [
+              "mst_evd_000000_000030",
+              "mst_evd_000210_000225"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 4250.15,
+            "model_ttft_ms": 4006,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 2,
+              "evidence_pack_ms": 43,
+              "generation_ms": 4133,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 244.15
+          },
+          {
+            "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+            "seconds": 6.1507,
+            "tokens": 166,
+            "frames": [
+              55.5,
+              53.0,
+              56.0
+            ],
+            "answer": "第55秒左右的户外道路上，有人在沿弯曲的公路快速滑行，动作是滑板滑行且失去平衡准备摔倒（53.0-56.0秒间画面）。  \n第95秒左右的体育场里画面缺失，无视觉证据，动作未知。",
+            "ids": [
+              "mst_evd_000030_000060",
+              "mst_evd_000090_000120"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 5875.07,
+            "model_ttft_ms": 5778,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1,
+              "evidence_pack_ms": 51,
+              "generation_ms": 6057,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 97.07
+          },
+          {
+            "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+            "seconds": 10.4604,
+            "tokens": 171,
+            "frames": [
+              74.5,
+              155.0,
+              73.0
+            ],
+            "answer": "约第75秒的第一视角厨房画面中，打开的是冰箱（73.0秒及74.5秒画面均显示冰箱门打开，内部灯亮）；  \n约第155秒的第一视角厨房画面中，打开的也是冰箱（155.0秒画面中可见冰箱门打开，里面有人拿东西）。",
+            "ids": [
+              "mst_evd_000060_000090",
+              "mst_evd_000150_000180"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 10193.12,
+            "model_ttft_ms": 10100,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1,
+              "evidence_pack_ms": 55,
+              "generation_ms": 10369,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 93.12
+          },
+          {
+            "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+            "seconds": 9.1662,
+            "tokens": 654,
+            "frames": [
+              120.0,
+              148.0,
+              117.5,
+              136.5
+            ],
+            "answer": "画面中先出现的是穿红衣服坐在桌旁的人，时间约为117.5秒，画面中该人戴着墨镜坐在沙发上；随后出现的是机器里烘烤的面包，时间约为136.5秒，画面显示几片面包放在烤箱内。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000150_000180",
+              "mst_evd_000090_000120"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 8914.68,
+            "model_ttft_ms": 7047,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1637,
+              "evidence_pack_ms": 171,
+              "generation_ms": 7322,
+              "comparison_embedding_ms": 1552,
+              "candidate_count": 8,
+              "retained_count": 3,
+              "time_lookup": false,
+              "frame_lookup": true
+            },
+            "covered": true,
+            "covered_first_two": false,
+            "before_generation_ms": 1867.68
+          },
+          {
+            "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+            "seconds": 8.8327,
+            "tokens": 625,
+            "frames": [
+              102.5,
+              210.0,
+              100.0,
+              208.5
+            ],
+            "answer": "跳高比赛画面最早出现在捕获时间100秒，场景为运动员在伦敦2012奥运会跳高赛场内准备起跳。  \n展示三文鱼烤串的画面最早出现在捕获时间208.5秒，场景为放置有腌制三文鱼串的托盘，以及后续在烤架上烤制三文鱼串。",
+            "ids": [
+              "mst_evd_000210_000225",
+              "mst_evd_000090_000120",
+              "mst_evd_000180_000210",
+              "mst_evd_000060_000090",
+              "mst_evd_000150_000180"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 7950.16,
+            "model_ttft_ms": 4640,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 3133,
+              "evidence_pack_ms": 136,
+              "generation_ms": 5523,
+              "comparison_embedding_ms": 3068,
+              "candidate_count": 8,
+              "retained_count": 5,
+              "time_lookup": false,
+              "frame_lookup": true
+            },
+            "covered": true,
+            "covered_first_two": false,
+            "before_generation_ms": 3310.16
+          },
+          {
+            "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+            "seconds": 8.8991,
+            "tokens": 179,
+            "frames": [
+              135.0,
+              205.0,
+              136.5,
+              206.5,
+              137.0,
+              207.0
+            ],
+            "answer": "第135秒左右展示了两片面包正在放入烤面包机中；第205秒左右展示了烤野生三文鱼串（Grilled Wild Salmon Kebabs）。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000180_000210"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 8725.32,
+            "model_ttft_ms": 8602,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 1,
+              "evidence_pack_ms": 61,
+              "generation_ms": 8808,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 2,
+              "retained_count": 2,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 123.32
+          },
+          {
+            "question": "最后的幻灯片里提到了哪两个项目？",
+            "seconds": 1.307,
+            "tokens": 87,
+            "frames": [
+              223.0,
+              224.0
+            ],
+            "answer": "最后的幻灯片里提到的两个项目是：IPIBench 和 IPI-Agent。",
+            "ids": [
+              "mst_evd_000210_000225"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 1062.37,
+            "model_ttft_ms": 1040,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 0,
+              "evidence_pack_ms": 9,
+              "generation_ms": 1284,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 1,
+              "retained_count": 1,
+              "time_lookup": true,
+              "frame_lookup": false
+            },
+            "covered": true,
+            "covered_first_two": true,
+            "before_generation_ms": 22.37
+          },
+          {
+            "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+            "seconds": 6.63,
+            "tokens": 6592,
+            "frames": [
+              120.0,
+              150.0,
+              30.5,
+              100.0,
+              180.0,
+              210.0,
+              60.0,
+              0.0
+            ],
+            "answer": "这段视频里没有明确证据表明红衣人买了一张去巴黎的机票。\n\n根据视频中多个时间段的观察（包含120.0s至150.0s间红衣男子坐在沙发上，以及他周围环境的描述），可以看到他坐着、笑着、和做面包烤制等日常活动，但没有任何画面或对话显示他有购买机票、查询机票信息或持有机票的迹象。\n\n其它时间段的画面也主要集中于体育比赛、厨房做饭等场景，没有关于红衣男与机票相关的任何视觉或语音内容。\n\n因此，基于现有的视频证据，无法确认红衣男子买了去巴黎的机票。",
+            "ids": [
+              "mst_evd_000120_000150",
+              "mst_evd_000030_000060",
+              "mst_evd_000090_000120",
+              "mst_evd_000180_000210",
+              "mst_evd_000150_000180",
+              "mst_evd_000210_000225",
+              "mst_evd_000060_000090",
+              "mst_evd_000000_000030"
+            ],
+            "generation_status": "multimodal_success",
+            "sources": [
+              "M_lt"
+            ],
+            "fallback": false,
+            "ttft_ms": 6211.78,
+            "model_ttft_ms": 3310,
+            "latency": {
+              "engine_load_ms": 0,
+              "cache_hit": true,
+              "long_term_retrieval_ms": 2683,
+              "evidence_pack_ms": 141,
+              "generation_ms": 3766,
+              "comparison_embedding_ms": 0,
+              "candidate_count": 8,
+              "retained_count": 8,
+              "time_lookup": false,
+              "frame_lookup": false
+            },
+            "before_generation_ms": 2901.78
+          }
+        ],
+        "http": [
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 3.9514
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 5.7417
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 10.0654
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 1.5091,
+            "vectors": 3
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 7.0058
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 3.0244,
+            "vectors": 3
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 4.5867
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 8.5561
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 1.0099
+          },
+          {
+            "stage": "qa",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 2.5783,
+            "vectors": 1
+          },
+          {
+            "stage": "qa",
+            "endpoint": "chat/completions",
+            "status": 200,
+            "seconds": 3.2712
+          }
+        ],
+        "preload_seconds": 15.6947,
+        "preload_http": [
+          {
+            "stage": "preload",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 6.5735,
+            "vectors": 128
+          },
+          {
+            "stage": "preload",
+            "endpoint": "embeddings",
+            "status": 200,
+            "seconds": 4.626,
+            "vectors": 28
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -12,7 +12,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 TEST_TMP_ROOT = PROJECT_ROOT.parent / "work" / "lightmem_ego_test_tmp"
 TEST_TMP_ROOT.mkdir(parents=True, exist_ok=True)
 
-from online_short_term.micro_event_refiner import MicroEventRefiner, _apply_refine_timing  # noqa: E402
+from harnesses.em2mem_online.memory.short_term.micro_event_refiner import MicroEventRefiner, _apply_refine_timing  # noqa: E402
 
 
 class FailingMicroEventRefiner(MicroEventRefiner):

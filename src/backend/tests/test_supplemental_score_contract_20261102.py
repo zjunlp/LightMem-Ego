@@ -3,8 +3,8 @@ from copy import deepcopy
 
 import pytest
 
-import online_evidence_content as content
-from online_query import query_engine as engine
+import harnesses.em2mem_online.retrieval.evidence_content as content
+from harnesses.em2mem_online.query import query_engine as engine
 
 
 QUESTION = "之前有没有口罩和墨镜都戴着的时候？那时跟现在有什么不同？"
@@ -146,7 +146,7 @@ def test_invalid_explicit_binding_cannot_boost_cached_segment():
 
 
 def test_unscored_text_survives_hybrid_fusion_without_invented_retrieval_score():
-    from online_query.memory_fusion import MemoryFusion
+    from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
     source = event("good", [observation("A person wears a mask and sunglasses.")])
     selected, ids = [], []
     merge(selected, ids, {}, [source], [("good", .95)])

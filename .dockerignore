@@ -26,3 +26,4 @@ docker-data
 *.mkv
 *.wav
 *.aac
+!src/clients/web/public/scenarios/*.mp4

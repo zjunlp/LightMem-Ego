@@ -1,20 +1,20 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../figs/lockup_compact_dark.png">
-    <img src="../../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../../../../figs/lockup_compact_dark.png">
+    <img src="../../../../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
   </picture>
 </div>
 
 # LightMem-Ego · Rokid AI Glasses App
 
 <p>
-  <a href="../../README.md">← Back to LightMem-Ego</a> &nbsp;·&nbsp;
+  <a href="../../../../README.md">← Back to LightMem-Ego</a> &nbsp;·&nbsp;
   <a href="https://github.com/zjunlp/LightMem-Ego/releases/tag/v1.0.0">Download APK</a> &nbsp;·&nbsp;
   <a href="https://lightmem-ego.zjukg.cn/">Live Demo</a> &nbsp;·&nbsp;
-  <a href="../backend/README.md">Backend</a>
+  <a href="../../../backend/README.md">Backend</a>
 </p>
 
-The wearable client for [LightMem-Ego](../../README.md). The app captures first-person camera frames and microphone audio from Rokid AI Glass, uploads them to a LightMem-Ego backend over HTTP, and displays memory-grounded answers on the glasses screen. It demonstrates what an always-on personal AI assistant looks like at the edge.
+The wearable client for [LightMem-Ego](../../../../README.md). The app captures first-person camera frames and microphone audio from Rokid AI Glass, uploads them to a LightMem-Ego backend over HTTP, and displays memory-grounded answers on the glasses screen. It demonstrates what an always-on personal AI assistant looks like at the edge.
 
 Users can ask a preset question with a touchpad click or record a voice question with the physical button. When speaking isn't convenient, the same live session can be joined from the [web page](https://lightmem-ego.zjukg.cn/) and queried by typing instead.
 
@@ -49,7 +49,7 @@ adb install -r app-release.apk
 ### Option 2 — Build from source
 
 ```bash
-cd src/ai_glass_app
+cd src/clients/glasses/rokid
 ./gradlew assembleDebug           # Windows: .\gradlew.bat assembleDebug
 ```
 
@@ -127,12 +127,12 @@ Backend endpoint, input mode, preset questions, and capture rates live in one fi
 > [!IMPORTANT]
 > `API_BASE_URL` points at our hosted demo server by default. Change it to your own backend before capturing anything you would not want to upload elsewhere.
 
-The backend must be started with `input_mode=rokid_frame_audio`, and it never calls the Rokid SDK — it reuses the standard stream, current-memory, short-term-memory, and query paths. See [`../backend/README.md`](../backend/README.md) for the API contract and timestamp rule.
+The backend must be started with `input_mode=rokid_frame_audio`, and it never calls the Rokid SDK — it reuses the standard stream, current-memory, short-term-memory, and query paths. See [`../../../backend/README.md`](../../../backend/README.md) for the API contract and timestamp rule.
 
 ## 📁 Project Layout
 
 ```text
-src/ai_glass_app/
+src/clients/glasses/rokid/
   app/src/main/java/cn/zjukg/lightmem/glass/
     activities/main/            # Android entry activity
     activities/lightmem_ego/    # Glasses UI and session state

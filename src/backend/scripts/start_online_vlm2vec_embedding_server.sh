@@ -59,4 +59,4 @@ then
   exit 0
 fi
 
-exec python online_vlm2vec_embedding_server.py "$@"
+exec python -m harnesses.em2mem_online.workers.vlm2vec_embedding_server "$@"

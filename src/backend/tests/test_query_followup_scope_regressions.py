@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from online_query import coreference_resolver as module
+from harnesses.em2mem_online.query import coreference_resolver as module
 
 
 class PreviousPhoneContext:

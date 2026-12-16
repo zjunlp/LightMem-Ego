@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_query import query_engine as engine
+from harnesses.em2mem_online.query import query_engine as engine
 
 
 @pytest.fixture

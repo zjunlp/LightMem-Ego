@@ -15,5 +15,5 @@ it('opens a dedicated memory workspace with catalog and return links', () => {
   expect(screen.getByRole('link', { name: /采集与问答|采集与提问/ }).getAttribute('href')).toBe('/#/collect')
   fireEvent.click(screen.getByRole('button', { name: /切换语言/ }))
   expect(document.documentElement.lang).toBe('en')
-  expect(screen.getByRole('heading', { name: 'Memories' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: "Memory Studio" })).toBeTruthy()
 })

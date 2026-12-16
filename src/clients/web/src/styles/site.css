@@ -1,0 +1,54 @@
+.site-header { position:relative; z-index:30; border-bottom:1px solid var(--line); background:var(--panel); }
+.site-bar, .site-nav, .site-brand, .site-tools, .site-tools>a, .site-tools>button { display:flex; align-items:center }
+.site-bar { min-height:72px; margin:auto; width:min(92%,1360px); justify-content:space-between; gap:18px }
+.site-bar a { text-decoration:none; color:inherit }
+.site-brand {
+  --wordmark-ink:#10233f; --wordmark-teal:#057c93;
+  --wordmark-blue:#1865df; --wordmark-violet:#7445d7;
+  gap:9px; flex-shrink:0;
+}
+[data-theme=dark] .site-brand {
+  --wordmark-ink:#eef6ff; --wordmark-teal:#5ce8e0;
+  --wordmark-blue:#73b8ff; --wordmark-violet:#c2abff;
+}
+.site-wordmark {width:152px;height:auto;transform:translateY(1px)}
+@media (forced-colors:active) {
+  .site-wordmark g {stroke:LinkText}
+}
+.site-nav { gap:clamp(14px,2vw,34px); align-self:stretch; font-size:calc(13px * var(--font-scale-factor)); font-weight:500 }
+.site-nav a { color:var(--text-secondary); display:grid; align-items:center; height:100%; white-space:nowrap }
+.site-nav a:hover,.site-nav a[aria-current],.site-tools>a:hover {color:var(--primary)}
+.site-nav a[aria-current] { box-shadow: inset 0 -2px var(--primary); font-weight:650 }
+.site-tools { gap:5px; white-space:nowrap }
+.site-tools>button:not(.admin-mode-button),.site-tools>a { justify-content:center; padding:6px; gap:5px; border:none; background:none; box-shadow:none; color:var(--text-secondary); height:34px; min-width:30px; font-size:13px; cursor:pointer }
+.site-tools>a { border-right:1px solid var(--line); padding-right:15px; margin-right:4px; height:22px }
+.site-tools .font-size-toggle span,.site-tools button.site-menu {display:none}
+.site-tools>button:hover { background:var(--panel-hover); border-radius:8px }
+.site-tools .theme-toggle svg {position:static}
+.site-header+.app-shell {padding-top:0}
+@media(max-width:1160px){
+  .site-nav {display:none}
+  .site-nav.is-open {display:grid; position:absolute; inset:100% 0 auto; padding:12px 5%; background:var(--panel); gap:0; border-block:1px solid var(--line); box-shadow:var(--shadow)}
+  .site-nav a {height:44px}
+  .site-nav a[aria-current] {box-shadow:none}
+  .site-tools button.site-menu {display:flex}
+}
+@media(max-width:700px) {
+  .site-bar {min-height:60px; gap:4px; width:95%}
+  .site-brand {gap:6px;flex-shrink:1;min-width:0}
+  .site-brand>svg:first-child {width:31px;flex:none}
+  .site-wordmark {width:min(32vw,127px);min-width:0}
+  .site-tools {gap:0}
+  .site-tools>a {display:none}
+  .site-tools>button:not(.admin-mode-button) {padding:4px}
+  .site-tools>button[aria-label] span,.site-tools>button[aria-label] svg+span {display:none}
+  .site-tools button:has(.lucide-languages) svg {display:none}
+}
+.memory-links a {color:var(--primary); font-size:.9em}
+.site-tools .font-size-toggle svg {display:block}
+.site-tools .language-toggle span {display:none}
+.site-tools .language-toggle[aria-pressed=true] {color:var(--primary);background:var(--accent-soft)}
+@media(max-width:390px) {
+  .site-tools:has(> :nth-child(6)) .font-size-toggle {display:flex}
+  .site-tools>button:not(.admin-mode-button) {min-width:26px}
+}

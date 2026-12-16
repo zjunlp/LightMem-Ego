@@ -47,7 +47,10 @@ if [[ ! "$SESSION_ID" =~ ^[A-Za-z0-9_-]+$ ]]; then
 fi
 
 # Backend project root
-PROJECT_ROOT="${PROJECT_ROOT:-/zjunlp/chenyijun/lightmem_ego-online-server-release}"
+PROJECT_ROOT="${PROJECT_ROOT:-$(cd "$(dirname "$0")/.." && pwd)/runtime}"
+if [[ -n "${LIGHTMEM_MEDIA_ROOT:-}" ]]; then
+    PROJECT_ROOT="$(dirname "$LIGHTMEM_MEDIA_ROOT")"
+fi
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 
 if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
@@ -126,7 +129,7 @@ sys.exit(1)
 ' "$path" "$@"
 }
 
-ONLINE_SESSIONS_DIR="$PROJECT_ROOT/online_sessions"
+ONLINE_SESSIONS_DIR="${LIGHTMEM_MEDIA_ROOT:-$PROJECT_ROOT/online_sessions}"
 add_session_id "$SESSION_ID"
 
 echo "  Sessions to clean: ${SESSION_IDS[*]}"

@@ -1,7 +1,7 @@
 """Compatibility between the upstream timestamp fixes and upgraded retrieval."""
 import pytest
 
-from online_query.interaction_cache import _normalize_frame_timestamp
+from harnesses.em2mem_online.query.interaction_cache import _normalize_frame_timestamp
 
 
 @pytest.mark.parametrize("value,path,expected", [

@@ -27,11 +27,11 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
 
 def test_em2mem_online_real_stores_and_legacy_interop(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """Verify EM²Mem Online harness persists real M_cur/M_st/qa_history and interops with legacy routes."""
-    import api_server
+    import api.em2mem as api_server
 
     sessions_dir = tmp_path / "online_sessions"
     monkeypatch.setenv("LIGHTMEM_MEDIA_ROOT", str(sessions_dir))
-    monkeypatch.setattr(api_server, "ONLINE_SESSIONS_DIR", sessions_dir)
+    monkeypatch.setattr(api_server.common, "ONLINE_SESSIONS_DIR", sessions_dir)
 
     app = create_app(include_legacy=True, repo_root=REPO_ROOT, db_path=tmp_path / "interop.sqlite3")
     with TestClient(app) as tc:
@@ -277,3 +277,108 @@ def test_same_protocol_runs_both_harnesses_with_isolation(client: TestClient):
     assert client.post(f"/v2/sessions/{lh_sid}/stop").json()["session"]["status"] == "stopped"
     assert client.post(f"/v2/sessions/{lh_sid}/text", json={"text": "after stop"}).status_code == 404
     assert client.delete(f"/v2/sessions/{em_sid}").json()["deleted"] is True
+
+
+def test_harness_extensions_require_installation_and_deployment_opt_in(client, monkeypatch):
+    from types import SimpleNamespace
+    from contracts.capabilities import HarnessCapabilities
+    from registries import plugins
+
+    registry = client.app.state.platform.harness_registry
+    loaded = []
+
+    def load():
+        loaded.append(True)
+        return lambda: (HarnessCapabilities(id="test_plugin", name="Test", version="1"), dict)
+
+    entry = SimpleNamespace(name="test_plugin", load=load)
+    monkeypatch.setattr(plugins, "entry_points", lambda group: [entry])
+    plugins.register_plugins(registry, "")
+    assert not loaded
+    assert client.post("/v2/sessions", json={"harness_id": "test_plugin", "model_id": "mock-vlm"}).status_code == 422
+    with pytest.raises(ValueError):
+        plugins.register_plugins(registry, "em2mem_online")
+    plugins.register_plugins(registry, "test_plugin")
+    assert loaded == [True]
+    assert registry.create("test_plugin", {"test": 1}) == {"test": 1}
+    with pytest.raises(ValueError):
+        plugins.register_plugins(registry, "test_plugin")
+
+
+def test_gemini_live_registration_and_runtime(client, monkeypatch):
+    from harnesses.api_stream.gemini import GeminiLive
+
+    async def start(self):
+        assert self.model == "gemini-3.1-flash-live-preview"
+
+    monkeypatch.setattr(GeminiLive, "start", start)
+    caps = client.get("/v2/capabilities").json()
+    live = next(item for item in caps["harnesses"] if item["id"] == "api_stream")
+    assert all(h["id"] != "gemini_live" for h in caps["harnesses"])
+    for model_id in ["gpt-4o-mini", "minicpm", "onestreamer"]:
+        assert client.post("/v2/sessions", json={"harness_id":"api_stream", "model_id":model_id}).status_code == 422
+    assert live["metadata"]["providers"] == ["gemini_live"]
+    assert client.post("/v2/sessions", json={"harness_id": "api_stream", "model_id": "mock-vlm"}).status_code == 422
+    response = client.post("/v2/sessions", json={"harness_id": "api_stream", "api_key": "fixture"})
+    assert response.status_code == 200, response.text
+    session = response.json()["session"]
+    assert session["capabilities"]["id"] == "api_stream"
+    assert session["capabilities"]["metadata"]["native_streaming"]
+    assert client.post(f"/v2/sessions/{session['session_id']}/stop").status_code == 200
+
+
+def test_public_playground_limits_models_and_scopes_sessions_to_cookie(tmp_path, monkeypatch):
+    monkeypatch.setenv("LIGHTMEM_PUBLIC_PLAYGROUND", "1")
+    monkeypatch.setenv("LIGHTMEM_HOSTED_MODELS", "mock-vlm")
+    monkeypatch.setenv("LIGHTMEM_MEDIA_ROOT", str(tmp_path / "media"))
+    app = create_app(include_legacy=False, repo_root=REPO_ROOT, db_path=tmp_path / "state.db")
+    root = "/play/v2/sessions"
+    with TestClient(app, base_url="https://testserver") as browser:
+        body = {"harness_id": "em2mem_online", "model_id": "mock-vlm"}
+        for override in [{"api_key": "visitor-key"}, {"device_id": "foo"}, {"model_id": "gpt-4o"}, {"harness_id": "streamharness_auto"},
+                         {"base_url": "https://example.com"}, {"runtime": {"max_query_images": 10000}}]:
+            assert browser.post(root, json={**body, **override}).status_code in (403, 422)
+        created = browser.post(root, json=body)
+        sid = created.json()["session"]["session_id"]
+        assert len(browser.get(root).json()["sessions"]) == 1
+        assert browser.get(f"{root}/{sid}/memories").status_code == 200
+        assert browser.post(f"{root}/{sid}/observations", json={"payload_ref":"demo.jpg"}).status_code == 422
+        for _ in range(2):
+            assert browser.post(root, json=body).status_code == 200
+        assert browser.post(root, json=body).status_code == 429
+        browser.cookies.clear()
+        assert browser.get(root).json()["sessions"] == []
+        assert browser.get(f"{root}/{sid}/memories").status_code == 404
+        assert browser.post(f"{root}/{sid}/stop").status_code == 404
+    app.state.platform.close()
+
+
+def test_hosted_catalog_and_cockpit(tmp_path, monkeypatch):
+    monkeypatch.setenv("LIGHTMEM_PUBLIC_PLAYGROUND", "1")
+    monkeypatch.setenv("LIGHTMEM_AUTO_SIMULATION", "1")
+    monkeypatch.setenv("LIGHTMEM_HOSTED_MODELS", "mock-vlm,gpt-4o-mini,Qwen3-VL-8B-Instruct")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-backend-only")
+    monkeypatch.delenv("EM2MEM_LOCAL_LLM_BASE_URL", raising=False)
+    monkeypatch.setenv("LIGHTMEM_MEDIA_ROOT", str(tmp_path / "media"))
+    app = create_app(include_legacy=False, repo_root=REPO_ROOT, db_path=tmp_path / "state.db")
+    with TestClient(app, base_url="https://testserver") as browser:
+        caps = browser.get("/v2/capabilities").json()
+        models = {m["id"]: m for m in caps["models"]}
+        assert models["gpt-4o-mini"]["available"]
+        assert not models["Qwen3-VL-8B-Instruct"]["available"]
+        assert not any(models[mid]["available"] for mid in ("onestreamer", "minicpm"))
+        assert "test-backend-only" not in json.dumps(caps)
+        root = "/play/v2/sessions"
+        assert browser.post(root, json={"harness_id":"em2mem_online", "model_id":"Qwen3-VL-8B-Instruct"}).status_code == 403
+        assert browser.post(root, json={"harness_id":"streamharness", "model_id":"gpt-4o-mini"}).status_code == 403
+        for harness in ("em2mem_online", "streamharness_auto"):
+            body = {"harness_id":harness, "model_id":"mock-vlm" if harness.endswith("_auto") else "gpt-4o-mini"}
+            result = browser.post(root, json=body)
+            assert result.status_code == 200, result.text
+            assert "test-backend-only" not in result.text
+            session = result.json()["session"]
+            assert session["capabilities"]["id"] == harness
+            if harness.endswith("_auto"):
+                assert session["capabilities"]["metadata"]["simulation"]
+            assert browser.post(root + "/" + session["session_id"] + "/stop").is_success
+    app.state.platform.close()

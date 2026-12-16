@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 
 
-MODULE_PATH = Path(__file__).resolve().parents[1] / "online_query" / "day_prompt_context.py"
+MODULE_PATH = Path(__file__).resolve().parents[1] / "harnesses/em2mem_online/query" / "day_prompt_context.py"
 SPEC = importlib.util.spec_from_file_location("day_prompt_context", MODULE_PATH)
 assert SPEC is not None
 day_prompt_context = importlib.util.module_from_spec(SPEC)

@@ -1,6 +1,6 @@
-from online_query.evidence_packer import EvidencePacker
-from online_query.evidence_sufficiency import EvidenceSufficiencyEvaluator
-from online_query.evidence_validation import validate_evidence
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.evidence_sufficiency import EvidenceSufficiencyEvaluator
+from harnesses.em2mem_online.query.evidence_validation import validate_evidence
 
 
 def event(name, times):

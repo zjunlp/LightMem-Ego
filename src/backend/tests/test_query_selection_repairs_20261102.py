@@ -1,6 +1,6 @@
 """Behavioral regressions for retaining evidence needed by a question."""
-from online_query.memory_fusion import MemoryFusion
-from online_query_constraints import parse_query_constraints
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints
 
 
 def fuse(events, *, constraints=None, current=False, cache=None, limit=2):

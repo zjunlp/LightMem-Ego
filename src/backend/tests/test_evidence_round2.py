@@ -1,7 +1,7 @@
 from PIL import Image
-from online_evidence_content import actor_binding_fit
-from online_query.evidence_packer import EvidencePacker, image_evidence_label
-from online_query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.retrieval.evidence_content import actor_binding_fit
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker, image_evidence_label
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
 
 
 def test_scene_direction_is_not_a_competing_actor():

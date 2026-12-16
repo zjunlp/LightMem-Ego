@@ -316,7 +316,8 @@ export function deriveGraphView(model, filters, expandedEventId) {
     ]).includes(query)
   })
   const visibleEventIds = new Set(visibleEvents.map((event) => event.id))
-  const episodic = buildEpisodicElements(model, visibleEvents, visibleEventIds, expandedEventId)
+  const activeId = visibleEventIds.has(expandedEventId) ? expandedEventId : visibleEvents[0]?.id
+  const episodic = buildEpisodicElements(model, activeId)
 
   const timeRestricted = start > model.timeDomain.start || end < model.timeDomain.end
   const semanticCandidates = [...model.factById.values()].filter((fact) => {
@@ -349,34 +350,20 @@ export function deriveGraphView(model, filters, expandedEventId) {
   }
 }
 
-function buildEpisodicElements(model, events, eventIds, expandedEventId) {
-  const elements = []
-  const eventPositions = new Map()
-  events.forEach((event, index) => {
-    const position = { x: 100 + index * 220, y: 110 }
-    eventPositions.set(event.id, position)
-    elements.push({
-      group: 'nodes',
-      data: {
-        id: event.id,
-        graphKind: 'event',
-        label: eventLabel(event),
-        shortTime: formatShortTimelineSeconds(event.eventTime.timelineStartSeconds),
-        confidence: finiteOr(event.confidence, 0),
-        visualWeight: Math.max(0.18, finiteOr(event.confidence, 0)),
-        nodeColorIndex: stableNodeColorIndex(event.id)
-      },
-      position
-    })
-  })
-
-  for (const edge of model.graph.episodic.edges) {
-    if (edge.kind === 'before' && eventIds.has(edge.source) && eventIds.has(edge.target)) {
-      elements.push({ group: 'edges', data: edgeData(edge) })
-    }
-  }
-
-  if (!expandedEventId || !eventIds.has(expandedEventId)) return { elements, eventPositions }
+// The timeline handles chronological navigation. Lay out only the entities
+// of the current event so the text stays readable for long recordings.
+function buildEpisodicElements(model, expandedEventId) {
+  const event = model.eventById.get(expandedEventId)
+  if (!event) return { elements: [], event: null }
+  const elements = [{
+    group: 'nodes',
+    data: {
+      id: event.id, graphKind: 'event', label: event.title || event.label,
+      shortTime: formatShortTimelineSeconds(event.eventTime.timelineStartSeconds),
+      confidence: finiteOr(event.confidence, 0)
+    },
+    position: { x: 0, y: 0 }
+  }]
   const expandedEdges = model.episodicEdgesByEventId.get(expandedEventId) || []
   const entityIds = new Set()
   for (const edge of expandedEdges) {
@@ -389,20 +376,15 @@ function buildEpisodicElements(model, events, eventIds, expandedEventId) {
   const relationEdges = expandedEdges.filter((edge) => edge.kind === 'entity_relation')
   const entities = [...entityIds].map((id) => model.episodicEntityById.get(id)).filter(Boolean)
   const entityRings = arrangeEntityRings(entities, relationEdges)
-  const origin = eventPositions.get(expandedEventId) || { x: 120, y: 120 }
+
   entityRings.forEach((ringEntities, ringIndex) => {
     const ringCount = ringEntities.length
     if (!ringCount) return
-    const radius = semicircleRadius(ringCount, 132 + ringIndex * 96)
+    const radius = Math.max(148 + ringIndex * 112, ringCount * 84 / (2 * Math.PI))
     for (let ringIndexWithin = 0; ringIndexWithin < ringCount; ringIndexWithin += 1) {
       const entity = ringEntities[ringIndexWithin]
-      const angle = ringCount === 1
-        ? Math.PI / 2
-        : (Math.PI * 0.12) + ((Math.PI * 0.76) * ringIndexWithin / (ringCount - 1))
-      const position = {
-        x: origin.x + Math.cos(angle) * radius,
-        y: origin.y + Math.sin(angle) * radius
-      }
+      const angle = (ringIndexWithin + (ringIndex ? .5 : 0)) * 2 * Math.PI / ringCount - Math.PI / 2
+      const position = { x: Math.cos(angle) * radius * 1.32, y: Math.sin(angle) * radius }
       elements.push({
         group: 'nodes',
         data: {
@@ -421,7 +403,7 @@ function buildEpisodicElements(model, events, eventIds, expandedEventId) {
       elements.push({ group: 'edges', data: edgeData(edge) })
     }
   }
-  return { elements, eventPositions }
+  return { elements, event }
 }
 
 function buildSemanticElements(model, facts) {
@@ -498,13 +480,6 @@ export function safeDisplay(value) {
   return String(value)
 }
 
-function eventLabel(event) {
-  const time = formatShortTimelineSeconds(event.eventTime.timelineStartSeconds)
-  const title = event.title || event.label || 'Untitled event'
-  const confidence = finiteOr(event.confidence, 0).toFixed(2)
-  return [time, title, `confidence ${confidence}`].filter(Boolean).join('\n')
-}
-
 function formatShortTimelineSeconds(value) {
   const numeric = Number(value)
   if (!Number.isFinite(numeric)) return 'TIME —'
@@ -516,13 +491,8 @@ function formatShortTimelineSeconds(value) {
   return `D${day} ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
 }
 
-function semicircleRadius(count, minimum) {
-  if (count <= 1) return minimum
-  return Math.max(minimum, ((count - 1) * 82) / (Math.PI * 0.76))
-}
-
 function arrangeEntityRings(entities, edges) {
-  if (entities.length <= 6) return [sortEntitiesByConnectivity(entities, edges)]
+  if (entities.length <= 10) return [sortEntitiesByConnectivity(entities, edges)]
 
   const adjacency = entityAdjacency(entities, edges)
   const ranked = [...entities].sort((left, right) => (

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
-from online_query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
 
 
 def event(name, times, descriptions, caption=''):

@@ -40,7 +40,7 @@ export default function GraphZoomControls({ cy, disabled = false, label }) {
 
   const fitGraph = useCallback(() => {
     if (!cy || disabled || !cy.elements().length) return
-    cy.fit(cy.elements(), 42)
+    cy.fit(cy.elements(), 36)
   }, [cy, disabled])
 
   const controlsDisabled = disabled || !cy

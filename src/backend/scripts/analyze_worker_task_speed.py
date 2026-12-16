@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import settings as storage_settings
 import argparse
 import csv
 import json
@@ -538,7 +539,7 @@ def main() -> None:
             "This script is read-only and never enqueues or runs worker tasks."
         )
     )
-    parser.add_argument("--project-root", default=str(PROJECT_ROOT), help="Repository root. Default: this script's parent repo.")
+    parser.add_argument("--project-root", default=str(storage_settings.runtime_root()), help="Repository root. Default: this script's parent repo.")
     parser.add_argument("--tasks-root", default=None, help="Path to online_tasks. Default: <project-root>/online_tasks.")
     parser.add_argument("--sessions-root", default=None, help="Path to online_sessions. Default: <project-root>/online_sessions.")
     parser.add_argument("--worker", action="append", help="Worker to inspect: all, query, refine. Can be comma-separated.")

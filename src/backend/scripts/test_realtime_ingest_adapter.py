@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import settings as storage_settings
 import argparse
 import json
 import sys
@@ -11,7 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from online_pipeline.realtime_ingest import ingest_audio_chunk, ingest_frame  # noqa: E402
+from harnesses.em2mem_online.streaming.pipeline.realtime_ingest import ingest_audio_chunk, ingest_frame  # noqa: E402
 
 
 def _strip_internal(payload: dict) -> dict:
@@ -28,7 +29,7 @@ def _print_json(title: str, payload: dict) -> None:
 def _exists(session_id: str, rel_path: str | None) -> bool:
     if not rel_path:
         return False
-    return (PROJECT_ROOT / "online_sessions" / session_id / rel_path).exists()
+    return (storage_settings.sessions_root() / session_id / rel_path).exists()
 
 
 def main() -> None:

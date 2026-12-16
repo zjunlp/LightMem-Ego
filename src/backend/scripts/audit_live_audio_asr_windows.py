@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import settings as storage_settings
 import argparse
 import json
 import sys
@@ -13,8 +14,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from online_preprocess.io_utils import read_json  # noqa: E402
-from online_preprocess.task_queue import ensure_queue_dirs  # noqa: E402
+from harnesses.em2mem_online.preprocess.io_utils import read_json  # noqa: E402
+from harnesses.em2mem_online.preprocess.task_queue import ensure_queue_dirs  # noqa: E402
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -168,7 +169,7 @@ def build_report(project_root: Path, session_id: str) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Read-only audit for live audio rolling ASR windows.")
     parser.add_argument("--session-id", required=True)
-    parser.add_argument("--project-root", default=str(PROJECT_ROOT))
+    parser.add_argument("--project-root", default=str(storage_settings.runtime_root()))
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     report = build_report(Path(args.project_root).resolve(), args.session_id)

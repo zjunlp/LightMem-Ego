@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load_io_utils():
-    spec = importlib.util.spec_from_file_location("io_utils_under_test", ROOT / "online_preprocess" / "io_utils.py")
+    spec = importlib.util.spec_from_file_location("io_utils_under_test", ROOT / "harnesses/em2mem_online/preprocess" / "io_utils.py")
     assert spec is not None
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None

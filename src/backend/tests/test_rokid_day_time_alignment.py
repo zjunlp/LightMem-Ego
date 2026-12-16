@@ -7,7 +7,7 @@ def _write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
-from online_pipeline.rokid_day import (
+from harnesses.em2mem_online.streaming.pipeline.rokid_day import (
     apply_demo_day_fields,
     build_rokid_time_context,
     reserve_single_session_day_run,

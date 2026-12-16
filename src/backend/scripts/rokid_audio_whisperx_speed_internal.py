@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import settings as storage_settings
 import argparse
 import json
 import sys
@@ -13,14 +14,14 @@ from uuid import uuid4
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from online_pipeline.audio_stream import AudioStreamStore
-from online_pipeline.realtime_ingest import ingest_audio_chunk
-from online_pipeline.rokid_ingest import ROKID_INPUT_MODE, initialize_rokid_state
-from online_preprocess.io_utils import read_json, utc_now_iso, write_json_atomic, write_status
-from online_short_term.stream_chunk_manager import StreamChunkManager
+from harnesses.em2mem_online.streaming.pipeline.audio_stream import AudioStreamStore
+from harnesses.em2mem_online.streaming.pipeline.realtime_ingest import ingest_audio_chunk
+from harnesses.em2mem_online.streaming.pipeline.rokid_ingest import ROKID_INPUT_MODE, initialize_rokid_state
+from harnesses.em2mem_online.preprocess.io_utils import read_json, utc_now_iso, write_json_atomic, write_status
+from harnesses.em2mem_online.memory.short_term.stream_chunk_manager import StreamChunkManager
 
 
-ONLINE_SESSIONS_DIR = PROJECT_ROOT / "online_sessions"
+ONLINE_SESSIONS_DIR = storage_settings.sessions_root()
 
 
 def parse_iso(value: Any) -> float | None:

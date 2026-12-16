@@ -9,9 +9,9 @@ import threading
 
 import pytest
 
-from online_preprocess.io_utils import read_json, write_json_atomic
-from online_preprocess import task_queue as tq
-from online_pipeline import runtime_state as rs
+from harnesses.em2mem_online.preprocess.io_utils import read_json, write_json_atomic
+from harnesses.em2mem_online.preprocess import task_queue as tq
+from harnesses.em2mem_online.streaming.pipeline import runtime_state as rs
 
 
 @pytest.fixture(autouse=True)
@@ -50,7 +50,7 @@ def test_query_listing_survives_peer_claim(tmp_path, monkeypatch, disappear_at):
 
 
 def test_current_classifier_ignores_peer_claim_read_race(tmp_path, monkeypatch):
-    import online_query_worker as worker
+    import harnesses.em2mem_online.workers.query_worker as worker
     queued = tq.enqueue_query_task(tmp_path, "s", "What is visible?", memory_mode="current")
     original = Path.read_text
     def peer_claim_before_read(path, *args, **kwargs):
@@ -76,8 +76,8 @@ def test_claim_returns_none_after_peer_claim_between_check_and_read(tmp_path, mo
 
 @pytest.mark.parametrize("disappear_at", ["check", "read"])
 def test_polling_task_lookup_survives_peer_claim_read_race(tmp_path, monkeypatch, disappear_at):
-    import api_server as api
-    monkeypatch.setattr(api, "PROJECT_ROOT", tmp_path)
+    import api.em2mem as api
+    monkeypatch.setattr(api.common, "PROJECT_ROOT", tmp_path)
     queued = tq.enqueue_query_task(tmp_path, "s", "Earlier activity?")
     original = Path.read_text
     def peer_claim_before_read(path, *args, **kwargs):
@@ -92,21 +92,21 @@ def test_polling_task_lookup_survives_peer_claim_read_race(tmp_path, monkeypatch
             if path == queued:
                 assert tq.claim_query_task(tmp_path, queued) is not None
             return read_json(path, default)
-        monkeypatch.setattr(api, "read_json", peer_claim_before_check)
-    state, path, task = api._find_query_task(queued.stem)
+        monkeypatch.setattr(api.common, "read_json", peer_claim_before_check)
+    state, path, task = api.common._find_query_task(queued.stem)
     assert state == "query_in_progress"
     assert path.name == queued.name and task["status"] == "in_progress"
 
 
 @pytest.fixture
 def sync_api(tmp_path, monkeypatch):
-    import api_server as api
-    import online_query
+    import api.em2mem as api
+    import harnesses.em2mem_online.query as online_query
     sessions = tmp_path / "online_sessions"
     write_json_atomic(sessions / "s" / "em2mem" / "memory_config.json",
                       {"status": "memory_ready", "latest_ready_memory_version": 1})
-    monkeypatch.setattr(api, "PROJECT_ROOT", tmp_path)
-    monkeypatch.setattr(api, "ONLINE_SESSIONS_DIR", sessions)
+    monkeypatch.setattr(api.common, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(api.common, "ONLINE_SESSIONS_DIR", sessions)
     monkeypatch.setenv("EM2MEM_ENABLE_SYNC_ASK", "1")
     monkeypatch.setattr(online_query, "query_session", lambda **kwargs: {"status": "ok", "answer": "local"})
     return api, online_query
@@ -125,12 +125,12 @@ def test_sync_query_and_tts_leave_event_loop_responsive(sync_api, monkeypatch, s
     if stage == "query":
         monkeypatch.setattr(online_query, "query_session", blocking_stage)
     else:
-        monkeypatch.setattr(api, "_attach_answer_audio_for_response", blocking_stage)
+        monkeypatch.setattr(api.answering, "_attach_answer_audio_for_response", blocking_stage)
     async def run():
-        request = asyncio.create_task(api._handle_ask_session("s", api.AskRequest(question="test", mode="sync", answer_tts=True)))
+        request = asyncio.create_task(api.answering._handle_ask_session("s", api.schemas.AskRequest(question="test", mode="sync", answer_tts=True)))
         while not entered.is_set():
             await asyncio.sleep(0.001)
-        await api.ping()
+        await api.runtime_api.ping()
         released.set()
         response = await request
         assert response.status_code == 200
@@ -145,11 +145,11 @@ def test_sync_cancellation_keeps_running_work_serial(sync_api, monkeypatch):
     completed = threading.Event()
     calls = []
     submissions = []
-    original_submit = api._SYNC_ASK_EXECUTOR.submit
+    original_submit = api.common._SYNC_ASK_EXECUTOR.submit
     def record_submission(work):
         submissions.append(work)
         return original_submit(work)
-    monkeypatch.setattr(api._SYNC_ASK_EXECUTOR, "submit", record_submission)
+    monkeypatch.setattr(api.common._SYNC_ASK_EXECUTOR, "submit", record_submission)
     def local_query(**kwargs):
         calls.append(kwargs["question"])
         if kwargs["question"] == "first":
@@ -161,13 +161,13 @@ def test_sync_cancellation_keeps_running_work_serial(sync_api, monkeypatch):
         return {"status": "ok", "answer": kwargs["question"]}
     monkeypatch.setattr(online_query, "query_session", local_query)
     async def run():
-        first = asyncio.create_task(api._handle_ask_session("s", api.AskRequest(question="first", mode="sync")))
+        first = asyncio.create_task(api.answering._handle_ask_session("s", api.schemas.AskRequest(question="first", mode="sync")))
         while not entered.is_set():
             await asyncio.sleep(0.001)
         first.cancel()
         with pytest.raises(asyncio.CancelledError):
             await first
-        second = asyncio.create_task(api._handle_ask_session("s", api.AskRequest(question="second", mode="sync")))
+        second = asyncio.create_task(api.answering._handle_ask_session("s", api.schemas.AskRequest(question="second", mode="sync")))
         await asyncio.sleep(0.025)
         assert calls == ["first"]
         assert len(submissions) == 1  # Waiting requests do not grow executor's queue.
@@ -183,7 +183,7 @@ def test_sync_cancellation_keeps_running_work_serial(sync_api, monkeypatch):
 
 
 def test_pipeline_state_repair_is_only_a_view_and_keeps_new_publication(tmp_path, monkeypatch):
-    from online_memory_edit.lock import session_memory_mutation_lock
+    from harnesses.em2mem_online.memory.edit.lock import session_memory_mutation_lock
     session = tmp_path / "online_sessions" / "s"
     config_path = session / "em2mem" / "memory_config.json"
     old = {"status": "memory_ready", "latest_ready_memory_version": 1,
@@ -230,7 +230,7 @@ def test_asr_health_missing_and_stale_are_visible(tmp_path):
 
 
 def test_monitor_uses_runtime_worker_registry(tmp_path, capsys):
-    import monitor_online_pipeline as monitor
+    import scripts.monitor_online_pipeline as monitor
     rs.write_worker_runtime(tmp_path, "asr", status="failed", extra={"task_filter": "voice_question"})
     rs.write_worker_runtime(tmp_path, "asr_stream", status="ready", extra={"task_filter": "stream"})
     monitor._print_table({"workers": rs.collect_worker_runtime(tmp_path)})
@@ -252,7 +252,7 @@ def test_launcher_embedding_defaults_and_explicit_values_agree(tmp_path, explici
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     stub = bin_dir / "python"
-    stub.write_text('#!/bin/sh\nif [ "$1" = "online_query_worker.py" ]; then\n  printf "%s" "$EM2MEM_TEXT_EMBED_BACKEND" > "$REPAIR_CAPTURE"\n  exit 0\nfi\nexit 1\n')
+    stub.write_text('#!/bin/sh\nif [ "$1" = "-m" ] && [ "$2" = "harnesses.em2mem_online.workers.query_worker" ]; then\n  printf "%s" "$EM2MEM_TEXT_EMBED_BACKEND" > "$REPAIR_CAPTURE"\n  exit 0\nfi\nexit 1\n')
     stub.chmod(0o755)
     capture = tmp_path / "capture"
     env = {"PATH": str(bin_dir) + ":/usr/bin:/bin", "HOME": str(tmp_path),

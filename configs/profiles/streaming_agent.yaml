@@ -2,7 +2,7 @@ id: streaming_agent
 name: Streaming Proactive Agent
 description: StreamHarness streaming proactive multimodal runtime with task monitoring and live event stream.
 harness: streamharness
-model: gpt-4o-mini
+model: qwen3-vl-plus
 source:
   device: browser
   transport: http_frame_audio

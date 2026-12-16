@@ -41,6 +41,6 @@ echo "[start_online_live_ingest_worker] EM2MEM_ROKID_LIVE_INGEST_RW_TIMEOUT_US=$
 echo "[start_online_live_ingest_worker] EM2MEM_ROKID_LIVE_INGEST_STARTUP_WAIT_SECONDS=${EM2MEM_ROKID_LIVE_INGEST_STARTUP_WAIT_SECONDS}"
 echo "[start_online_live_ingest_worker] EM2MEM_ROKID_LIVE_INGEST_RECOVERY_WAIT_SECONDS=${EM2MEM_ROKID_LIVE_INGEST_RECOVERY_WAIT_SECONDS}"
 echo "[start_online_live_ingest_worker] EM2MEM_LIVE_PULL_BASE_URL=${EM2MEM_LIVE_PULL_BASE_URL:-}"
-echo "[start_online_live_ingest_worker] task_queue_root=online_tasks/live_ingest"
+echo "[start_online_live_ingest_worker] task_queue_root=$(dirname "${LIGHTMEM_MEDIA_ROOT:-$PWD/runtime/online_sessions}")/online_tasks/live_ingest"
 
-exec python online_live_ingest_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.live_ingest_worker "$@"

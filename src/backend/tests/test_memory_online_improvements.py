@@ -7,15 +7,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_query_constraints import actor_fit, parse_query_constraints
-from online_query.coreference_resolver import CoreferenceResolver
-from online_query.evidence_packer import EvidencePacker, image_evidence_label
-from online_query.interaction_cache import InteractionCache
-from online_query.memory_router import MemoryRouter
-from online_query.memory_fusion import MemoryFusion
-from online_query.query_engine import LoadedQueryEngine
-from online_evidence_content import prompt_evidence
-from online_short_term.micro_event_refiner import MicroEventRefiner, _select_keyframes
+from harnesses.em2mem_online.reasoning.query_constraints import actor_fit, parse_query_constraints
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker, image_evidence_label
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.query.memory_router import MemoryRouter
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.query_engine import LoadedQueryEngine
+from harnesses.em2mem_online.retrieval.evidence_content import prompt_evidence
+from harnesses.em2mem_online.memory.short_term.micro_event_refiner import MicroEventRefiner, _select_keyframes
 
 
 @pytest.mark.parametrize("question, expected", [
@@ -237,7 +237,7 @@ def test_event_synopsis_is_not_removed_to_fit_tiny_summary_budget():
 
 
 def test_targeted_supplement_requires_the_conditions_in_one_observation():
-    from online_evidence_content import supplemental_observation_matches
+    from harnesses.em2mem_online.retrieval.evidence_content import supplemental_observation_matches
     question = "画面右侧的人是否同时戴白口罩和拿手机"
     def event(name, descriptions):
         return {"doc_id": name, "visual_observations": [{"timestamp": t, "description": text} for t, text in descriptions]}
@@ -249,8 +249,8 @@ def test_targeted_supplement_requires_the_conditions_in_one_observation():
 
 
 def test_failed_engine_reload_preserves_the_usable_previous_engine():
-    from online_query.query_cache import SessionEngineCache
-    from online_retrieval_scheme import retrieval_scheme_cache_key
+    from harnesses.em2mem_online.query.query_cache import SessionEngineCache
+    from harnesses.em2mem_online.retrieval.retrieval_scheme import retrieval_scheme_cache_key
     import time
     class Engine:
         session_id = "s"

@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from online_pipeline.active_session import clear_old_session_tasks, write_active_session
-from online_preprocess.task_queue import claim_query_task, enqueue_query_task, finish_query_task, get_queue_dirs
+from harnesses.em2mem_online.streaming.pipeline.active_session import clear_old_session_tasks, write_active_session
+from harnesses.em2mem_online.preprocess.task_queue import claim_query_task, enqueue_query_task, finish_query_task, get_queue_dirs
 
 
 def _read_json(path: Path) -> dict:

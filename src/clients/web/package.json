@@ -9,8 +9,8 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
-    "test:history": "node --test ../history_demo/tests/core.test.js ../history_demo/tests/memory-editor.test.js ../history_demo/tests/i18n.test.js ../history_demo/tests/video-upload.test.js",
-    "test:browser": "npm run build && node ../history_demo/tests/browser.test.js && node ../history_demo/tests/nav.test.js"
+    "test:history": "node --test src/features/video_replay/tests/core.test.js src/features/video_replay/tests/memory-editor.test.js src/features/video_replay/tests/i18n.test.js src/features/video_replay/tests/video-upload.test.js",
+    "test:browser": "npm run build && node src/features/video_replay/tests/browser.test.js && node src/features/video_replay/tests/nav.test.js"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

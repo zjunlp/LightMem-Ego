@@ -6,14 +6,14 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from online_llm_config import chat_response_text
-from online_query.memory_router import MemoryRouter
-from online_query.memory_fusion import MemoryFusion
-from online_query.memory_plan import RetrievalPlanner
-from online_query.evidence_packer import EvidencePacker
-from online_query_constraints import parse_query_constraints
-from online_short_term.mst_retriever import MSTRetriever
-from online_short_term.semantic_index import ShortTermSemanticIndex
+from harnesses.em2mem_online.reasoning.llm_config import chat_response_text
+from harnesses.em2mem_online.query.memory_router import MemoryRouter
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.memory_plan import RetrievalPlanner
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints
+from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
+from harnesses.em2mem_online.memory.short_term.semantic_index import ShortTermSemanticIndex
 
 
 class Encoder:
@@ -136,7 +136,7 @@ def test_selective_other_person_caption_can_still_be_inspected():
 
 
 def test_other_actor_text_stays_optional_context_with_its_original_actor():
-    from online_evidence_content import prompt_evidence
+    from harnesses.em2mem_online.retrieval.evidence_content import prompt_evidence
     observation={'timestamp':15,'path':'frame_000015.jpg','actor':'rear passenger',
                  'action':'holds','objects':['bottle'],'description':'The rear passenger holds a bottle.'}
     event={'evidence_id':'scene','source_memory':'M_st','caption':'Front and rear passengers sit together.',
@@ -231,7 +231,7 @@ def test_visual_request_includes_json_instruction_in_user_content(tmp_path):
 
 
 def test_short_term_refinement_accepts_a_json_string_gateway_response(tmp_path):
-    from online_short_term.micro_event_refiner import MicroEventRefiner
+    from harnesses.em2mem_online.memory.short_term.micro_event_refiner import MicroEventRefiner
     from test_visual_summary_generation import _write_frame
     path=_write_frame(tmp_path)
     refiner=MicroEventRefiner(backend='openai',model='offline')
@@ -243,7 +243,7 @@ def test_short_term_refinement_accepts_a_json_string_gateway_response(tmp_path):
 
 
 def test_visual_repair_publishes_new_snapshot_without_changing_text_facts(memory_session):
-    from online_memory.visual_summary_repair import active_records, publish_repair, record_fingerprint, record_id
+    from harnesses.em2mem_online.memory.long_term.visual_summary_repair import active_records, publish_repair, record_fingerprint, record_id
     root,sid,layout=memory_session
     before_config,before=active_records(root/sid)
     semantic={p.name:p.read_bytes() for p in layout.semantic_root.glob('*.json')}
@@ -262,7 +262,7 @@ def test_visual_repair_publishes_new_snapshot_without_changing_text_facts(memory
 
 
 def test_failed_visual_repair_validation_keeps_active_publication(memory_session):
-    from online_memory.visual_summary_repair import active_records, publish_repair, record_fingerprint, record_id
+    from harnesses.em2mem_online.memory.long_term.visual_summary_repair import active_records, publish_repair, record_fingerprint, record_id
     root,sid,layout=memory_session
     before_config,before=active_records(root/sid);record=before[0]
     config_bytes=layout.memory_config_path.read_bytes()

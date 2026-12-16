@@ -9,14 +9,14 @@ import time
 
 import pytest
 
-from online_evidence_content import prompt_evidence, relevance, supplemental_observation_matches
-from online_evidence_coverage import select_coverage, coverage_features, evidence_time
-from online_query.coreference_resolver import CoreferenceResolver
-from online_query.evidence_packer import EvidencePacker
-from online_query.evidence_validation import validate_evidence
-from online_query.interaction_cache import InteractionCache
-from online_query.memory_fusion import MemoryFusion
-from refine_mst_micro_events import is_auto_refine_eligible
+from harnesses.em2mem_online.retrieval.evidence_content import prompt_evidence, relevance, supplemental_observation_matches
+from harnesses.em2mem_online.retrieval.evidence_coverage import select_coverage, coverage_features, evidence_time
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.evidence_validation import validate_evidence
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from scripts.refine_mst_micro_events import is_auto_refine_eligible
 
 
 def event(name, start, observations, score=.5):
@@ -179,9 +179,9 @@ def test_transient_refine_retry_has_bounded_backoff_and_attempts(monkeypatch):
 
 def test_idle_worker_recovers_a_transient_refinement_without_new_input(tmp_path,monkeypatch):
     import argparse
-    import online_mst_refine_worker as worker
-    from online_short_term.mst_store import MSTStore
-    from online_preprocess.task_queue import get_queue_dirs
+    import harnesses.em2mem_online.workers.mst_refine_worker as worker
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+    from harnesses.em2mem_online.preprocess.task_queue import get_queue_dirs
     monkeypatch.setenv("EM2MEM_SINGLE_ACTIVE_SESSION","0")
     monkeypatch.setenv("EM2MEM_AUTO_MST_CONSOLIDATION","0")
     monkeypatch.setenv("EM2MEM_MST_REFINE_MAX_ATTEMPTS","3")
@@ -214,10 +214,10 @@ def test_summary_candidate_coverage_respects_the_indexed_prefix():
 def test_current_lane_answers_while_history_preload_is_blocked(tmp_path,monkeypatch):
     import argparse
     import signal
-    import online_query_worker as worker
-    import online_query.query_engine as engine
-    from online_preprocess.task_queue import enqueue_query_task, get_queue_dirs
-    from online_current.mcur_store import MCurStore
+    import harnesses.em2mem_online.workers.query_worker as worker
+    import harnesses.em2mem_online.query.query_engine as engine
+    from harnesses.em2mem_online.preprocess.task_queue import enqueue_query_task, get_queue_dirs
+    from harnesses.em2mem_online.memory.current.mcur_store import MCurStore
     from PIL import Image
     monkeypatch.setenv("EM2MEM_SINGLE_ACTIVE_SESSION","0")
     monkeypatch.setenv("EM2MEM_QUERY_CURRENT_FAST_PATH","1")

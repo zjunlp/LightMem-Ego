@@ -71,4 +71,4 @@ except Exception as exc:
     print(f"[start_online_memory_worker] torch_info_error={type(exc).__name__}: {exc}", flush=True)
 PY
 
-exec python online_memory_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.memory_worker "$@"

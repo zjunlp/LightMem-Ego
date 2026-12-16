@@ -57,7 +57,7 @@ def test_answer_preserves_explicit_empty_constraints(tmp_path, query):
     ('总结整个视频', False, 0), ('alpha task', True, 1),
 ])
 def test_all_summary_branches_follow_authoritative_scope(tmp_path, monkeypatch, query, summary, expected_calls):
-    import online_evidence_coverage
+    import harnesses.em2mem_online.retrieval.evidence_coverage as online_evidence_coverage
     calls = []
     def coverage(query, items, limit):
         calls.append(True)
@@ -313,3 +313,22 @@ def test_family_fallback_filters_stage_candidates_before_topk(tmp_path, monkeypa
     monkeypatch.setattr(value, '_family_graph_refine_30s', lambda *args: [])
     result = value.retrieve_ranked_with_family('alpha task', {'question_family': 'event'})
     assert [entry.doc_id for entry, _ in result] == ['early']
+
+
+def test_immutable_view_skips_reserializing_until_model_or_data_changes(tmp_path, semantic_runtime, monkeypatch):
+    from unittest.mock import Mock
+    value = semantic(tmp_path)
+    value.immutable_snapshot = True
+    cache_key = Mock(wraps=value._semantic_cache_key)
+    monkeypatch.setattr(value, "_semantic_cache_key", cache_key)
+    value.index(100)
+    value.index(101)
+    assert cache_key.call_count == 1
+    value.index(99)
+    assert not value.indexed_entries
+    value.index(102)
+    assert cache_key.call_count == 2
+    value.load_triples_from_data({"100": [["person", "holds", "book"]]})
+    value.index(102)
+    assert cache_key.call_count == 3
+    assert "book" in value.indexed_entries[0].text

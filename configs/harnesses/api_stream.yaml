@@ -1,0 +1,16 @@
+id: api_stream
+name: Streaming API
+version: 1.0.0
+description: Real-time multimodal input over a persistent model connection.
+modalities: [text, image, audio]
+supported_transports: [http_frame_audio, text_events]
+supports_proactive: false
+supports_tasks: false
+supports_memory_read: false
+supports_memory_edit: false
+supports_memory_graph: false
+supports_streaming_events: true
+default_model: gemini-3.1-flash-live-preview
+metadata:
+  providers: [gemini_live]
+  native_streaming: true

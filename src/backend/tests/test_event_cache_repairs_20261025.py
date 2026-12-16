@@ -1,6 +1,6 @@
-from online_query.coreference_resolver import CoreferenceResolver
-from online_query.interaction_cache import InteractionCache
-from online_query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
 
 
 def cache(tmp_path, turns):

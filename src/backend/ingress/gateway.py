@@ -55,8 +55,11 @@ class IngressGateway:
             self.metrics.record(observation.session_id, accepted=False, status=result.status, num_bytes=0, latency_ms=0.0)
             return result
 
+        if not self.router.accepts(observation.session_id, observation.modality):
+            return IngestResult(False, "rejected_invalid", observation.session_id, observation.stream_id,
+                                observation.sequence_id, reason="Unsupported modality for this session.")
         num_bytes = len(observation.payload_bytes or b"") + len((observation.payload_text or "").encode("utf-8"))
-        if persist_media and observation.payload_bytes and not observation.payload_ref:
+        if persist_media and getattr(harness, "persist_ingress_media", True) and observation.payload_bytes and not observation.payload_ref:
             ext = (observation.encoding or "bin").lower()
             subdir = "frames" if observation.modality == "image" else "audio" if observation.modality == "audio" else "media"
             observation.payload_ref = self.media_store.save_bytes(observation.session_id, subdir, ext, observation.payload_bytes)

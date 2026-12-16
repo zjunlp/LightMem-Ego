@@ -1,5 +1,10 @@
 /* LightMem-Ego Platform v2 workbench styles (theme-aware) */
 .platform-page {
+  --surface-card: var(--panel);
+  --surface-input: var(--panel-soft);
+  --text-primary: var(--text);
+  --text-muted: var(--muted);
+  --border-subtle: var(--line);
   max-width: 1380px;
   margin: 0 auto;
   padding: 20px 24px 48px;
@@ -22,7 +27,7 @@
 
 .platform-hero h1 {
   margin: 4px 0 6px;
-  font-size: 1.55rem;
+  font-size: calc(1.55rem * var(--font-scale-factor, 1));
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -30,7 +35,7 @@
 
 .platform-eyebrow {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--font-scale-factor, 1));
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted, #6b7280);
@@ -40,7 +45,7 @@
 .platform-muted {
   margin: 4px 0 0;
   color: var(--text-muted, #6b7280);
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-scale-factor, 1));
   line-height: 1.45;
 }
 
@@ -61,7 +66,7 @@
 
 .platform-section-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--font-scale-factor, 1));
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -107,6 +112,9 @@
   gap: 14px;
 }
 
+.platform-card.interactive .platform-tag-row { margin-top: auto; }
+.platform-card.interactive .platform-pill { white-space: nowrap; }
+.platform-card.interactive .platform-card-head { flex-wrap: wrap; gap: 6px; }
 .platform-card-head {
   display: flex;
   justify-content: space-between;
@@ -116,7 +124,7 @@
 
 .platform-card-head h3 {
   margin: 2px 0 0;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--font-scale-factor, 1));
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -124,7 +132,7 @@
 
 .platform-subhead {
   margin: 8px 0 0;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--font-scale-factor, 1));
   color: var(--text-muted, #6b7280);
 }
 
@@ -134,7 +142,7 @@
   gap: 4px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--font-scale-factor, 1));
   font-weight: 600;
   background: rgba(99, 102, 241, 0.12);
   color: var(--text-primary, inherit);
@@ -143,7 +151,7 @@
 .platform-pill.status-connected,
 .platform-pill.status-active {
   background: rgba(16, 185, 129, 0.16);
-  color: #059669;
+  color: var(--success);
 }
 
 .platform-pill.status-error,
@@ -159,7 +167,7 @@
 }
 
 .platform-tag {
-  font-size: 0.74rem;
+  font-size: calc(0.74rem * var(--font-scale-factor, 1));
   padding: 2px 8px;
   border-radius: 6px;
   background: rgba(148, 163, 184, 0.16);
@@ -168,7 +176,7 @@
 
 .platform-tag.accent {
   background: rgba(37, 99, 235, 0.15);
-  color: #2563eb;
+  color: var(--primary);
 }
 
 .platform-btn {
@@ -178,7 +186,7 @@
   gap: 6px;
   padding: 8px 14px;
   border-radius: 10px;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--font-scale-factor, 1));
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
@@ -192,14 +200,14 @@
 }
 
 .platform-btn.primary {
-  background: #2563eb;
+  background: var(--button-primary);
   color: #fff;
 }
 
 .platform-btn.secondary {
-  background: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
-  border-color: rgba(37, 99, 235, 0.22);
+  background: var(--accent-soft);
+  color: var(--primary);
+  border-color: var(--accent-line);
 }
 
 .platform-btn.subtle {
@@ -227,8 +235,10 @@
 
 .platform-form-row input[type="text"],
 .platform-form-grid input[type="text"],
+.platform-page input[type="password"],
 .platform-form-grid input[type="number"],
-.platform-form-grid select,
+.platform-form-row select,
+.platform-field select,
 .platform-session-bar select {
   flex: 1;
   min-width: 160px;
@@ -237,14 +247,14 @@
   border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.14));
   background: var(--surface-input, transparent);
   color: var(--text-primary, inherit);
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--font-scale-factor, 1));
 }
 
 .platform-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--font-scale-factor, 1));
   font-weight: 600;
 }
 
@@ -252,13 +262,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--font-scale-factor, 1));
 }
 
 .platform-banner {
   padding: 10px 14px;
   border-radius: 12px;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--font-scale-factor, 1));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -329,7 +339,7 @@
 }
 
 .event-timeline-item.tone-response {
-  border-left-color: #2563eb;
+  border-left-color: var(--primary);
 }
 
 .event-timeline-item.tone-task {
@@ -340,7 +350,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--font-scale-factor, 1));
 }
 
 .event-type-badge {
@@ -352,14 +362,14 @@
 
 .event-item-body {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--font-scale-factor, 1));
   line-height: 1.4;
 }
 
 .event-item-id,
 .event-meta-time {
   color: var(--text-muted, #6b7280);
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--font-scale-factor, 1));
 }
 
 .task-item,
@@ -384,14 +394,14 @@
 .task-item p,
 .memory-mini-item p {
   margin: 4px 0;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--font-scale-factor, 1));
 }
 
 .task-item small,
 .session-mini-item small {
   display: block;
   color: var(--text-muted, #6b7280);
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--font-scale-factor, 1));
 }
 
 .qa-result-list {
@@ -410,7 +420,7 @@
 .qa-question,
 .qa-answer {
   margin: 0 0 6px;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--font-scale-factor, 1));
   line-height: 1.5;
 }
 
@@ -430,10 +440,64 @@
 }
 
 .metric-box small {
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--font-scale-factor, 1));
   color: var(--text-muted, #6b7280);
 }
 
 .metric-box strong {
-  font-size: 1rem;
+  font-size: calc(1rem * var(--font-scale-factor, 1));
 }
+
+.platform-page .platform-column, .platform-page .platform-card { min-width: 0; overflow-wrap: anywhere; }
+.platform-page .platform-field select { width: 100%; }
+@media (max-width: 620px) {
+  .platform-page { padding: 8px 0 32px; }
+  .platform-page .platform-grid { grid-template-columns: minmax(0,1fr); }
+  .platform-page .platform-form-row { flex-wrap: wrap; }
+  .platform-page .platform-form-row input[type="text"] { min-width: 0; width: 100%; flex-basis: 100%; }
+}
+
+.platform-frame {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 4px 0;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.platform-frame img {
+  width: 112px;
+  height: 76px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  object-fit: contain;
+  background: var(--surface-input);
+}
+.platform-frame:hover img { border-color: currentColor; }
+
+.platform-hero-actions a { text-decoration: none; }
+.platform-page .session-title-editor { min-width: 0; }
+.platform-session-bar strong, .session-mini-item strong { overflow-wrap: anywhere; }
+.app-shell .app-primary-nav { min-width: 0; overflow-x: auto; }
+.app-shell .app-primary-nav a { white-space: nowrap; flex-shrink: 0; }
+
+.platform-page .platform-hero { background:none; padding:0; border:none; margin-bottom:8px }
+.platform-page .platform-hero h1 { font-size:calc(27px * var(--font-scale-factor)); letter-spacing:-.035em }
+.platform-page .platform-btn,.platform-page .scenario {text-decoration:none}
+.platform-page .scenario {color:var(--text); padding:24px; gap:16px}
+.scenario svg,.scenario small {color:var(--primary)}
+.scenario small {margin-top:auto}
+.platform-page .platform-card {min-width:0; overflow-wrap:anywhere}
+.platform-page :is(select,input) {min-width:0;max-width:100%}
+.platform-page .platform-tag-row {flex-wrap:wrap}
+.platform-page .platform-form-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+@media(max-width:760px){.platform-page {padding:8px 0 32px}}
+.platform-field:has(input[type=password]),.platform-checkbox {grid-column:1/-1}
+.platform-field input,.platform-field select {min-height:38px}
+.platform-page .capability-row {flex-direction:column; align-items:flex-start; gap:12px}
+.platform-page .capability-row .platform-tag-row {justify-content:flex-start}
+.platform-page .platform-grid.two-col {align-items:start}
+.platform-page .platform-form-grid .platform-field {min-width:0}
+details.active-memories {display:block; border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:14px 18px; max-width:none; margin:0 0 18px}
+.active-memories summary {cursor:pointer; font-weight:600; color:var(--primary); font-size:calc(14px * var(--font-scale-factor))}
+.active-memories .platform-muted {margin-block:12px}

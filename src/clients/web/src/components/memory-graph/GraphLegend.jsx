@@ -1,5 +1,4 @@
 import { useLanguage } from '../../i18n.jsx'
-import { useEffect, useState } from 'react'
 import { NODE_COLOR_PALETTE } from './nodeColorPalette.js'
 
 const RELATION_ITEMS = [
@@ -12,22 +11,8 @@ const RELATION_ITEMS = [
 
 export default function GraphLegend({ mode }) {
   const { t } = useLanguage()
-  const [open, setOpen] = useState(() => !isMobileGraph())
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return undefined
-    const media = window.matchMedia('(max-width: 859px)')
-    const syncDefault = (event) => setOpen(!event.matches)
-    media.addEventListener?.('change', syncDefault)
-    return () => media.removeEventListener?.('change', syncDefault)
-  }, [])
-
   return (
-    <details
-      className="memory-graph-legend"
-      open={open}
-      onToggle={(event) => setOpen(event.currentTarget.open)}
-    >
+    <details className="memory-graph-legend">
       <summary>{t("Legend")}</summary>
       <div className="memory-graph-legend-content">
         <div className="memory-graph-legend-group" aria-label={t("Node types")}>
@@ -56,10 +41,7 @@ export default function GraphLegend({ mode }) {
 
         <div className="memory-graph-legend-notes">
           {mode === 'episodic' ? (
-            <>
-              <span><i className="memory-graph-line-sample is-before" />{t("Time order")}</span>
-              <span><i className="memory-graph-line-sample is-mention" />{t("Mention")}</span>
-            </>
+            <span><i className="memory-graph-line-sample is-mention" />{t("Mention")}</span>
           ) : (
             <>
               <span><i className="memory-graph-line-sample is-support" />{t("Width = support")}</span>
@@ -79,8 +61,4 @@ function LegendItem({ swatch, label }) {
       {label}
     </span>
   )
-}
-
-function isMobileGraph() {
-  return typeof window !== 'undefined' && window.matchMedia?.('(max-width: 859px)').matches
 }

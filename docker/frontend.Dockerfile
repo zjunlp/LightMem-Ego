@@ -5,7 +5,6 @@ COPY src/clients/web/package.json src/clients/web/package-lock.json ./
 COPY src/clients/web/.npmrc ./
 RUN npm ci
 COPY src/clients/web/ ./
-COPY src/clients/history_demo/ ../history_demo/
 ARG VITE_API_BASE_URL=/api
 ARG VITE_DEMO_API_BASE_URL=
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}

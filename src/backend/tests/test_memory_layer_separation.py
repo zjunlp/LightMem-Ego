@@ -4,12 +4,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_evidence_content import prompt_evidence
-from online_query.memory_fusion import MemoryFusion
-from online_query.memory_plan import RetrievalPlanner
-from online_query.query_engine import LoadedQueryEngine
-from online_query_constraints import parse_query_constraints
-from online_short_term.mst_retriever import MSTRetriever
+from harnesses.em2mem_online.retrieval.evidence_content import prompt_evidence
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.memory_plan import RetrievalPlanner
+from harnesses.em2mem_online.query.query_engine import LoadedQueryEngine
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints
+from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
 from test_event_query_integration_20261025 import fallback_session, _fallback
 
 

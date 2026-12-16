@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useRef } from 'react'
 import { ShieldCheck } from 'lucide-react'
-import { AdminMode } from '../../../history_demo/core.js'
+import { AdminMode } from '../features/video_replay/core.js'
 import { useLanguage } from '../i18n.jsx'
 
 const Context=createContext(null)
@@ -20,7 +20,7 @@ export function AdminModeButton() {
   if(!admin)return null
   const close=()=>{dialog.current.close();setCode('');setError('')}
   return <>
-    <button className="language-toggle" type="button" aria-pressed={admin.unlocked}
+    <button className="language-toggle" type="button" aria-pressed={admin.unlocked} aria-label={t(admin.unlocked?"Exit admin mode":"Admin mode")}
       onClick={()=>admin.unlocked?admin.lock():dialog.current.showModal()}>
       <ShieldCheck size={16}/><span>{t(admin.unlocked?'Exit admin mode':'Admin mode')}</span>
     </button>

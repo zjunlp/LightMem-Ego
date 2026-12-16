@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Tuple
 
 import httpx
 import openai
-from online_llm_config import local_llm_enabled, merge_local_chat_request_kwargs
+from harnesses.em2mem_online.reasoning.llm_config import local_llm_enabled, merge_local_chat_request_kwargs
 from filelock import FileLock
 from openai import OpenAI
 from openai import AzureOpenAI

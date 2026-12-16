@@ -7,7 +7,9 @@ import { BackendFeaturesProvider } from './components/BackendFeatures.jsx'
 import './styles/app.css'
 import './styles/workspace.css'
 import './styles/theme.css'
-import '../../history_demo/main-nav-entry.js'
+import './styles/platform.css'
+import './styles/interior.css'
+import './features/video_replay/main-nav-entry.js'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode><BackendFeaturesProvider><ThemeProvider><AdminModeProvider><MemoryWorkspace /></AdminModeProvider></ThemeProvider></BackendFeaturesProvider></React.StrictMode>

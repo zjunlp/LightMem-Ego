@@ -2,12 +2,12 @@
 from types import SimpleNamespace
 import pytest
 
-from online_query.cache_schema import has_exact_frame_binding
-from online_query.memory_fusion import MemoryFusion
-from online_query.evidence_packer import EvidencePacker
-from online_query.evidence_sufficiency import EvidenceSufficiencyEvaluator
-from online_query.memory_router import MemoryRouter
-from online_query_constraints import parse_query_constraints
+from harnesses.em2mem_online.query.cache_schema import has_exact_frame_binding
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.evidence_sufficiency import EvidenceSufficiencyEvaluator
+from harnesses.em2mem_online.query.memory_router import MemoryRouter
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints
 
 
 def cache(exact=False):

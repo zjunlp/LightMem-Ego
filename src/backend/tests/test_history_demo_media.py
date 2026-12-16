@@ -10,12 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import api_server
+import api.em2mem as api_server
 
 
 @pytest.fixture
 def media_client(tmp_path, monkeypatch):
-    monkeypatch.setattr(api_server, "ONLINE_SESSIONS_DIR", tmp_path)
+    monkeypatch.setattr(api_server.common, "ONLINE_SESSIONS_DIR", tmp_path)
     return TestClient(api_server.app), tmp_path
 
 

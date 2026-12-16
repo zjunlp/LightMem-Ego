@@ -42,7 +42,7 @@ export default function MemoryPanel({
   const [importOpen, setImportOpen] = useState(false)
   const [importFile, setImportFile] = useState(null)
   const [importNotice, setImportNotice] = useState('')
-  const [importInitialTab, setImportInitialTab] = useState('graph')
+  const [dialogInitialTab, setDialogInitialTab] = useState('graph')
   const importInputRef = useRef(null)
   const memoryImport = useMemoryImport({ enabled: canImport })
 
@@ -316,10 +316,10 @@ export default function MemoryPanel({
   }
 
   useEffect(() => {
-    if (!standalone) return
+    if (!standalone || !active) return
     setOpen(true)
     if (!catalogLoadedRef.current && !pageOperationRef.current) goToPage(1, { mode: 'initial' })
-  }, [goToPage, standalone])
+  }, [active, goToPage, standalone])
 
   const refreshCatalog = ({ preserveSelection = false } = {}) => {
     catalogControllerRef.current?.abort()
@@ -373,6 +373,8 @@ export default function MemoryPanel({
   const openSession = (session, opener) => {
     setCatalogNotice('')
     setSelectedSession(session)
+    // Loading details can update component versions. Keep the tab the user opened.
+    setDialogInitialTab(session.componentVersions?.semantic === null ? 'records' : 'graph')
     setSelectedOpener(opener)
   }
 
@@ -393,7 +395,7 @@ export default function MemoryPanel({
       qaAligned: true,
       updatedAt: imported.updatedAt || null
     }, sessionTitles[imported.sessionId])
-    setImportInitialTab(tab)
+    setDialogInitialTab(tab)
     setSelectedSession(session)
     setSelectedOpener(null)
   }, [memoryImport.ready, memoryImport.task, sessionTitles])
@@ -787,7 +789,7 @@ export default function MemoryPanel({
           onPublication={onPublication}
           onSessionTitleUpdated={handleSessionTitleUpdated}
           onSessionUnavailable={handleSessionUnavailable}
-          initialTab={selectedSession.sessionId === memoryImport.task?.sessionId ? importInitialTab : 'graph'}
+          initialTab={dialogInitialTab}
           onClose={() => setSelectedSession(null)}
         />
       )}
@@ -816,6 +818,9 @@ function SessionCard({ session, onOpen }) {
         <VersionItem label={t("Visual")} value={session.componentVersions?.visual} />
       </span>
       <span className="memory-status-row">
+        {session.componentVersions?.semantic === null && (
+          <span className="memory-status-badge is-muted">{t('Semantic graph unavailable')}</span>
+        )}
         {imported && <span className="memory-status-badge is-imported">{t("Imported memory")}</span>}
         <span className={`memory-status-badge ${session.qaAligned ? 'is-ready' : 'is-warning'}`}>
           {session.qaAligned ? t("QA aligned") : t("Legacy M_lt")}

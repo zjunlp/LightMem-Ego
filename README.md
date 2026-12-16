@@ -73,7 +73,7 @@
 ## 📢 News
 
 - **[2026-11]** 🎉🎉🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) has been accepted to **AAAI 2027 Demo**!
-- **[2026-11]** 🖥️ The web workspace adds saved-video replay and uploads, a standalone memory browser, administrator-gated editing, and JSON/TXT memory import and JSON export. Online memory updates refine retrieval, timestamped evidence selection, and versioned publication. See the [frontend guide](src/frontend/README.md) and [backend update notes](src/backend/docs/online_memory_upgrade.md).
+- **[2026-11]** 🖥️ The web workspace adds saved-video replay and uploads, a standalone memory browser, administrator-gated editing, and JSON/TXT memory import and JSON export. Online memory updates refine retrieval, timestamped evidence selection, and versioned publication. See the [frontend guide](src/clients/web/README.md) and [backend update notes](src/backend/docs/online_memory_upgrade.md).
 - **[2026-09]** ✨ Multi-session support, online memory editing, and streaming answers land in the backend and web UI.
 - **[2026-08]** 🎉🎉🎉 [**EM²Mem: Event-Centric Multimodal Memory for Large Language Models**](https://arxiv.org/abs/2609.00551) — the long-term memory engine behind this backend — has been accepted to **EMNLP 2026 Findings**!
 - **[2026-07-13]** 📄 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) is released on arXiv.
@@ -107,17 +107,17 @@ Ask the glasses a question in the middle of your day, and get an answer grounded
 <table align="center">
   <tr>
     <td align="center" width="50%">
-      <img src="./src/ai_glass_app/assets/glass_1_01.png" width="250" alt="Asking a question on Rokid AI Glasses">
+      <img src="./src/clients/glasses/rokid/assets/glass_1_01.png" width="250" alt="Asking a question on Rokid AI Glasses">
       <br><b>Hands-free on Rokid AI Glasses</b><br>Ask by voice or preset question
     </td>
     <td align="center" width="50%">
-      <img src="./src/ai_glass_app/assets/demo_slide7_cropped_for_emnlp_01.png" width="250" alt="Memory-grounded answer over a real-world scene">
+      <img src="./src/clients/glasses/rokid/assets/demo_slide7_cropped_for_emnlp_01.png" width="250" alt="Memory-grounded answer over a real-world scene">
       <br><b>Answers grounded in memory</b><br>Timestamps + visual evidence
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="./src/ai_glass_app/assets/frontend_rokid.png" width="620" alt="Asking typed questions about the same live session from the web">
+      <img src="./src/clients/glasses/rokid/assets/frontend_rokid.png" width="620" alt="Asking typed questions about the same live session from the web">
       <br><b>Same session on the web</b><br>Type questions when speaking isn't convenient
     </td>
   </tr>
@@ -155,8 +155,12 @@ Text memory systems only know what you typed, live assistants only know the curr
 
 ## 🚀 Quick Start
 
+See the [v2 platform guide (中文)](src/backend/docs/platform_v2.md) for the shared session API, EM²Mem Online, StreamHarness, direct model streaming and deployment.
+
+The [memory performance guide (中文)](src/backend/docs/memory_performance.md) covers offline benchmarks, cache limits and extension points.
+
 > [!IMPORTANT]
-> Every path except the hosted demo needs an OpenAI-compatible LLM endpoint (base URL, API key, model names) and [Xfyun](https://www.xfyun.cn/) ASR credentials for speech. The default stack also expects `Qwen3-Embedding-4B` weights under `docker-data/models/`.
+> The default EM²Mem stack uses an OpenAI-compatible LLM endpoint (base URL, API key, model names) and [Xfyun](https://www.xfyun.cn/) ASR credentials for speech. The default stack also expects `Qwen3-Embedding-4B` weights under `docker-data/models/`.
 
 | Path | Setup | What it adds | GPU |
 | :--- | :--- | :--- | :---: |
@@ -238,11 +242,11 @@ adb install -r app-release.apk
 Or build it (JDK + Android SDK):
 
 ```bash
-cd src/ai_glass_app
+cd src/clients/glasses/rokid
 ./gradlew assembleDebug        # Windows: .\gradlew.bat assembleDebug
 ```
 
-Set `API_BASE_URL` in [`LightMemEgoConfig.kt`](src/ai_glass_app/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt) to your own backend — it points at our demo server by default. Details: [`src/ai_glass_app/README.md`](src/ai_glass_app/README.md).
+Set `API_BASE_URL` in [`LightMemEgoConfig.kt`](src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt) to your own backend — it points at our demo server by default. Details: [`src/clients/glasses/rokid/README.md`](src/clients/glasses/rokid/README.md).
 
 ### Building from source
 
@@ -250,18 +254,18 @@ Set `API_BASE_URL` in [`LightMemEgoConfig.kt`](src/ai_glass_app/app/src/main/jav
 <summary><b>Web frontend</b> (Node.js + npm)</summary>
 
 ```bash
-cd src/frontend/online_web
+cd src/clients/web
 npm install
 npm run dev
 ```
 
-Point it at your backend by creating `online_web/.env.local`:
+Point it at your backend by creating `src/clients/web/.env.local`:
 
 ```bash
 VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
-Details: [`src/frontend/README.md`](src/frontend/README.md)
+Details: [`src/clients/web/README.md`](src/clients/web/README.md)
 
 </details>
 
@@ -289,11 +293,15 @@ Details: [`src/backend/README.md`](src/backend/README.md) and [`DEPLOYMENT.md`](
 
 An answer is only as good as the memory behind it, so the web UI ships a memory workspace: the same sessions, opened up — so you can see what was stored, fix what is wrong, and move memory in and out.
 
-The frontend builds three pages together and connects them to the same backend:
+One Web build serves the four modules on Home and two direct links to memory and replay. See the [Harness and deployment guide](src/backend/docs/platform_v2.md).
 
 | Page | Use it to |
 | :--- | :--- |
-| `/` | Capture browser camera/microphone input, follow live memory construction, and ask questions. |
+| `/#/playground` | Ask about a sample, a camera feed or an observation. Choose the Harness and source independently. Settings opens the model and sampling controls. |
+| `/#/memory` | Inspect active Playground sessions and the archived memory catalog. |
+| `/#/scenarios` | Follow four recorded examples or simulate a trip in the cockpit. |
+| `/#/devices` | Find the Rokid client and browser capture instructions. |
+| `/#/collect` | Use EM²Mem live capture, monitor processing and ask questions. |
 | `/history-demo/` | Select a saved video or upload one, replay it, inspect answer evidence, and jump to that session's memories. |
 | `/memories/` | Browse session memories and graphs, edit 30-second event descriptions, roll back an edit, and import or export text memories. |
 
@@ -352,7 +360,7 @@ are preserved before optional detail text; image evidence carries capture times
 and source metadata. Versioned snapshots keep queries on a published memory state
 while an update is being prepared.
 
-See the [frontend guide](src/frontend/README.md) for page workflows and deployment,
+See the [frontend guide](src/clients/web/README.md) for page workflows and deployment,
 the [backend guide](src/backend/README.md) for configuration, and the
 [import/export contract](src/backend/docs/memory_import_export.md) for file formats
 and task states.
@@ -502,8 +510,8 @@ Representative commercial assistants, text-based memory systems, and egocentric 
 
 | Path | What's inside | Docs |
 | :--- | :--- | :--- |
-| [`src/ai_glass_app/`](src/ai_glass_app/) | Android app for Rokid AI Glasses (Kotlin, Jetpack Compose, CameraX) | [README](src/ai_glass_app/README.md) |
-| [`src/frontend/`](src/frontend/) | Web pages for capture, replay/uploads, QA, graphs, memory management, and import/export | [README](src/frontend/README.md) |
+| [`src/clients/glasses/rokid/`](src/clients/glasses/rokid/) | Android app for Rokid AI Glasses (Kotlin, Jetpack Compose, CameraX) | [README](src/clients/glasses/rokid/README.md) |
+| [`src/clients/web/`](src/clients/web/) | Web pages for capture, replay/uploads, QA, graphs, memory management, and import/export | [README](src/clients/web/README.md) |
 | [`src/backend/`](src/backend/) | FastAPI service and workers for ASR, memory construction, retrieval, QA, versioned editing, and import/export | [README](src/backend/README.md) |
 | [`research/em2mem/`](research/em2mem/) | Offline EM²Mem research implementation, preprocessing, and evaluation code | [README](research/em2mem/README.md) |
 | [`compose.yaml`](compose.yaml), [`deploy/`](deploy/) | Docker Compose stack and deployment notes | [DOCKER.md](deploy/DOCKER.md) |

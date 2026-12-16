@@ -4,10 +4,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-import api_server
-from online_preprocess.io_utils import read_json, write_json_atomic
-from online_preprocess.task_queue import ensure_queue_dirs
-from online_query.stream_transport import append_query_stream_event, query_stream_events_path
+import api.em2mem as api_server
+from harnesses.em2mem_online.preprocess.io_utils import read_json, write_json_atomic
+from harnesses.em2mem_online.preprocess.task_queue import ensure_queue_dirs
+from harnesses.em2mem_online.query.stream_transport import append_query_stream_event, query_stream_events_path
 
 
 def _parse_sse(chunks: list[str | bytes]) -> list[tuple[str, dict]]:
@@ -33,13 +33,13 @@ def test_api_stream_relay_uses_queued_worker_task() -> None:
             sessions_root = project_root / "online_sessions"
             sessions_root.mkdir(parents=True)
             dirs = ensure_queue_dirs(project_root)
-            request = api_server.AskRequest(question="测试流式查询", response_mode="stream")
+            request = api_server.schemas.AskRequest(question="测试流式查询", response_mode="stream")
 
             with (
-                patch.object(api_server, "PROJECT_ROOT", project_root),
-                patch.object(api_server, "ONLINE_SESSIONS_DIR", sessions_root),
+                patch.object(api_server.common, "PROJECT_ROOT", project_root),
+                patch.object(api_server.common, "ONLINE_SESSIONS_DIR", sessions_root),
             ):
-                response = await api_server._ask_streaming_response("session1", request)
+                response = await api_server.answering._ask_streaming_response("session1", request)
                 queued = list(dirs["query_queued"].glob("*.json"))
                 assert len(queued) == 1
                 task = read_json(queued[0], default={})

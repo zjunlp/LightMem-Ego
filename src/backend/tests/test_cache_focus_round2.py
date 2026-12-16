@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from online_query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
 
 FIXTURES = Path(__file__).resolve().parent / 'fixtures/evidence'
 

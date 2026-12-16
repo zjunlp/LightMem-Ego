@@ -1,11 +1,11 @@
 """Regression coverage for evidence time units, frame provenance, and event caps."""
 import pytest
 
-from online_query.evidence_packer import EvidencePacker, _normalize_frame_timestamp, _timestamp_from_frame_path
-from online_query.interaction_cache import _normalize_frame_timestamp as cache_timestamp
-from online_query.memory_fusion import MemoryFusion
-from online_query.query_engine import _keyframe_timestamp
-from online_memory_view.normalizer import MemoryNormalizer
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker, _normalize_frame_timestamp, _timestamp_from_frame_path
+from harnesses.em2mem_online.query.interaction_cache import _normalize_frame_timestamp as cache_timestamp
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.query_engine import _keyframe_timestamp
+from harnesses.em2mem_online.memory.view.normalizer import MemoryNormalizer
 
 
 def _event(**overrides):
@@ -119,7 +119,7 @@ def test_preferred_current_images_respect_zero_image_budget():
 def test_query_latency_counts_each_long_term_phase_once(tmp_path, monkeypatch):
     """Run the real query orchestration with offline retrieval and a known phase clock."""
     from types import SimpleNamespace
-    from online_query import query_engine as engine
+    from harnesses.em2mem_online.query import query_engine as engine
     from retrieval_source_helpers import make_memory, EARLY_CUTOFF, UTIL
     import sys
 
@@ -157,10 +157,16 @@ def test_query_latency_counts_each_long_term_phase_once(tmp_path, monkeypatch):
         em2mem_memory=memory, query_args={}, visual_evidence_data=[], semantic_path="",
         latest_ready_memory_version=1,
     )
+    from unittest.mock import Mock
+    generate = Mock(return_value=("Grounded answer", {}))
+    monkeypatch.setattr(engine, "_llm_generate_with_retries", generate)
     result = loaded.query("What happened earlier?", use_current=False, use_short_term=False,
                           use_long_term=True, use_image_evidence=False, retrieval_mode="text_only",
                           use_interaction_cache=False)
     assert result["status"] == "ok"
+    generate.assert_called_once()
+    assert result["raw"]["fallback_used"] is False
+    assert result["raw"]["llm_debug"]["retrieval_mode"] == "text_only"
     assert result["latency"]["long_term_pipeline_ms"] == 123
     assert result["latency"]["long_term_rag_ms"] == 100
     assert result["latency"]["long_term_selector_ms"] == 20
@@ -170,8 +176,8 @@ def test_query_latency_counts_each_long_term_phase_once(tmp_path, monkeypatch):
 @pytest.mark.parametrize("source", ["visual_index", "memory_view"])
 def test_visual_records_do_not_fabricate_capture_time_from_event_start(tmp_path, source):
     import json
-    from online_visual.visual_items import build_visual_items
-    from online_memory_view.repository import _build_visual_items
+    from harnesses.em2mem_online.visual.visual_items import build_visual_items
+    from harnesses.em2mem_online.memory.view.repository import _build_visual_items
     evidence = tmp_path / "evidence.json"
     evidence.write_text(json.dumps([_event(
         start_time=10.0, end_time=40.0,

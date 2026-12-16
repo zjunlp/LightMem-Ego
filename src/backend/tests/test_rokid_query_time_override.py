@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from online_query import query_engine
+from harnesses.em2mem_online.query import query_engine
 
 
 def _write_json(path: Path, data: object) -> None:

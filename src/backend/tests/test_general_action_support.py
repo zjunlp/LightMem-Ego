@@ -3,8 +3,8 @@ import copy
 
 import pytest
 
-from online_evidence_content import observation_match, visual_anchors
-from online_query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.retrieval.evidence_content import observation_match, visual_anchors
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
 
 
 def observation(t, action, obj, description, **extra):
@@ -168,7 +168,7 @@ def test_time_bound_action_records_preserve_repeated_occurrences_without_path_la
     ("He does not smile and carries the astrolabe.", "supported"),
 ])
 def test_action_polarity_tracks_predicate_inflections_and_local_clauses(description, status):
-    from online_evidence_content import action_support
+    from harnesses.em2mem_online.retrieval.evidence_content import action_support
     row = observation(10, "carrying", "astrolabe", description)
     assert action_support("Show person carrying astrolabe", row)["status"] == status
 
@@ -180,7 +180,7 @@ def test_action_polarity_tracks_predicate_inflections_and_local_clauses(descript
     ("他没有微笑但拿着星盘。", "supported"),
 ])
 def test_chinese_action_polarity_remains_local(description, status):
-    from online_evidence_content import action_support
+    from harnesses.em2mem_online.retrieval.evidence_content import action_support
     row = observation(10, "拿着", "星盘", description)
     assert action_support("给我拿着星盘的画面", row)["status"] == status
 
@@ -191,14 +191,14 @@ def test_chinese_action_polarity_remains_local(description, status):
     ("拿着并观察", "他没有观察星盘，但拿着它。"),
 ])
 def test_partial_compound_action_does_not_borrow_other_predicate_negation(action, description):
-    from online_evidence_content import action_support
+    from harnesses.em2mem_online.retrieval.evidence_content import action_support
     obj = "星盘" if "拿" in action else "astrolabe"
     question = "给我拿着星盘的画面" if "拿" in action else "Show person carrying astrolabe"
     assert action_support(question, observation(10, action, obj, description))["status"] == "supported"
 
 
 def test_explicit_polarity_and_certainty_override_description_inference():
-    from online_evidence_content import action_support
+    from harnesses.em2mem_online.retrieval.evidence_content import action_support
     q = "Show person carrying astrolabe"
     row = observation(10, "carrying", "astrolabe", "He did not carry the astrolabe.", polarity="positive", certainty="confirmed")
     assert action_support(q, row)["status"] == "supported"
@@ -209,7 +209,7 @@ def test_explicit_polarity_and_certainty_override_description_inference():
 
 
 def test_state_entity_is_object_and_cannot_hide_explicit_other_actor():
-    from online_evidence_content import actor_binding_fit
+    from harnesses.em2mem_online.retrieval.evidence_content import actor_binding_fit
     row = {"timestamp": 10, "path": "frame_000010.jpg", "entity": "umbrella", "before": "on seat",
            "after": "carrying", "description": "The front-right person carrying umbrella."}
     q = "Show front-left person carrying umbrella"
@@ -225,7 +225,7 @@ def test_unrelated_description_can_be_inspected_without_becoming_action_support(
     out = pack("Show person carrying umbrella", [row], limit=6)
     assert out["selected_image_paths_for_mllm"] == ["frame_000010.jpg"]
     assert out['image_selection_summary']['inspection_fallback_count']==1
-    from online_evidence_content import action_support
+    from harnesses.em2mem_online.retrieval.evidence_content import action_support
     assert action_support('Show person carrying umbrella',row)['status']=='background'
 
 
@@ -256,14 +256,14 @@ def test_mixed_schema_native_action_retains_inspection_ahead_of_topic_mentions(o
 
 
 def test_object_noun_inside_action_phrase_is_not_predicate_proof():
-    from online_evidence_content import action_support
+    from harnesses.em2mem_online.retrieval.evidence_content import action_support
     row = observation(10, "carrying the cup", "cup", "The person carries the cup.")
     support = action_support("Where is the cup?", row)
     assert support["object_match"] is True and support["action_match"] is False
 
 
 def test_cross_language_how_action_remains_an_uncertain_native_candidate():
-    from online_evidence_content import action_support
+    from harnesses.em2mem_online.retrieval.evidence_content import action_support
     row = observation(10, "lifting the cup", "cup", "The person lifts the cup.")
     support = action_support("这个杯子他是怎么拿的？", row)
     assert support["object_match"] is True and support["action_match"] is False
@@ -285,7 +285,7 @@ def test_mixed_schema_action_category_preserves_explicit_window_and_caps():
 
 
 def test_native_actor_words_inside_action_phrase_are_not_predicate_proof():
-    from online_evidence_content import action_support
+    from harnesses.em2mem_online.retrieval.evidence_content import action_support
     row = observation(10, "person polishing the umbrella", "umbrella", "The person polishes the umbrella.")
     assert action_support("Show person carrying umbrella", row)["action_match"] is False
     row = observation(10, "Alice polishing the umbrella", "umbrella", "Alice polishes the umbrella.", actor="Alice")
@@ -295,13 +295,13 @@ def test_native_actor_words_inside_action_phrase_are_not_predicate_proof():
 @pytest.mark.parametrize("question", ["How many cups are visible?", "How much is visible?", "How old is it?",
                                       "How long is it?", "How far is it?", "How often is it visible?", "How fast is it moving?"])
 def test_quantity_and_degree_how_questions_do_not_request_manner(question):
-    from online_evidence_content import query_requests_action
+    from harnesses.em2mem_online.retrieval.evidence_content import query_requests_action
     assert query_requests_action(question) is False
 
 
 @pytest.mark.parametrize("question", ["How does the person carry the cup?", "How is the cup carried?", "这个杯子怎么拿的？"])
 def test_manner_question_grammar_remains_available(question):
-    from online_evidence_content import query_requests_action
+    from harnesses.em2mem_online.retrieval.evidence_content import query_requests_action
     assert query_requests_action(question) is True
 
 

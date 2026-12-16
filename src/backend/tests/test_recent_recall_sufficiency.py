@@ -1,4 +1,4 @@
-from online_query.evidence_sufficiency import EvidenceSufficiencyEvaluator, apply_recent_recall_decision
+from harnesses.em2mem_online.query.evidence_sufficiency import EvidenceSufficiencyEvaluator, apply_recent_recall_decision
 
 
 def _event(**overrides):

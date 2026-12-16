@@ -1,4 +1,7 @@
-from fastapi import FastAPI
+import asyncio
+from contextlib import suppress
+from fastapi import FastAPI, Depends
+from services.visitor_sessions import VisitorSessions
 
 from .devices import build_devices_router
 from .events import build_events_router
@@ -23,3 +26,21 @@ def register_platform_routers(app: FastAPI) -> None:
     app.include_router(build_memories_router())
     app.include_router(build_tasks_router())
     app.include_router(build_events_router())
+
+    if app.state.platform.settings.playground.enabled:
+        # Separate URL namespace so disabling this feature fails closed at the proxy.
+        visitors = VisitorSessions(app.state.platform)
+        for router in (build_sessions_router(visitors), build_streams_router(visitor=True),
+                       build_interactions_router(), build_memories_router(),
+                       build_tasks_router(), build_events_router()):
+            app.include_router(router, prefix="/play", dependencies=[Depends(visitors.authorize)])
+
+        @app.on_event("startup")
+        async def start_expiry():
+            app.state.expiry = asyncio.create_task(visitors.expire_idle())
+
+        @app.on_event("shutdown")
+        async def stop_expiry():
+            app.state.expiry.cancel()
+            with suppress(asyncio.CancelledError):
+                await app.state.expiry

@@ -32,9 +32,10 @@ from PIL import Image
 from tqdm.asyncio import tqdm as tqdm_asyncio
 
 from .utils import dynamic_retry_decorator
-from online_llm_config import (
+from harnesses.em2mem_online.reasoning.llm_config import (
     local_cache_namespace,
     local_llm_enabled,
+    reasoning_options,
     merge_local_chat_request_kwargs,
 )
 
@@ -122,32 +123,6 @@ def _debug_duration_ms(start: float) -> int:
     return int(round(max(0.0, time.perf_counter() - start) * 1000))
 
 
-ALLOWED_REASONING_EFFORTS = {"none", "minimal", "low", "medium", "high", "xhigh"}
-
-
-def _normalize_reasoning_effort(value: Any) -> str:
-    effort = str(value or "none").strip().lower()
-    if effort not in ALLOWED_REASONING_EFFORTS:
-        logger.warning("Unsupported reasoning_effort=%r; using none", value)
-        return "none"
-    return effort
-
-
-def _reasoning_effort_kwargs(local_enabled: Optional[bool] = None) -> Dict[str, Any]:
-    if local_enabled is None:
-        local_enabled = local_llm_enabled()
-    if local_enabled:
-        return {}
-    if _env_bool("EM2MEM_OPENAI_DISABLE_REASONING", True):
-        return {"reasoning_effort": "none"}
-    effort = (
-        os.getenv("EM2MEM_CHAT_REASONING_EFFORT")
-        or os.getenv("EM2MEM_OPENAI_REASONING_EFFORT")
-        or "none"
-    )
-    return {"reasoning_effort": _normalize_reasoning_effort(effort)}
-
-
 def _looks_like_unsupported_reasoning(exc: Exception) -> bool:
     text = repr(exc).lower()
     has_reasoning_field = "reasoning_effort" in text or "reasoning" in text
@@ -174,6 +149,8 @@ def class_str(cls):
 def cache_response(func):
     @functools.wraps(func)
     def wrapper(self, *args, **kwargs):
+        if getattr(self, "session_scoped", False):
+            return func(self, *args, **kwargs)
         # get prompt/messages from args
         if args:
             prompt = args[0]
@@ -250,6 +227,8 @@ def cache_response(func):
 def async_cache_response(func):
     @functools.wraps(func)
     async def wrapper(self, *args, **kwargs):
+        if getattr(self, "session_scoped", False):
+            return await func(self, *args, **kwargs)
         # get prompt/messages from args
         if args:
             prompt = args[0]
@@ -346,6 +325,7 @@ class OpenAIModel:
         base_url: Optional[str] = None,
         local_mode: Optional[bool] = None,
         cache_dir: Optional[str] = None,
+        session_scoped: bool = False,
         **kwargs: Any,
     ) -> None:
         """
@@ -371,7 +351,10 @@ class OpenAIModel:
         if fps is not None and nframes is not None:
             raise ValueError("Cannot provide both 'fps' and 'nframes'. Please choose one for video sampling.")
             
-        if model_name not in MODEL_DICT:
+        # A platform session has already validated this model against its registry.
+        # Do not map its ID to a legacy alias or share responses between endpoints.
+        self.session_scoped = session_scoped
+        if not session_scoped and model_name not in MODEL_DICT:
             raise ValueError(f"Unsupported model: {model_name}. Available: {list(MODEL_DICT.keys())}")
 
         # Initialize API key
@@ -402,7 +385,7 @@ class OpenAIModel:
             raise OpenAIModelError("Failed to initialize OpenAI client") from e
 
         # Set instance attributes
-        self.model_name = MODEL_DICT[model_name]
+        self.model_name = model_name if session_scoped else MODEL_DICT[model_name]
         self.max_retries = max(1, max_retries)
         self.max_size = max_size
         self.max_size_video = max_size_video
@@ -423,7 +406,7 @@ class OpenAIModel:
 
     def _request_kwargs(self, kwargs: Dict[str, Any]) -> Dict[str, Any]:
         return merge_local_chat_request_kwargs(
-            {**self.kwargs, **_reasoning_effort_kwargs(self.local_mode), **kwargs},
+            {**self.kwargs, **reasoning_options(self.model_name, self.local_mode), **kwargs},
             enabled=self.local_mode,
         )
 
@@ -1368,7 +1351,8 @@ class OpenAIModel:
             delta = getattr(first, "delta", None)
             if delta is not None:
                 content = getattr(delta, "content", None)
-                text = self._flatten_content(content)
+                # Spaces and newlines can be standalone tokens in an SDK delta.
+                text = content if isinstance(content, str) else self._flatten_content(content)
                 if text:
                     return text
                 text = getattr(delta, "text", None)
@@ -1442,7 +1426,7 @@ class OpenAIModel:
                 text = self._extract_stream_delta_text(chunk)
                 if not text:
                     continue
-                if first_token_at is None:
+                if first_token_at is None and text.strip():
                     first_token_at = _debug_utc_now_iso()
                     first_token_ms = _debug_duration_ms(request_start)
                 chunks.append(text)

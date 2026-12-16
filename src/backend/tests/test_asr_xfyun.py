@@ -9,8 +9,8 @@ from pathlib import Path
 import requests
 import pytest
 
-from online_streaming import stream_asr_processor
-from online_preprocess.asr_xfyun import (
+from harnesses.em2mem_online.streaming import stream_asr_processor
+from harnesses.em2mem_online.preprocess.asr_xfyun import (
     OST_HOST,
     TASK_CREATE_URI,
     TASK_QUERY_URI,

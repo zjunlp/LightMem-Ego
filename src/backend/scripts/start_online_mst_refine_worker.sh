@@ -34,4 +34,4 @@ echo "[start_online_mst_refine_worker] EM2MEM_MST_REFINE_BACKEND=${EM2MEM_MST_RE
 echo "[start_online_mst_refine_worker] EM2MEM_MST_REFINE_MODEL=${EM2MEM_MST_REFINE_MODEL:-${EM2MEM_VLM_MODEL:-${OPENAI_MODEL:-}}}"
 echo "[start_online_mst_refine_worker] EM2MEM_REFINE_MAX_CONCURRENCY=${EM2MEM_REFINE_MAX_CONCURRENCY}"
 
-exec python online_mst_refine_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.mst_refine_worker "$@"

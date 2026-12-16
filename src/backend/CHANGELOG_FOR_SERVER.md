@@ -11,13 +11,13 @@ flows, then adds an offline script that exports a session-level `eval.json`.
 - `src/em2mem/llm/openai_gpt.py`
   - Records API request start, first token for streaming, response finish, duration, request path, model, attempt, and errors in `last_debug.api_timing`.
 
-- `online_query/query_engine.py`
+- `harnesses/em2mem_online/query/query_engine.py`
   - Adds `eval_trace` with query/retrieval/prompt/generation timestamps.
   - Adds eval metadata to final selected evidence: `eval_rank`, `eval_score`, `eval_score_source`, `eval_evidence_type`.
   - Stores LLM API timing under `result.eval_trace.llm_api`.
 
-- `api_server.py`
-  - Makes synchronous `/ask` also write a complete query task JSON to `online_tasks/query_done` or `online_tasks/query_failed`.
+- `api/em2mem/__init__.py`
+  - Makes synchronous `/ask` also write a complete query task JSON to `runtime/online_tasks/query_done` or `runtime/online_tasks/query_failed`.
   - Adds that generated task id to `qa_history.jsonl`.
 
 - `scripts/ask_session_wait.py`
@@ -26,7 +26,7 @@ flows, then adds an offline script that exports a session-level `eval.json`.
 
 - `scripts/build_session_eval.py`
   - New offline exporter.
-  - Writes `online_sessions/{session_id}/eval.json` by default.
+  - Writes `runtime/online_sessions/{session_id}/eval.json` by default.
 
 ## How To Apply
 
@@ -41,15 +41,15 @@ If the server working tree has local edits, review conflicts manually before app
 ## Verification
 
 ```bash
-python -m py_compile api_server.py online_query/query_engine.py src/em2mem/llm/openai_gpt.py scripts/ask_session_wait.py scripts/build_session_eval.py
+python -m py_compile api/em2mem/__init__.py harnesses/em2mem_online/query/query_engine.py src/em2mem/llm/openai_gpt.py scripts/ask_session_wait.py scripts/build_session_eval.py
 python scripts/build_session_eval.py --session-id <SESSION_ID> --pretty
 ```
 
 Then inspect:
 
-- `online_tasks/query_done/<task_id>.json` contains `result.eval_trace`.
+- `runtime/online_tasks/query_done/<task_id>.json` contains `result.eval_trace`.
 - `result.raw.llm_debug` contains `api_timing` when the OpenAI wrapper is used.
-- `online_sessions/<SESSION_ID>/eval.json` contains `questions`, `memory_tasks`, `latency_tables`, and metric placeholders.
+- `runtime/online_sessions/<SESSION_ID>/eval.json` contains `questions`, `memory_tasks`, `latency_tables`, and metric placeholders.
 
 ## Known Historical Limitations
 

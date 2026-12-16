@@ -1,4 +1,4 @@
-from online_evidence_coverage import (
+from harnesses.em2mem_online.retrieval.evidence_coverage import (
     observation_detail_features,
     order_frame_candidates_by_complementarity,
 )

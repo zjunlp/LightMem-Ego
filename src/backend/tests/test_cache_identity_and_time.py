@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_query.cache_schema import has_entity_binding, has_valid_binding, resolved_search_question
-from online_query.coreference_resolver import CoreferenceResolver
-from online_query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.query.cache_schema import has_entity_binding, has_valid_binding, resolved_search_question
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
 
 
 def previous_turn(**overrides):
@@ -98,8 +98,8 @@ def test_same_scene_reference_still_inherits_the_event_time(question):
 
 
 def test_entity_only_context_keeps_question_router_and_mst_scores_time_neutral():
-    from online_query.query_router import QueryRouter
-    from online_short_term.mst_retriever import MSTRetriever
+    from harnesses.em2mem_online.query.query_router import QueryRouter
+    from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
     question = "他什么时候拿过杯子？"
     context = resolve(question)
     state = dict(current_ready=True, short_term_ready=True, long_term_ready=True)

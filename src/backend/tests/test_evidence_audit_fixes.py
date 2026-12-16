@@ -5,9 +5,9 @@ import copy
 
 import pytest
 
-from online_query.evidence_packer import EvidencePacker
-from online_query.memory_fusion import MemoryFusion
-from online_query.memory_plan import RetrievalPlanner
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.memory_plan import RetrievalPlanner
 
 
 def touch(root, *paths):
@@ -87,7 +87,7 @@ def test_zero_cache_budget_is_respected(monkeypatch, kind):
 
 @pytest.mark.parametrize('short_term_enabled', [True, False])
 def test_post_answer_supplement_is_never_generation_evidence(tmp_path, monkeypatch, short_term_enabled):
-    from online_query import query_engine as engine
+    from harnesses.em2mem_online.query import stream_answer as engine
     event = {'event_id': 'unseen', 'start_time': 100., 'end_time': 110.,
              'event_caption_refined': 'Never sent to the model', 'keyframes': []}
     class Store:

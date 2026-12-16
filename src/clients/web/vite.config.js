@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
+  // Replay uses the standalone Node test runner and Playwright.
+  test: { exclude: ['**/node_modules/**', '**/dist/**', 'src/features/video_replay/tests/**'] },
   plugins: [react()],
   build: {
     target: 'es2022',
@@ -13,6 +15,8 @@ export default defineConfig({
         history: fileURLToPath(new URL('./history-demo/index.html', import.meta.url))
       },
       output: {
+        // Keep React and the CommonJS helpers out of the lazy graph chunk.
+        onlyExplicitManualChunks: true,
         manualChunks(id) {
           if (/node_modules\/(cytoscape-cose-bilkent|cose-base|layout-base)\//.test(id)) return 'memory-graph-layout'
           if (/node_modules\/(cytoscape|react-cytoscapejs)\//.test(id)) return 'memory-graph-core'
@@ -23,7 +27,6 @@ export default defineConfig({
   },
   server: {
     host: '0.0.0.0',
-    fs: { allow: [fileURLToPath(new URL('../', import.meta.url))] },
     proxy: { '/api': { target: process.env.LIGHTMEM_BACKEND_URL || 'http://127.0.0.1:8000', changeOrigin: true, rewrite: path => path.replace(/^\/api/, '') } }
   }
 })

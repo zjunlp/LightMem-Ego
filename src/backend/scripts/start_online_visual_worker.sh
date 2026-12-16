@@ -67,4 +67,4 @@ except Exception as exc:
 PY
 fi
 
-exec python online_visual_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.visual_worker "$@"

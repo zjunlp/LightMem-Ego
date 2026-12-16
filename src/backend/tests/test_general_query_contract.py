@@ -4,12 +4,12 @@ from types import SimpleNamespace
 
 import pytest
 
-import online_query_constraints as constraints
-from online_query.coreference_resolver import CoreferenceResolver
-from online_query.memory_router import MemoryRouter
-from online_query.query_router import QueryRouter
-from online_query.evidence_packer import EvidencePacker
-from online_query import query_engine as engine
+import harnesses.em2mem_online.reasoning.query_constraints as constraints
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query.memory_router import MemoryRouter
+from harnesses.em2mem_online.query.query_router import QueryRouter
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query import query_engine as engine
 from test_event_query_integration_20261025 import fallback_session, _fallback
 from test_query_reference_round2 import current_session
 
@@ -147,8 +147,8 @@ def test_st_only_resolver_uses_the_same_observed_cutoff_as_scope(fallback_sessio
 
 @pytest.mark.parametrize("provided,expected", [({}, {"early", "late"}), ({"time_range": [10, 20]}, {"late"})])
 def test_real_short_term_search_keeps_supplied_scope(tmp_path, provided, expected):
-    from online_short_term.mst_store import MSTStore
-    from online_short_term.mst_retriever import MSTRetriever
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+    from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
     store = MSTStore(tmp_path / "science")
     store.save_events([{"event_id": name, "start_time": stamp, "end_time": stamp + 1,
                         "event_caption_refined": "A person studies an astrolabe.", "status": "refined"}

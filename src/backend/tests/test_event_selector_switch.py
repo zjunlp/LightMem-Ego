@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from online_query import query_engine  # Sets up the project's src import path.
+from harnesses.em2mem_online.query import query_engine  # Sets up the project's src import path.
 from em2mem.memory.EM2Memory import EM2Memory
 
 

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-import online_query_constraints as module
+import harnesses.em2mem_online.reasoning.query_constraints as module
 
 
 @pytest.mark.parametrize('question', [

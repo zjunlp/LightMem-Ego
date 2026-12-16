@@ -3,6 +3,7 @@ FROM python:3.11-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    LIGHTMEM_MEDIA_ROOT=/app/backend/online_sessions \
     PYTHONPATH=/app/backend
 
 RUN apt-get update \

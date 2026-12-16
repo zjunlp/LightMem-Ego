@@ -9,17 +9,17 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from online_current.mcur_store import MCurStore
-from online_evidence_content import supplemental_requirement_support
-from online_memory_incremental.snapshot_manager import SnapshotManager, pin_query_snapshot
-from online_preprocess.io_utils import write_json_atomic
-from online_query.evidence_packer import EvidencePacker, image_evidence_label
-from online_query.interaction_cache import InteractionCache
-from online_query.memory_fusion import MemoryFusion
-from online_query.query_cache import SessionEngineCache
-from online_query.query_engine import LoadedQueryEngine, _load_memory_config
-from online_query_constraints import parse_query_constraints
-from online_short_term.micro_event_refiner import MicroEventRefiner
+from harnesses.em2mem_online.memory.current.mcur_store import MCurStore
+from harnesses.em2mem_online.retrieval.evidence_content import supplemental_requirement_support
+from harnesses.em2mem_online.memory.incremental.snapshot_manager import SnapshotManager, pin_query_snapshot
+from harnesses.em2mem_online.preprocess.io_utils import write_json_atomic
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker, image_evidence_label
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.query_cache import SessionEngineCache
+from harnesses.em2mem_online.query.query_engine import LoadedQueryEngine, _load_memory_config
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints
+from harnesses.em2mem_online.memory.short_term.micro_event_refiner import MicroEventRefiner
 
 
 @pytest.fixture(autouse=True)
@@ -147,7 +147,7 @@ def test_pinning_accepts_edit_layout_but_never_falls_back_from_missing_snapshot(
 
 
 def test_same_visual_version_publications_are_immutable_and_remain_independently_queryable(tmp_path):
-    from online_visual_embedding_builder import _write_visual_checkpoint
+    from harnesses.em2mem_online.visual.visual_embedding_builder import _write_visual_checkpoint
     session = tmp_path / "s"
     visual = session / "em2mem/embeddings"
     visual.mkdir(parents=True)
@@ -227,7 +227,7 @@ def test_active_query_engine_survives_retirement_until_last_lease(tmp_path, monk
 
 
 def test_query_failure_releases_retired_engine_lease(tmp_path, monkeypatch):
-    from online_query import query_engine as module
+    from harnesses.em2mem_online.query import query_engine as module
     write_json_atomic(tmp_path / "s/em2mem/memory_config.json", {"status": "memory_ready", "latest_ready_memory_version": 1})
     cache = SessionEngineCache()
     monkeypatch.setattr(cache, "_close_engine", lambda engine: engine.close())

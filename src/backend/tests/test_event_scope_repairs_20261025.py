@@ -1,9 +1,9 @@
 """Scope regressions: temporal words must not erase either comparison side."""
 import pytest
-from online_query_constraints import parse_query_constraints
-from online_query.memory_router import MemoryRouter
-from online_query.query_router import QueryRouter
-from online_query_constraints import constraint_windows
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints
+from harnesses.em2mem_online.query.memory_router import MemoryRouter
+from harnesses.em2mem_online.query.query_router import QueryRouter
+from harnesses.em2mem_online.reasoning.query_constraints import constraint_windows
 
 
 @pytest.mark.parametrize('question,current,history', [

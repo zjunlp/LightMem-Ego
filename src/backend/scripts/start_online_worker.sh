@@ -21,4 +21,4 @@ source "$ROOT_DIR/scripts/llm_profile.sh"
 # shellcheck disable=SC1091
 source "$ROOT_DIR/scripts/env_ffmpeg.sh"
 
-exec python online_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.worker "$@"

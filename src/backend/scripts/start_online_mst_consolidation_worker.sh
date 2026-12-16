@@ -22,4 +22,4 @@ if [[ -d .venv ]]; then
   source .venv/bin/activate
 fi
 
-exec python online_mst_consolidation_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.mst_consolidation_worker "$@"

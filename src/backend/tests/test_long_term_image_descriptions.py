@@ -1,15 +1,15 @@
 """Historical image selection remains usable after its ST source expires."""
 from copy import deepcopy
 
-from online_evidence_content import image_observation_records, prompt_evidence
-from online_memory.evidence_to_em2mem import evidence_doc_to_caption_item
-from online_memory.frame_captions import inherit_frame_captions, short_term_frame_captions
-from online_query.evidence_packer import EvidencePacker, image_evidence_label
-from online_query.evidence_schema import evidence_frames
-from online_query.memory_fusion import MemoryFusion
-from online_short_term.episodic_window_builder import MSTEpisodicWindowBuilder
-from online_short_term.mst_store import MSTStore
-from online_short_term.mst_to_episodic import _evidence_doc_from_episode
+from harnesses.em2mem_online.retrieval.evidence_content import image_observation_records, prompt_evidence
+from harnesses.em2mem_online.memory.long_term.evidence_to_em2mem import evidence_doc_to_caption_item
+from harnesses.em2mem_online.memory.long_term.frame_captions import inherit_frame_captions, short_term_frame_captions
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker, image_evidence_label
+from harnesses.em2mem_online.query.evidence_schema import evidence_frames
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.memory.short_term.episodic_window_builder import MSTEpisodicWindowBuilder
+from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+from harnesses.em2mem_online.memory.short_term.mst_to_episodic import _evidence_doc_from_episode
 from test_memory_editor_connection import memory_session
 
 
@@ -107,7 +107,7 @@ def test_duplicate_lt_views_do_not_spend_unique_event_budget():
 
 def test_frame_repair_publishes_labels_without_rewriting_memory_text(memory_session):
     import json
-    from online_memory.visual_summary_repair import active_records, publish_repair
+    from harnesses.em2mem_online.memory.long_term.visual_summary_repair import active_records, publish_repair
     root, sid, layout = memory_session
     _, records = active_records(root / sid)
     source = micro("saved", [5], ["A red bag is held with both hands."])
@@ -122,7 +122,7 @@ def test_frame_repair_publishes_labels_without_rewriting_memory_text(memory_sess
     assert updated[0]["text"] == records[0]["text"]
     assert updated[0].get("visual_summary") == records[0].get("visual_summary")
     assert updated[0]["keyframe_captions"][0]["caption"] == source["visual_observations"][0]["description"]
-    from online_memory_incremental.snapshot_manager import pin_query_snapshot
+    from harnesses.em2mem_online.memory.incremental.snapshot_manager import pin_query_snapshot
     pinned = pin_query_snapshot(root / sid, config)
     target = root / sid / pinned["caption_root"]
     assert {name: (target / name).read_bytes() for name in parents} == parents

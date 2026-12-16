@@ -6,9 +6,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from online_memory_incremental import hipporag_cache as cache
-from online_memory_incremental import incremental_store as store
-from online_memory_incremental.graph_delta import generate_graph_delta
+from harnesses.em2mem_online.memory.incremental import hipporag_cache as cache
+from harnesses.em2mem_online.memory.incremental import incremental_store as store
+from harnesses.em2mem_online.memory.incremental.graph_delta import generate_graph_delta
 
 
 def write(path, value):
@@ -153,7 +153,7 @@ def test_new_version_cannot_mask_an_older_unrepaired_episode(app):
 
 
 def test_multilingual_entities_keep_distinct_graph_nodes():
-    from online_memory.evidence_to_em2mem import _build_graph_payload
+    from harnesses.em2mem_online.memory.long_term.evidence_to_em2mem import _build_graph_payload
     triples = [['乘员', '拿着', '手机'], ['乘员', '佩戴', '墨镜'],
                ['cup-a', 'near', 'cup a'], ['x' * 81 + 'a', 'near', 'x' * 81 + 'b']]
     graph = _build_graph_payload([{'doc_id': 'A', 'text': 'test'}], {'A': triples}, '30sec')

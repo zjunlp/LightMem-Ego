@@ -3,11 +3,11 @@ from copy import deepcopy
 
 import pytest
 
-from online_evidence_content import comparison_observation_matches, prompt_evidence
-from online_query.evidence_packer import EvidencePacker
-from online_query.evidence_validation import validate_evidence
-from online_query.memory_fusion import MemoryFusion
-from online_query_constraints import parse_query_constraints, prompt_query_constraints
+from harnesses.em2mem_online.retrieval.evidence_content import comparison_observation_matches, prompt_evidence
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.evidence_validation import validate_evidence
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints, prompt_query_constraints
 from test_packer_inspection_coverage import event, sent_times
 
 
@@ -126,7 +126,7 @@ def test_comparison_supplement_recalls_a_negative_end_state():
 
 
 def test_comparison_supplement_survives_merge_source_budget_and_final_fusion():
-    from online_query.query_engine import _merge_supplemental_events, LoadedQueryEngine
+    from harnesses.em2mem_online.query.query_engine import _merge_supplemental_events, LoadedQueryEngine
     before = event("before", [10], ["The person wears sunglasses and holds an umbrella."])
     after = event("after", [80], ["The person no longer wears sunglasses."])
     question = "Compare simultaneously wearing sunglasses and holding an umbrella with later"

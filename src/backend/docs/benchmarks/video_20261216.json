@@ -1,0 +1,716 @@
+{
+  "video": "EM2Mem_LightMem-Ego_公众号.mp4",
+  "sha256": "7aee6b07fb94fbaf9cefcbf27936f8552e505b436ec2d73740f56b083f8b2809",
+  "duration": 31.12,
+  "sampled_frames": 63,
+  "fps": 2,
+  "events": 7,
+  "keyframes": 40,
+  "closed_seconds": 30,
+  "model": "gpt-4.1-mini",
+  "asr": "gpt-4o-transcribe",
+  "embedding": "text-embedding-3-small",
+  "provider": "DMXAPI",
+  "builds": {
+    "baseline": {
+      "seconds": {
+        "replay": 5.0415,
+        "refine": 147.0985,
+        "episodes": 123.7118,
+        "long": 80.6929
+      },
+      "total_seconds": 356.5447,
+      "semantic_count": 17,
+      "per_event_seconds_in_completion_order": {
+        "transcribe": [
+          2.1869,
+          3.1053,
+          3.4935,
+          2.7134,
+          2.7831,
+          2.8304,
+          1.6649
+        ],
+        "caption": [
+          15.9587,
+          21.1231,
+          19.6467,
+          18.979,
+          42.469,
+          137.347,
+          119.0848
+        ]
+      }
+    },
+    "rebuild": {
+      "seconds": {
+        "replay": 5.4456,
+        "refine": 51.6593,
+        "episodes": 33.5056,
+        "long": 18.8401
+      },
+      "total_seconds": 109.4506,
+      "semantic_count": 16,
+      "per_event_seconds_in_completion_order": {
+        "transcribe": [
+          3.0356,
+          3.5952,
+          3.6931,
+          1.1284,
+          3.2506,
+          1.4678,
+          2.0531
+        ],
+        "caption": [
+          12.6707,
+          16.0794,
+          18.832,
+          15.3327,
+          21.6814,
+          33.1474,
+          9.9856
+        ]
+      }
+    }
+  },
+  "qa": {
+    "baseline": {
+      "snapshot": "baseline",
+      "responses": {
+        "embeddings 200": 10,
+        "chat/completions 400": 5,
+        "chat/completions 200": 5
+      },
+      "seconds": 72.6669,
+      "warm_median": 12.34035,
+      "rows": [
+        {
+          "question": "视频开头展示的项目叫什么名字？",
+          "seconds": 20.6735,
+          "status": "ok",
+          "answer": "视频开头展示的项目名字叫“LightMem-Ego: Your AI Memory for Everyday Life”。这一信息来自视频0秒的标题幻灯片，幻灯片上清晰显示了该项目名称、作者、所属机构及联系邮箱。",
+          "latency": {
+            "cache_hit": false,
+            "engine_load_ms": 9893,
+            "long_term_retrieval_ms": 1202,
+            "generation_ms": 9504,
+            "image_blocks_count": 1
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "第一个演示中，用户想找到什么物品？",
+          "seconds": 9.6142,
+          "status": "ok",
+          "answer": "第一个演示中，用户想找到的是USB驱动器。\n\n具体证据包括：\n- 用户在LightMem-Ego界面中查询USB驱动器的位置（时间跨度约3秒到9秒）；\n- AI系统回答USB驱动器就在Abbie的米色笔记本里；\n- 用户将这个笔记本放入浅灰色的笔记本电脑保护套中，并打开笔记本，露出里面的USB驱动器。\n\n因此，明确可以确认第一个演示中用户想找到的物品是USB驱动器。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1167,
+            "generation_ms": 7771,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "视频里的U盘放在了什么东西里面？",
+          "seconds": 13.3901,
+          "status": "ok",
+          "answer": "根据视频证据，USB盘放在了一本浅米色的笔记本内。具体细节如下：\n\n- 用户通过LightMem-Ego界面询问USB盘的位置，AI回应说USB盘在Abbie的浅米色笔记本里面（mst_evd_000000_000030，时间段约3-9秒）。\n- 视频中有手将该笔记本放入一个浅灰色的笔记本电脑套中，放在银色笔记本电脑旁边（时间约14-15秒）。\n- 笔记本随后被打开，里面露出USB盘（金属质感）（同一时间段前后）。\n- 因此，USB盘明确是放在浅米色笔记本里，而笔记本又被放在浅灰色的笔记本电脑保护套里。\n\n总结：\n\n视频中USB盘是放在Abbie的浅米色笔记本里面，笔记本本身又被放入一个浅灰色的笔记本电脑套内。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1157,
+            "generation_ms": 11583,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "用户找回物品后，演示切换到了什么场所？",
+          "seconds": 11.2906,
+          "status": "ok",
+          "answer": "用户找回物品（USB盘）后，演示切换到了实验室场所。具体表现为：\n\n- 用户通过LightMem-Ego界面查询USB盘位置，确定其在Abbie的米色笔记本内（时间节点大约0-9秒内）。\n- 接着，手将笔记本放入浅灰色笔记本电脑保护套中并打开笔记本，确认USB盘位置（大约14-17秒）。\n- 之后，镜头切换到穿着实验室服装的人站在实验台边，观察Base1锥形瓶内溶液颜色从蓝色逐渐变为黄色的实验过程（大约17秒至28秒）。\n- 实验台上有黑色实验台面、各种实验玻璃器具和药瓶，显然是实验室环境。\n\n综上，用户找回USB盘后，演示切换到了“实验室”场所。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1178,
+            "generation_ms": 9456,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "实验后半段提到了哪两种颜色，顺序如何？",
+          "seconds": 17.4242,
+          "status": "ok",
+          "answer": "根据视频后半段的直接证据，实验中提到的两种颜色是蓝色和黄色，顺序是先是蓝色，接近实验结束时变成黄色。\n\n具体依据包括：\n- 视频中观察到Base1锥形瓶的液体颜色从蓝色逐渐变为黄色（时间点17.0秒至23.52秒）；\n- 屏幕字幕明确说明“Base1在实验后半段先保持蓝色，接近结束时变成黄色”；\n- 图像中23.52秒时液体已经变为黄色。\n\n因此，实验后半段提到的颜色顺序为蓝色→黄色。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1209,
+            "generation_ms": 15570,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        }
+      ]
+    },
+    "batched": {
+      "snapshot": "baseline",
+      "responses": {
+        "embeddings 200": 7,
+        "chat/completions 200": 5
+      },
+      "seconds": 63.3783,
+      "warm_median": 10.8285,
+      "rows": [
+        {
+          "question": "视频开头展示的项目叫什么名字？",
+          "seconds": 18.857,
+          "status": "ok",
+          "answer": "视频开头展示的项目名字是“LightMem-Ego: Your AI Memory for Everyday Life”。该信息见于视频0秒时的标题幻灯片，上面显示了项目名称、作者、所属机构等内容。",
+          "latency": {
+            "cache_hit": false,
+            "engine_load_ms": 11985,
+            "long_term_retrieval_ms": 970,
+            "generation_ms": 5798,
+            "image_blocks_count": 1
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "第一个演示中，用户想找到什么物品？",
+          "seconds": 9.1467,
+          "status": "ok",
+          "answer": "第一个演示中，用户想找到的物品是USB驱动器。证据显示，用户通过LightMem-Ego界面查询USB驱动器的位置，AI回复说USB驱动器在Abbie的米色笔记本内（时间段约在视频开始3秒到9秒之间）。随后，画面中有手将该米色笔记本放入浅灰色笔记本电脑套旁，打开笔记本露出里面的USB驱动器（约14秒到17秒）。因此，用户想找到的物品明确是那个USB驱动器。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1770,
+            "generation_ms": 6683,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "视频里的U盘放在了什么东西里面？",
+          "seconds": 6.7831,
+          "status": "ok",
+          "answer": "视频中，U盘最开始被放在Abbie的米色笔记本里面（AI系统回答用户查询时确认的）。随后，这本米色笔记本被一只手放进了一个浅灰色的笔记本电脑保护套里，保护套位于旁边的银色笔记本电脑旁边。之后，这本笔记本被打开，里面可以看到U盘。\n\n总结两个 distinct 状态阶段：\n1. U盘在Abbie的米色笔记本里面（最初状态，时间约在视频前半段）。\n2. 笔记本（含U盘）被放入浅灰色的笔记本电脑保护套内（时间大约在14秒到15秒之间）。\n\n因此，U盘是在米色笔记本内，且当时连同笔记本一起被放入了浅灰色的笔记本电脑保护套中。（mst_evd_000000_000030，时间段约14-17秒）",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1278,
+            "generation_ms": 4776,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "用户找回物品后，演示切换到了什么场所？",
+          "seconds": 12.5103,
+          "status": "ok",
+          "answer": "用户找回物品（USB驱动器）后，演示切换到了实验室场所。在该场所中，有一位穿着实验服、戴着蓝色手套和眼镜的人员，站在有黑色实验台、各种实验玻璃器皿和药品瓶的实验台旁，观察Base1锥形瓶中的液体颜色逐渐从蓝色变为黄色。这说明切换场所是一个科学实验室环境（证据时间段17.0秒至28.0秒，特别如23.52秒和28.0秒的画面所示）。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1096,
+            "generation_ms": 10720,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "实验后半段提到了哪两种颜色，顺序如何？",
+          "seconds": 15.7639,
+          "status": "ok",
+          "answer": "根据视频后半段的直接证据，在实验后半段，Base1执行瓶中的液体颜色先是保持蓝色，接近实验结束时变成黄色。具体顺序为：先是蓝色，后变为黄色。\n\n这一信息由字幕和实验场景中观察到的液体颜色变化明确显示，时间点包含17秒到23.52秒的蓝色逐渐变成黄色，以及23.52秒之后实验溶液为黄色。\n\n总结：实验后半段提到了两种颜色，顺序是“蓝色”先出现，后变为“黄色”。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1535,
+            "generation_ms": 13525,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        }
+      ]
+    },
+    "parallel": {
+      "snapshot": "baseline",
+      "responses": {
+        "embeddings 200": 7,
+        "chat/completions 200": 5
+      },
+      "seconds": 74.7842,
+      "warm_median": 14.73235,
+      "rows": [
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "视频开头展示的项目叫什么名字？",
+          "seconds": 13.6245,
+          "status": "ok",
+          "answer": "视频开头展示的项目名字是“LightMem-Ego: Your AI Memory for Everyday Life”。这一信息来源于视频开头的标题幻灯片，上面清晰显示了该项目名称（时间点0.0秒）。",
+          "latency": {
+            "cache_hit": false,
+            "engine_load_ms": 7491,
+            "long_term_retrieval_ms": 902,
+            "generation_ms": 5130,
+            "image_blocks_count": 1
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "第一个演示中，用户想找到什么物品？",
+          "seconds": 22.5073,
+          "status": "ok",
+          "answer": "第一个演示中，用户想找到的物品是USB驱动器。根据视频证据：\n\n- 用户通过LightMem-Ego界面查询USB驱动器的位置（事实ID：fact_delta_v000001_mst_evd_000000_000030_002，时间约3.0-9.0秒）。\n- AI回应USB驱动器在Abbie的米色笔记本里面（事实ID：fact_delta_v000001_mst_evd_000000_000030_003）。\n- 随后有手动作将该米色笔记本放入浅灰色的笔记本套中（约14.0-15.0秒），并打开笔记本显示里面的USB驱动器（约15.0-17.0秒）。\n\n因此，第一个演示中用户想找到的物品明确是USB驱动器，并且确认其被存放在Abbie的米色笔记本内。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1147,
+            "generation_ms": 20607,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "视频里的U盘放在了什么东西里面？",
+          "seconds": 19.6841,
+          "status": "ok",
+          "answer": "视频中U盘放在了一个浅米色的笔记本里。具体细节是：\n\n- 用户在LightMem-Ego界面提问U盘的位置，AI系统回应说U盘在Abbie的浅米色笔记本内（时间段约3秒至9秒）。\n- 有一只手将该笔记本放入一个浅灰色的笔记本电脑保护套中，保护套放在一台银色笔记本电脑旁边（时间约14秒至15秒）。\n- 随后同一只手将笔记本打开，里面露出金属质感的U盘。\n\n因此，视频里U盘是在浅米色笔记本里面的，笔记本又放在浅灰色的笔记本电脑保护套里。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1176,
+            "generation_ms": 17810,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "用户找回物品后，演示切换到了什么场所？",
+          "seconds": 8.9245,
+          "status": "ok",
+          "answer": "根据视频证据，用户找回物品（USB驱动器）后，演示切换到了实验室场景。具体流程如下：\n\n1. 用户在LightMem-Ego界面查询USB驱动器位置，AI回复说驱动器在Abbie的米色笔记本里。随后有一只手把笔记本放进浅灰色笔记本套里，并打开笔记本，露出USB驱动器（时间约14秒至17秒）。\n\n2. 紧接着画面切换到一位穿实验服、戴蓝色手套和眼镜的实验人员，站在黑色实验台旁边，观察名为Base1的锥形瓶中的液体从蓝色逐渐变成黄色（时间约17秒至28秒）。此时环境为实验室内，周围有各种实验玻璃器皿和化学瓶。\n\n3. 最后显示了LightMem-Ego的标志和网址信息的演示幻灯片。\n\n综上，用户找回USB驱动器后，演示切换到了“实验室”场所，即有实验台和试剂瓶的实验环境（时间点约从17秒起）。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1113,
+            "generation_ms": 7343,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "实验后半段提到了哪两种颜色，顺序如何？",
+          "seconds": 9.7806,
+          "status": "ok",
+          "answer": "根据视频中从17秒到28秒的实验画面和字幕说明，实验后半段提到了两种颜色，顺序是：\n\n先是蓝色（blue），然后接近结束时变成黄色（yellow）。\n\n这一顺序在字幕和画面中都有明确展示：Base1的锥形瓶液体颜色由蓝色逐渐变为黄色（时间段约17秒至23.52秒，23.52秒画面显示黄色），字幕也说明“Base1在实验后半段先保持蓝色，接近结束时变成黄色”。\n\n总结：实验后半段提到的两种颜色依次是蓝色后黄色。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1252,
+            "generation_ms": 7935,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        }
+      ]
+    },
+    "final": {
+      "snapshot": "baseline",
+      "responses": {
+        "embeddings 200": 7,
+        "chat/completions 200": 5
+      },
+      "seconds": 60.0521,
+      "warm_median": 11.7949,
+      "rows": [
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "视频开头展示的项目叫什么名字？",
+          "seconds": 10.926,
+          "status": "ok",
+          "answer": "视频开头展示的项目名字是“LightMem-Ego: Your AI Memory for Everyday Life”。",
+          "latency": {
+            "cache_hit": false,
+            "engine_load_ms": 6530,
+            "long_term_retrieval_ms": 2515,
+            "generation_ms": 1789,
+            "image_blocks_count": 1
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "第一个演示中，用户想找到什么物品？",
+          "seconds": 17.5291,
+          "status": "ok",
+          "answer": "第一个演示中，用户想找到的物品是USB盘。用户通过LightMem-Ego界面查询USB盘的位置，AI系统回应USB盘在Abbie的米色笔记本里面（时间范围0.0秒至9.0秒）；随后用户将该米色笔记本放入浅灰色笔记本电脑保护套旁（14.0秒至15.0秒），并打开笔记本再次确认USB盘的位置（15.0秒至17.0秒）。因此，用户寻找的物品明确是USB盘。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1001,
+            "generation_ms": 15804,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "视频里的U盘放在了什么东西里面？",
+          "seconds": 7.8282,
+          "status": "ok",
+          "answer": "视频中，U盘放在Abbie的米色笔记本里面；之后这个笔记本被放进了一个浅灰色的笔记本电脑保护套里，保护套靠在一台银色笔记本电脑旁边（时间范围约14秒至17秒）。因此，U盘在视频中的状态是，“U盘放进了米色笔记本里，米色笔记本又放进了浅灰色的笔记本电脑保护套里”。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1182,
+            "generation_ms": 5990,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "用户找回物品后，演示切换到了什么场所？",
+          "seconds": 10.6673,
+          "status": "ok",
+          "answer": "用户找回物品（USB驱动器）后，演示切换到了实验室场所，画面中出现了穿着实验服的人站在实验台旁边观察实验中的Base1锥形瓶，其液体颜色从蓝色逐渐变为黄色，伴有实验相关的字幕说明，场景为典型的实验室环境。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 2667,
+            "generation_ms": 7350,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "generation_status": "multimodal_success",
+          "fallback": false,
+          "question": "实验后半段提到了哪两种颜色，顺序如何？",
+          "seconds": 12.9225,
+          "status": "ok",
+          "answer": "实验后半段提到了两种颜色，顺序是先蓝色，接近结束时变成黄色。具体来说，Base1锥形瓶中的液体在实验后半段最初保持蓝色，随后逐渐变为黄色（根据字幕和观察到的颜色变化，时间范围约为17秒到28秒内，图像时间点23.52秒时液体是黄色）。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1141,
+            "generation_ms": 11124,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        }
+      ]
+    },
+    "rebuild": {
+      "snapshot": "rebuild",
+      "responses": {
+        "chat/completions 200": 5,
+        "embeddings 200": 7
+      },
+      "seconds": 52.0,
+      "warm_median": 9.0252,
+      "rows": [
+        {
+          "question": "视频开头展示的项目叫什么名字？",
+          "seconds": 16.5794,
+          "status": "ok",
+          "answer": "视频开头展示的项目名称是“LightMem-Ego”。这一信息来自视频开头的笔记本电脑屏幕上显示的一个在线视频记忆接口，之后出现的演示幻灯片上有“LightMem-Ego”的标志和相关网址（GitHub 和官网链接）。具体时间为视频开始时（0秒）至30秒内，界面清晰显示该项目名称。",
+          "latency": {
+            "cache_hit": false,
+            "engine_load_ms": 10887,
+            "long_term_retrieval_ms": 1011,
+            "generation_ms": 4578,
+            "image_blocks_count": 1
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "第一个演示中，用户想找到什么物品？",
+          "seconds": 9.2395,
+          "status": "ok",
+          "answer": "第一个演示中，用户想找到的是USB闪存盘。具体证据如下：\n\n- 用户在视频开始时询问USB闪存盘的位置（0秒开始，至6秒期间）。\n- AI回答说USB闪存盘放在一个米色的笔记本里面，而这个笔记本被放置在一个浅灰色的笔记本电脑套里，靠近笔记本电脑（6秒至9秒期间）。\n- 随后镜头显示有人用手将笔记本放入笔记本电脑套（12秒至15秒）。\n- 之后手打开米色笔记本，露出里面的金属USB闪存盘（15秒至17秒）。\n- 这说明用户的寻找目标就是USB闪存盘。\n\n综上，第一个演示用户想找到的物品是“USB闪存盘”，它被放在米色笔记本里，米色笔记本又放在浅灰色笔记本电脑套内。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1257,
+            "generation_ms": 7245,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "视频里的U盘放在了什么东西里面？",
+          "seconds": 8.8109,
+          "status": "ok",
+          "answer": "视频中显示的U盘放在了米色笔记本里面，具体情况如下：\n\n1. 最开始，通过视频中的聊天界面，AI确认U盘被放进了一个米色笔记本里。（0.0秒至9.0秒的证据）\n\n2. 接着，有手将这个米色笔记本放进一个浅灰色的笔记本保护套中，保护套就在笔记本电脑旁边。（约12.0秒至15.0秒）\n\n3. 后来，手打开了米色笔记本，显露出右页里有一个金属质感的U盘。（约15.0秒至17.0秒）\n\n综上，视频中U盘是放在米色笔记本内的，该笔记本又被放置在浅灰色的笔记本保护套中。这是视频里观察到的两个明显存放环境状态。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1183,
+            "generation_ms": 6919,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "用户找回物品后，演示切换到了什么场所？",
+          "seconds": 12.187,
+          "status": "ok",
+          "answer": "根据提供的证据内容，用户找回物品（即金属USB驱动器）后，视频演示切换到了实验室场所。\n\n具体过程如下：\n- 视频开始时显示笔记本电脑屏幕，界面中用户询问USB驱动器的位置，AI确认USB驱动器放在米色笔记本内，笔记本放入浅灰色笔记本套旁边（0秒到17秒之间有多个镜头），并展示打开笔记本取出USB驱动器；\n- 之后画面切换到实验室，展示穿戴实验服和蓝色手套的人员观察实验台上的三只锥形烧瓶，液体颜色由蓝变黄（17秒之后的画面）；\n- 还有科学家站在实验台旁观察反应溶液颜色变化。\n\n因此，用户找回物品后，演示切换到了实验室场所。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 2613,
+            "generation_ms": 8852,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        },
+        {
+          "question": "实验后半段提到了哪两种颜色，顺序如何？",
+          "seconds": 5.1742,
+          "status": "ok",
+          "answer": "根据视频后半段的直接证据，实验中提到的两种颜色是“蓝色”和“黄色”，顺序是先是蓝色，接近实验结束时变成了黄色。这一点从液体所在的Base-1锥形瓶的颜色变化清楚可见：最初液体是蓝色，后来变黄色（证据时间范围约17秒到23.5秒）。此外，实验结束时反应溶液的颜色也经历了同样的蓝色到黄色的变化（大约27秒左右）。\n\n总结：\n实验后半段先是“蓝色”，后变为“黄色”。",
+          "latency": {
+            "cache_hit": true,
+            "engine_load_ms": 0,
+            "long_term_retrieval_ms": 1333,
+            "generation_ms": 3121,
+            "image_blocks_count": 3
+          },
+          "sources": [
+            "M_lt"
+          ],
+          "ids": [
+            "mst_evd_000000_000030"
+          ]
+        }
+      ]
+    }
+  },
+  "fact_summary_microbenchmark": {
+    "entries": 10000,
+    "ids": [
+      "999",
+      "1999",
+      "2999",
+      "3999",
+      "4999",
+      "5999",
+      "6999",
+      "7999",
+      "8999",
+      "9999"
+    ],
+    "iterations_per_run": 10,
+    "baseline_ms": [
+      2.97335,
+      2.97382,
+      2.96975,
+      2.97551,
+      2.97327,
+      1.99774,
+      1.92358,
+      1.89913,
+      1.81069,
+      2.21639,
+      2.02683,
+      1.97259,
+      2.18065,
+      1.92435,
+      2.03154,
+      2.02729,
+      2.00417,
+      1.89435,
+      2.03329,
+      1.93775,
+      1.90971,
+      1.96483,
+      1.87924,
+      1.93525,
+      1.85747,
+      1.87484,
+      1.96692,
+      2.18828,
+      2.00961,
+      2.05515,
+      2.13644
+    ],
+    "optimized_ms": [
+      0.7082,
+      0.70244,
+      0.70524,
+      0.70584,
+      0.44889,
+      0.42441,
+      0.42732,
+      0.45974,
+      0.51557,
+      0.48894,
+      0.47978,
+      0.47712,
+      0.51423,
+      0.43073,
+      0.45245,
+      0.42434,
+      0.47885,
+      0.47939,
+      0.52422,
+      0.54493,
+      0.45314,
+      0.42136,
+      0.48981,
+      0.5861,
+      0.478,
+      0.45415,
+      0.48074,
+      0.48042,
+      0.54496,
+      0.53779,
+      0.44162
+    ]
+  },
+  "rebuild_http_total": {
+    "audio/transcriptions 200": 7,
+    "chat/completions 200": 19,
+    "embeddings 200": 7
+  }
+}

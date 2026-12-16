@@ -1,0 +1,64 @@
+{
+  "snapshot_sha256": "f5e62c732c3d1f48eb52a6d1164a2ba3217b49f1a6ca3a8d8aedf9fca541bd28",
+  "check": {
+    "summary": {
+      "wall": 12.7564,
+      "first": 12.5259,
+      "median": 12.5259,
+      "images": 3,
+      "evidence_tokens": 166,
+      "long_term_retrieval_ms": 1534,
+      "evidence_pack_ms": 28,
+      "generation_ms": 7662
+    },
+    "answers": [
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "seconds": 12.5259,
+        "tokens": 166,
+        "frames": [
+          55.5,
+          53.0,
+          56.0
+        ],
+        "answer": "第55秒左右的户外道路场景中，有一人正从远处跑向画面前方，随后此人失去平衡并摔倒在路边（53秒、55.5秒、56秒画面均显示此动作）。\n\n第95秒左右的体育场内没有可视画面证据，因此无法确定该时间点的具体动作。",
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "generation_status": "multimodal_success",
+        "sources": [
+          "M_lt"
+        ],
+        "fallback": false,
+        "latency": {
+          "engine_load_ms": 3251,
+          "cache_hit": false,
+          "long_term_retrieval_ms": 1534,
+          "evidence_pack_ms": 28,
+          "generation_ms": 7662,
+          "comparison_embedding_ms": 0,
+          "candidate_count": 2,
+          "retained_count": 2
+        },
+        "covered": true,
+        "covered_first_two": true
+      }
+    ],
+    "http": [
+      {
+        "stage": "qa",
+        "endpoint": "embeddings",
+        "status": 200,
+        "seconds": 1.1094,
+        "vectors": 1
+      },
+      {
+        "stage": "qa",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.5677
+      }
+    ]
+  }
+}

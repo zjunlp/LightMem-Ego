@@ -92,7 +92,7 @@ memory and indexes are ready; they do not become camera sessions.
 Video responses support HTTP byte ranges and a media-version parameter. Saved
 video questions use generated session memory independently of playback position;
 live queries continue to respect their input cutoff. See the
-[frontend workflow](../frontend/README.md) for replay, upload,
+[frontend workflow](../clients/web/README.md) for replay, upload,
 memory navigation, and editing.
 
 ## 📂 Memory Import & Export
@@ -194,16 +194,16 @@ Query Worker -> Answer + Evidence
 
 | Worker | Role |
 | :--- | :--- |
-| `online_worker.py` | Preprocessing and ASR. |
-| `online_stream_worker.py` | Chunk fallback stream processing. |
-| `online_live_ingest_worker.py` | Live media ingest pull for RTMP/WHIP sources. |
-| `online_asr_worker.py` | Standalone ASR tasks. |
-| `online_evidence_worker.py` | Evidence construction. |
-| `online_memory_worker.py` | Long-term memory build and update. |
-| `online_mst_refine_worker.py` | Short-term micro-event refinement. |
-| `online_mst_consolidation_worker.py` | Micro-event consolidation into `M_lt`. |
-| `online_visual_worker.py` | Visual embedding and indexing. |
-| `online_query_worker.py` | Asynchronous query execution. |
+| `harnesses/em2mem_online/workers/worker.py` | Preprocessing and ASR. |
+| `harnesses/em2mem_online/workers/stream_worker.py` | Chunk fallback stream processing. |
+| `harnesses/em2mem_online/workers/live_ingest_worker.py` | Live media ingest pull for RTMP/WHIP sources. |
+| `harnesses/em2mem_online/workers/asr_worker.py` | Standalone ASR tasks. |
+| `harnesses/em2mem_online/workers/evidence_worker.py` | Evidence construction. |
+| `harnesses/em2mem_online/workers/memory_worker.py` | Long-term memory build and update. |
+| `harnesses/em2mem_online/workers/mst_refine_worker.py` | Short-term micro-event refinement. |
+| `harnesses/em2mem_online/workers/mst_consolidation_worker.py` | Micro-event consolidation into `M_lt`. |
+| `harnesses/em2mem_online/workers/visual_worker.py` | Visual embedding and indexing. |
+| `harnesses/em2mem_online/workers/query_worker.py` | Asynchronous query execution. |
 
 ## 📊 Results
 
@@ -472,7 +472,7 @@ The full request/response contract lives in [`docs/online_stream_api_contract.md
 
 - **HTTP frame/audio stream** — push frames and audio chunks to `/frame` and `/audio_chunk`.
 - **Chunk fallback** — upload video chunks to `/stream/{session_id}/chunk`; the stream worker schedules processing and ASR tasks.
-- **Live media ingest** — create RTMP/WHIP sources, then run `online_live_ingest_worker.py` to pull frames and audio into the same ingest adapter.
+- **Live media ingest** — create RTMP/WHIP sources, then run `harnesses/em2mem_online/workers/live_ingest_worker.py` to pull frames and audio into the same ingest adapter.
 - **Rokid Glass adapter** — start `/stream/start` with `input_mode=rokid_frame_audio`, then upload JPEG/WebP frames and WAV/PCM audio chunks. The backend never calls the Rokid SDK; it reuses `ingest_frame`, `ingest_audio_chunk`, `M_cur`, `M_st`, rolling ASR, and the existing query path. Timestamps follow `relative_ts_ms = SystemClock.elapsedRealtime() - streamStartElapsedMs`.
 
 ## 🧵 Scripts
@@ -525,16 +525,13 @@ pytest -q
 
 ## 📁 Layout
 
-- `api_server.py` — FastAPI entry point and public HTTP API.
-- `online_current/` — `M_cur` current memory.
-- `online_short_term/` — `M_st` micro-events and refinement.
-- `online_streaming/` — partial transcripts and ASR backfill.
-- `online_pipeline/` — realtime ingest, live sources, backpressure, runtime state.
-- `online_preprocess/` — video segmentation, keyframe sampling, ASR, evidence creation.
-- `online_memory/`, `online_memory_incremental/` — EM²Mem layout, incremental updates, HippoRAG cache handling.
-- `online_query/` — query planning, routing, retrieval, evidence packing, answer generation.
-- `online_visual/` — visual index and VLM2Vec runtime integration.
-- `online_memory_edit/`, `online_memory_view/` — memory editing and inspection APIs.
+- `main.py` and `bootstrap.py` assemble the FastAPI application and the [platform](docs/platform_v2.md).
+- `api/` handles HTTP, SSE and WebSocket endpoints. `api/em2mem/` preserves the original Web and Rokid protocol.
+- `services/` manages sessions, interactions and memory access. `services/em2mem/` handles the original ingestion and question flows.
+- `contracts/`, `registries/`, `ingress/` and `storage/` define shared types, discover extensions, validate input and persist data.
+- `harnesses/em2mem_online/` contains preprocessing, streaming, memory, visual retrieval, query reasoning and workers.
+- `harnesses/streamharness/` adapts the installed StreamHarness package. `harnesses/streamharness_auto/` adds optional simulated cockpit replay. `harnesses/api_stream/` houses native live API adapters, including Gemini Live.
+- `runtime/online_sessions/` and `runtime/online_tasks/` contain media and queues by default. Set `LIGHTMEM_MEDIA_ROOT` for the API and all workers to use an existing sessions directory. The queue directory is its sibling.
 - `src/em2mem/` — runtime memory, LLM, and embedding components used by the server.
 - `src/HippoRAG/` — vendored runtime subset used by long-term retrieval.
 - `scripts/`, `deploy/srs/srs.conf` — worker/server helpers and a minimal SRS config.
@@ -544,7 +541,7 @@ pytest -q
 > [!WARNING]
 > Never commit `.env`. This release ships no secrets, environment files, certificates, tokens, model weights, or server-specific paths — supply credentials through environment variables or a deployment secret manager.
 
-Runtime sessions, task queues, logs, generated indexes, FAISS files, uploads, and media outputs are written to Git-ignored directories such as `online_sessions/`, `online_tasks/`, `runtime/`, and `logs/`, and are excluded from this release.
+Runtime sessions, task queues, logs, generated indexes, FAISS files, uploads, and media outputs are written to Git-ignored directories such as `runtime/` and `logs/`, and are excluded from this release.
 
 ## ⚠️ Limitations
 

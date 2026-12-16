@@ -1,9 +1,9 @@
 import { useLanguage } from '../../i18n.jsx'
-import { RotateCcw, Search } from 'lucide-react'
+import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
 import { formatTimelineSeconds } from '../../utils/memoryGraphUtils.js'
 
-export default function GraphToolbar({ filters, relationOptions, timeDomain, onChange, onReset }) {
-  const { t } = useLanguage()
+export default function GraphToolbar({ advanced, onToggle, filters, relationOptions, timeDomain, onChange, onReset }) {
+  const { t, language } = useLanguage()
   const start = Number.isFinite(filters.startSeconds) ? filters.startSeconds : timeDomain.start
   const end = Number.isFinite(filters.endSeconds) ? filters.endSeconds : timeDomain.end
   const rangeDisabled = timeDomain.end <= timeDomain.start
@@ -23,6 +23,11 @@ export default function GraphToolbar({ filters, relationOptions, timeDomain, onC
         </span>
       </label>
 
+      <button type="button" className="graph-filter-switch" aria-expanded={advanced} onClick={onToggle}>
+        <SlidersHorizontal size={16}/>{language==='zh'?'筛选条件':'Filters'}
+        {(filters.relations.length>0 || filters.startSeconds!==null || filters.endSeconds!==null ||
+          filters.episodicMinConfidence!==0 || filters.semanticMinConfidence!==.6 || filters.semanticMinSupportCount!==1) && <i/>}
+      </button>
       <div className="memory-graph-range-control">
         <span>{t("Time range")}</span>
         <div className="memory-graph-range-labels">
@@ -108,7 +113,7 @@ export default function GraphToolbar({ filters, relationOptions, timeDomain, onC
         />
       </label>
 
-      <button className="icon-button secondary memory-graph-reset" type="button" onClick={onReset}>
+      <button className="icon-button secondary memory-graph-reset" aria-label={t("Reset")} type="button" onClick={onReset}>
         <RotateCcw size={14} />
         <span>{t("Reset")}</span>
       </button>

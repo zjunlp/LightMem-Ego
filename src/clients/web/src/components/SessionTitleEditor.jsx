@@ -10,6 +10,7 @@ export default function SessionTitleEditor({
   sessionId,
   title,
   onUpdated,
+  platform = false,
   className = ''
 }) {
   const { t } = useLanguage()
@@ -109,7 +110,7 @@ export default function SessionTitleEditor({
     setLoadingTitle(true)
     setError('')
     try {
-      const snapshot = await request((signal) => getSessionTitle({ sessionId: targetSessionId, signal }))
+      const snapshot = await request((signal) => getSessionTitle({ sessionId: targetSessionId, signal, platform }))
       if (!isCurrent(generation, targetSessionId)) return null
       applySnapshot(snapshot)
       if (!preserveDraft) setDraft(snapshot.title)
@@ -124,7 +125,7 @@ export default function SessionTitleEditor({
         setLoadingTitle(false)
       }
     }
-  }, [applySnapshot, isCurrent, request, sessionId, t])
+  }, [applySnapshot, isCurrent, request, sessionId, t, platform])
 
   const openEditor = async () => {
     if (!sessionId || busy) return
@@ -181,6 +182,7 @@ export default function SessionTitleEditor({
         sessionId: targetSessionId,
         title: nextTitle,
         expectedRevision: baseline.titleRevision,
+        platform,
         signal
       }))
       if (!isCurrent(generation, targetSessionId)) return
@@ -222,7 +224,7 @@ export default function SessionTitleEditor({
 
   const disabled = busy || clock < retryAt
 
-  if (features && !features.titleEditing) return null
+  if (!platform && features && !features.titleEditing) return null
   return (
     <div className={`session-title-editor ${className}`.trim()}>
       {!editing && (

@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 
-from online_short_term.stream_chunk_manager import StreamChunkManager
+from harnesses.em2mem_online.memory.short_term.stream_chunk_manager import StreamChunkManager
 
 
 def test_init_stream_reopens_terminal_stream_state(tmp_path: Path) -> None:

@@ -22,4 +22,4 @@ fi
 # shellcheck disable=SC1091
 source "$ROOT_DIR/scripts/env_ffmpeg.sh"
 
-exec python online_asr_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.asr_worker "$@"

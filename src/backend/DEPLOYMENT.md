@@ -9,13 +9,13 @@ lightmem_ego-online-server-release/
   .venv/             general API, query, memory, visual, and live ingest runtime
   .venv_whisperx/    ASR/preprocess runtime with WhisperX and CUDA packages
   .env               local secrets and deployment configuration
-  online_sessions/   generated runtime sessions, ignored by git
-  online_tasks/      generated task queues, ignored by git
+  runtime/online_sessions/   generated runtime sessions, ignored by git
+  runtime/online_tasks/      generated task queues, ignored by git
   logs/              worker logs, ignored by git
   models/            optional local model cache, ignored by git
 ```
 
-Use `.venv` for most services. Use `.venv_whisperx` for `online_worker.py`, because WhisperX, PyTorch, CUDA, and audio alignment packages often need a separate dependency set. `scripts/start_online_worker.sh` automatically activates `.venv_whisperx` when it exists.
+Use `.venv` for most services. Use `.venv_whisperx` for `harnesses/em2mem_online/workers/worker.py`, because WhisperX, PyTorch, CUDA, and audio alignment packages often need a separate dependency set. `scripts/start_online_worker.sh` automatically activates `.venv_whisperx` when it exists.
 
 ## System Requirements
 
@@ -68,7 +68,7 @@ python -m pip install -e ".[gpu]"
 
 ## Create `.venv_whisperx`
 
-The `.venv_whisperx` environment runs `online_worker.py`, including video preprocessing, chunk ASR, realtime audio ASR, WhisperX, partial transcript storage, and transcript backfill.
+The `.venv_whisperx` environment runs `harnesses/em2mem_online/workers/worker.py`, including video preprocessing, chunk ASR, realtime audio ASR, WhisperX, partial transcript storage, and transcript backfill.
 
 ```bash
 python3.10 -m venv .venv_whisperx
@@ -307,15 +307,15 @@ python scripts/audit_live_audio_asr_windows.py --session-id <session_id> --json
 Monitor the pipeline:
 
 ```bash
-python monitor_online_pipeline.py --watch
+python -m scripts.monitor_online_pipeline --watch
 ```
 
 ## Generated Data
 
 The following are generated at runtime and intentionally excluded from the release zip:
 
-- `online_sessions/`
-- `online_tasks/`
+- `runtime/online_sessions/`
+- `runtime/online_tasks/`
 - `runtime/`
 - `logs/`
 - model weights and Hugging Face caches

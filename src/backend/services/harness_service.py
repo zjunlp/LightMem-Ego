@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from typing import Any
 
 from contracts.harness import Harness
@@ -34,7 +35,7 @@ class HarnessService:
         except asyncio.CancelledError:
             pass
         except Exception:
-            pass
+            logging.getLogger(__name__).exception("Event pump failed for %s", session_id)
 
     def get(self, session_id: str) -> Harness | None:
         return self._instances.get(session_id)
@@ -47,10 +48,9 @@ class HarnessService:
                 await harness.stop()
             finally:
                 if pump is not None:
-                    pump.cancel()
                     try:
-                        await pump
-                    except (asyncio.CancelledError, Exception):
-                        pass
+                        await asyncio.wait_for(pump, 1)
+                    except (asyncio.CancelledError, asyncio.TimeoutError):
+                        pump.cancel()
         elif pump is not None:
             pump.cancel()

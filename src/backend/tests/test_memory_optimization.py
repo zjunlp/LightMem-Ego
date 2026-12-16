@@ -4,13 +4,13 @@ from __future__ import annotations
 import json
 import pytest
 
-from online_evidence_content import prompt_evidence, action_window
-from online_query.evidence_packer import EvidencePacker
-from online_query.memory_fusion import MemoryFusion
-from online_query.memory_plan import RetrievalPlanner
-from online_query.memory_router import MemoryRouter
-from online_query.query_engine import _apply_image_fallback_to_route
-from online_short_term.mst_retriever import _bm25_terms
+from harnesses.em2mem_online.retrieval.evidence_content import prompt_evidence, action_window
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.memory_plan import RetrievalPlanner
+from harnesses.em2mem_online.query.memory_router import MemoryRouter
+from harnesses.em2mem_online.query.query_engine import _apply_image_fallback_to_route
+from harnesses.em2mem_online.memory.short_term.mst_retriever import _bm25_terms
 
 
 def event(name, score, retrieval, times, **extra):
@@ -115,7 +115,7 @@ def test_action_time_schema_supports_refiner_output():
 
 def test_brief_local_change_can_pass_the_periodic_sampler(tmp_path, monkeypatch):
     from PIL import Image, ImageDraw
-    from online_pipeline.frame_stream import FrameStreamStore, sha256_path
+    from harnesses.em2mem_online.streaming.pipeline.frame_stream import FrameStreamStore, sha256_path
     store = FrameStreamStore(tmp_path / "session")
     store.initialize(stream_id="local_change", target_fps=1.)
     def register(index, timestamp, changed=False):
@@ -146,8 +146,8 @@ def test_same_image_and_close_time_do_not_hide_a_different_observation(tmp_path)
 
 @pytest.mark.parametrize("trace_location", ["top", "debug"])
 def test_followup_uses_answer_cited_sent_frames_and_distinguishes_later(tmp_path, trace_location):
-    from online_query.interaction_cache import InteractionCache
-    from online_query.coreference_resolver import CoreferenceResolver
+    from harnesses.em2mem_online.query.interaction_cache import InteractionCache
+    from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
     cache = InteractionCache("test", tmp_path)
     result = {"answer": "26秒 frame_000026.jpg 手机贴耳，35秒 frame_000035.jpg 仍保持。", "timestamps": [{"start": 0., "end": 90.}], "raw": {"image_paths_used": ["frame_000026.jpg", "frame_000035.jpg", "frame_000084.jpg"]}, "evidence_frames": [{"path": f"frame_{time:06d}.jpg", "timestamp": float(time)} for time in [26, 35, 43, 84]]}
     if trace_location == "debug":
@@ -225,7 +225,7 @@ def test_temporal_reasoning_retains_current_context_along_with_historical_anchor
 
 
 def test_short_summary_budget_retains_earliest_and_latest_state():
-    from online_short_term.mst_retriever import MSTRetriever
+    from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
     events=[{"event_id":f"e{i}","start_time":i*10.,"end_time":(i+1)*10.,"event_caption_refined":"some visible action","confidence":.9 if i%3==0 else .1} for i in range(18)]
     selected=MSTRetriever(None)._timeline_summary(events,top_k=3)
     assert len(selected)==3

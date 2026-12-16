@@ -1,5 +1,5 @@
-from online_query.query_router import QueryRouter
-from online_query.memory_plan import RetrievalPlanner
+from harnesses.em2mem_online.query.query_router import QueryRouter
+from harnesses.em2mem_online.query.memory_plan import RetrievalPlanner
 
 
 def test_router_auto_keeps_image_evidence_for_summary_and_temporal_queries() -> None:

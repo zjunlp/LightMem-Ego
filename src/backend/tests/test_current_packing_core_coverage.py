@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from online_query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
 
 
 def current_input(tmp_path, end=110, core_seconds=10):

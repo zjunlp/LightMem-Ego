@@ -9,10 +9,10 @@ from unittest.mock import patch
 
 import pytest
 
-from online_memory_incremental.incremental_store import IncrementalMemoryAppender
-from online_memory_incremental.snapshot_manager import SnapshotManager
-from online_short_term.mst_store import MSTStore
-from online_short_term.mst_to_episodic import build_episodic_from_mst
+from harnesses.em2mem_online.memory.incremental.incremental_store import IncrementalMemoryAppender
+from harnesses.em2mem_online.memory.incremental.snapshot_manager import SnapshotManager
+from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+from harnesses.em2mem_online.memory.short_term.mst_to_episodic import build_episodic_from_mst
 
 
 def write(path, value):
@@ -101,7 +101,7 @@ def test_append_dry_run_is_read_only(tmp_path, existing):
 
 
 def worker_environment(tmp_path, monkeypatch):
-    import online_mst_consolidation_worker as worker
+    import harnesses.em2mem_online.workers.mst_consolidation_worker as worker
     project=tmp_path/'project'
     project.mkdir(exist_ok=True)
     sessions=tmp_path/'sessions'
@@ -109,10 +109,10 @@ def worker_environment(tmp_path, monkeypatch):
     store=MSTStore(session)
     store.append_events([{'event_id':'e0','start_time':0,'end_time':30,'status':'refined',
                          'needs_refine':False,'event_caption_refined':'A person works at a table.'}])
-    from online_short_term.refine_status import write_refine_status
+    from harnesses.em2mem_online.memory.short_term.refine_status import write_refine_status
     write_refine_status(store)
     monkeypatch.chdir(project)
-    monkeypatch.setattr(worker,'__file__',str(project/'worker.py'))
+    monkeypatch.setenv('LIGHTMEM_MEDIA_ROOT',str(project/'online_sessions'))
     monkeypatch.setattr(worker,'session_is_active_or_allowed',lambda *args:True)
     monkeypatch.setattr(worker,'write_worker_runtime',lambda *args,**kwargs:None)
     monkeypatch.setattr(worker,'WorkerTaskHeartbeat',lambda *args,**kwargs:contextlib.nullcontext())
@@ -128,7 +128,7 @@ def run_once(worker,sessions):
 
 def test_consolidation_scan_disabled_preserves_explicit_queue_and_handoff(tmp_path, monkeypatch):
     worker,project,sessions,session=worker_environment(tmp_path,monkeypatch)
-    from online_preprocess.task_queue import (
+    from harnesses.em2mem_online.preprocess.task_queue import (
         enqueue_mst_consolidation_task, list_queued_memory_tasks,
     )
     with patch.object(worker,'consolidate_short_term_to_em2mem',wraps=worker.consolidate_short_term_to_em2mem) as builds:
@@ -150,7 +150,7 @@ def test_consolidation_scan_disabled_preserves_explicit_queue_and_handoff(tmp_pa
 
 def test_consolidation_scan_enabled_by_default(tmp_path, monkeypatch):
     worker,project,sessions,session=worker_environment(tmp_path,monkeypatch)
-    from online_preprocess.task_queue import list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks
     run_once(worker,sessions)
     assert len(list_queued_memory_tasks(project))==1
 
@@ -172,7 +172,7 @@ def test_worker_recovers_handoff_after_enqueue_failure_without_regeneration(tmp_
         run_once(worker,sessions)
         assert len(attempts)==2
         assert builds.call_count==1
-    from online_preprocess.task_queue import list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks
     queued=list_queued_memory_tasks(project)
     assert len(queued)==1
     run_once(worker,sessions)
@@ -188,7 +188,7 @@ def test_force_reconsolidation_version_survives_handoff(tmp_path, monkeypatch):
     assert pending['mst_ep_000000_000030']['episode_version']==2
     assert pending['mst_ep_000000_000030']['force'] is True
     run_once(worker,sessions)
-    from online_preprocess.task_queue import list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks
     task=json.loads(list_queued_memory_tasks(project)[0].read_text())
     assert task['force'] is True
 
@@ -217,8 +217,8 @@ def pending_state(session):
 def test_pending_only_acknowledges_applied_source_version(tmp_path, monkeypatch):
     worker,project,sessions,session=worker_environment(tmp_path,monkeypatch)
     build_episodic_from_mst(session_id='session',sessions_root=sessions,backend='rule')
-    from online_memory_incremental.append_log import MemoryAppendLog
-    from online_preprocess.task_queue import list_queued_memory_tasks, ensure_queue_dirs
+    from harnesses.em2mem_online.memory.incremental.append_log import MemoryAppendLog
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks, ensure_queue_dirs
     log=MemoryAppendLog(session/'em2mem/incremental/memory_append_log.jsonl')
     episode={'episode_id':'mst_ep_000000_000030','start_time':0,'end_time':30,'version':1}
     # The older task is already running while a correction publishes v2.
@@ -247,7 +247,7 @@ def test_pending_only_acknowledges_applied_source_version(tmp_path, monkeypatch)
 def test_failed_queue_task_is_reenqueued_from_pending(tmp_path, monkeypatch):
     worker,project,sessions,session=worker_environment(tmp_path,monkeypatch)
     run_once(worker,sessions)
-    from online_preprocess.task_queue import list_queued_memory_tasks, ensure_queue_dirs
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks, ensure_queue_dirs
     queued=list_queued_memory_tasks(project)[0]
     queued.replace(ensure_queue_dirs(project)['memory_failed']/queued.name)
     run_once(worker,sessions)
@@ -270,7 +270,7 @@ def test_legacy_handoff_repair_does_not_recreate_unknown_edited_lt(tmp_path,monk
         write(session/'em2mem/caption_root/session_30sec.json',[{'episode_id':'mst_ep_000000_000030'}])
     monkeypatch.setattr(worker,'consolidate_short_term_to_em2mem',lambda **kwargs:(_ for _ in ()).throw(AssertionError('Must not regenerate')))
     run_once(worker,sessions)
-    from online_preprocess.task_queue import list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks
     assert bool(list_queued_memory_tasks(project)) is expect_queue
 
 
@@ -281,11 +281,11 @@ def test_explicit_failed_legacy_append_can_recover_with_existing_lt(tmp_path,mon
     state.pop('pending_memory_handoffs')
     write(session/'short_term/consolidation_state.json',state)
     write(session/'em2mem/memory_config.json',{'memory_version':3})
-    from online_memory_incremental.append_log import MemoryAppendLog
+    from harnesses.em2mem_online.memory.incremental.append_log import MemoryAppendLog
     MemoryAppendLog(session/'em2mem/incremental/memory_append_log.jsonl').append_status(
         episode={'episode_id':'mst_ep_000000_000030','version':1},status='failed')
     run_once(worker,sessions)
-    from online_preprocess.task_queue import list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks
     assert len(list_queued_memory_tasks(project))==1
 
 
@@ -294,7 +294,7 @@ def test_update_disabled_keeps_intent_without_queueing(tmp_path,monkeypatch):
     worker.run_worker(sessions_root=sessions,backend='rule',update_em2mem=False,
                       interval_seconds=0,limit_windows=None,once=True,verbose=False)
     assert pending_state(session)['pending_memory_handoffs']
-    from online_preprocess.task_queue import list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks
     assert list_queued_memory_tasks(project)==[]
 
 
@@ -304,12 +304,12 @@ def test_concurrent_handoff_drains_share_one_queue_task(tmp_path,monkeypatch):
     build_episodic_from_mst(session_id='session',sessions_root=sessions,backend='rule')
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(lambda _:worker._drain_memory_handoffs(project,session,reason='test'),range(2)))
-    from online_preprocess.task_queue import list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks
     assert len(list_queued_memory_tasks(project))==1
 
 
 def test_snapshot_pointer_write_failure_retains_old_pointer_and_generations(tmp_path,monkeypatch):
-    import online_memory_incremental.snapshot_manager as module
+    import harnesses.em2mem_online.memory.incremental.snapshot_manager as module
     session=tmp_path/'session'
     write(session/'em2mem/caption_root/session_30sec.json',[{'text':'first'}])
     manager=SnapshotManager(session)
@@ -351,7 +351,7 @@ def test_mismatched_evidence_version_does_not_ack_new_source(tmp_path):
 
 def test_explicit_update_task_recovers_when_global_updates_disabled(tmp_path,monkeypatch):
     worker,project,sessions,session=worker_environment(tmp_path,monkeypatch)
-    from online_preprocess.task_queue import enqueue_mst_consolidation_task, list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import enqueue_mst_consolidation_task, list_queued_memory_tasks
     enqueue_mst_consolidation_task(project,'session',backend='rule',update_em2mem=True)
     original=worker.enqueue_memory_task
     calls=[]
@@ -375,7 +375,7 @@ def test_offline_windows_are_not_swept_by_explicit_update_of_another_window(tmp_
     MSTStore(session).append_events([{'event_id':'e1','start_time':30,'end_time':60,'status':'refined',
                                     'needs_refine':False,'event_caption_refined':'A person walks out.'}])
     build_episodic_from_mst(session_id='session',sessions_root=sessions,backend='rule',window_start=0,window_end=30)
-    from online_preprocess.task_queue import enqueue_mst_consolidation_task,list_queued_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import enqueue_mst_consolidation_task,list_queued_memory_tasks
     enqueue_mst_consolidation_task(project,'session',backend='rule',update_em2mem=True,window_start=30,window_end=60)
     worker.run_worker(sessions_root=sessions,backend='rule',update_em2mem=False,
                       interval_seconds=0,limit_windows=None,once=True,verbose=False)
@@ -399,7 +399,7 @@ def test_reopened_window_gets_new_source_version_without_forcing_other_windows(t
 
 
 def test_component_repair_cannot_ack_source_arriving_during_build(tmp_path,monkeypatch):
-    import online_memory_incremental.incremental_store as module
+    import harnesses.em2mem_online.memory.incremental.incremental_store as module
     app=appender(tmp_path)
     episode_path=app.session_dir/'em2mem/mst_episodic/mst_30sec_episodes.json'
     evidence_path=app.session_dir/'evidence/mst_session_evidence.json'
@@ -419,8 +419,8 @@ def test_component_repair_cannot_ack_source_arriving_during_build(tmp_path,monke
 
 
 def test_pending_new_version_requeues_after_existing_stale_recovery(tmp_path,monkeypatch):
-    from online_memory_worker import _recover_stale_memory_tasks
-    from online_preprocess.task_queue import list_queued_memory_tasks,ensure_queue_dirs
+    from harnesses.em2mem_online.workers.memory_worker import _recover_stale_memory_tasks
+    from harnesses.em2mem_online.preprocess.task_queue import list_queued_memory_tasks,ensure_queue_dirs
     worker,project,sessions,session=worker_environment(tmp_path,monkeypatch)
     build_episodic_from_mst(session_id='session',sessions_root=sessions,backend='rule')
     worker._drain_memory_handoffs(project,session,reason='test')
@@ -448,8 +448,8 @@ def test_pending_new_version_requeues_after_existing_stale_recovery(tmp_path,mon
 def test_metadata_update_serializes_with_memory_publication(tmp_path,monkeypatch):
     import threading
     from concurrent.futures import ThreadPoolExecutor
-    import online_short_term.mst_to_episodic as module
-    from online_memory_edit.lock import session_memory_mutation_lock as real_lock
+    import harnesses.em2mem_online.memory.short_term.mst_to_episodic as module
+    from harnesses.em2mem_online.memory.edit.lock import session_memory_mutation_lock as real_lock
     session=tmp_path/'session'
     config=session/'em2mem/memory_config.json'
     write(config,{'memory_version':1,'caption_root':'old/root','semantic_memory_ready':False})
@@ -486,7 +486,7 @@ def test_metadata_update_serializes_with_memory_publication(tmp_path,monkeypatch
 
 
 def test_metadata_and_status_updates_do_not_hold_mst_lock(tmp_path,monkeypatch):
-    import online_short_term.mst_to_episodic as module
+    import harnesses.em2mem_online.memory.short_term.mst_to_episodic as module
     session=tmp_path/'session'
     store=MSTStore(session)
     store.append_events([{'event_id':'e0','start_time':0,'end_time':30,'status':'refined',

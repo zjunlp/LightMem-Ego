@@ -16,7 +16,7 @@
 ```bash
 PYTHONPATH=. .venv/bin/python -c "from online_pipeline.rokid_day import enrich_start_response_for_single_session_day, reserve_single_session_day_run, single_session_metadata_patch, update_single_session_metadata; print('single-session imports ok')"
 PYTHONPATH=. .venv/bin/pytest -q
-python -m py_compile api_server.py online_pipeline/rokid_day.py online_query/query_engine.py
+python -m py_compile api/em2mem/__init__.py harnesses/em2mem_online/streaming/pipeline/rokid_day.py harnesses/em2mem_online/query/query_engine.py
 bash -n scripts/cleanup_session.sh scripts/start_online_all_workers.sh scripts/stop_server_and_workers.sh
 ```
 

@@ -6,12 +6,12 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from online_current.mcur_store import MCurStore
-from online_query import query_engine as engine
-from online_query.coreference_resolver import CoreferenceResolver
-from online_query.evidence_sufficiency import EvidenceSufficiencyEvaluator
-from online_query.interaction_cache import InteractionCache
-from online_query_constraints import parse_query_constraints
+from harnesses.em2mem_online.memory.current.mcur_store import MCurStore
+from harnesses.em2mem_online.query import query_engine as engine
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query.evidence_sufficiency import EvidenceSufficiencyEvaluator
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints
 from test_event_query_integration_20261025 import fallback_session, _fallback
 
 

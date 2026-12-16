@@ -31,16 +31,16 @@ class TestWorkspace:
 def temp_directory():
     return TestWorkspace()
 
-from online_mst_refine_worker import (  # noqa: E402
+from harnesses.em2mem_online.workers.mst_refine_worker import (  # noqa: E402
     FRAME_STREAM_BATCH_REASON,
     _enqueue_refine_followup_if_needed,
 )
-import online_preprocess.task_queue as task_queue_module  # noqa: E402
-from online_preprocess.task_queue import (  # noqa: E402
+import harnesses.em2mem_online.preprocess.task_queue as task_queue_module  # noqa: E402
+from harnesses.em2mem_online.preprocess.task_queue import (  # noqa: E402
     enqueue_mst_consolidation_task,
     enqueue_mst_refine_task,
 )
-from refine_mst_micro_events import _select_events, is_auto_refine_eligible  # noqa: E402
+from scripts.refine_mst_micro_events import _select_events, is_auto_refine_eligible  # noqa: E402
 
 
 def write_json_for_test(path: Path, data) -> None:
@@ -258,7 +258,7 @@ class MSTRefineBatchingTest(unittest.TestCase):
             self.assertIsNone(followup)
 
     def test_frame_stream_uses_batch_reason_in_both_close_paths(self) -> None:
-        source = (PROJECT_ROOT / "online_short_term" / "frame_stream_event_builder.py").read_text(encoding="utf-8")
+        source = (PROJECT_ROOT / "harnesses/em2mem_online/memory/short_term" / "frame_stream_event_builder.py").read_text(encoding="utf-8")
         self.assertNotIn('reason="frame_stream_closed"', source)
         self.assertGreaterEqual(source.count('reason="frame_stream_batch"'), 2)
         self.assertNotIn("limit_events=1", source)

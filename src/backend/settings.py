@@ -1,11 +1,46 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import os
+from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+from playground_policy import PlaygroundPolicy
+
+
+@lru_cache(maxsize=1)
+def _worker_defaults() -> dict[str, Any]:
+    return _load_yaml(_resolve_repo_root() / "configs" / "app.yaml").get("app") or {}
+
+
+def _media_root(backend_root: Path, storage: dict[str, Any]) -> Path:
+    override = os.getenv("LIGHTMEM_MEDIA_ROOT")
+    if override:
+        return Path(override).resolve()
+    return backend_root / storage.get("media_root", "runtime/online_sessions")
+
+
+def sessions_root() -> Path:
+    return _media_root(Path(__file__).resolve().parent, _worker_defaults().get("storage") or {})
+
+
+def cors_origins(section: dict[str, Any] | None = None) -> list[str]:
+    config = _worker_defaults() if section is None else section
+    override = os.getenv("EM2MEM_CORS_ORIGINS")
+    origins = list(config.get("cors_origins", []))
+    if section is not None:
+        origins.extend(config.get("platform_extra_origins", []))
+    if override is not None:
+        origins = override.split(",")
+    return [item.strip() for item in origins if item.strip()]
+
+
+def runtime_root() -> Path:
+    """Shared parent of media, queues and worker state for this deployment."""
+    return sessions_root().parent
 
 
 def _resolve_repo_root() -> Path:
@@ -33,7 +68,12 @@ class PlatformSettings:
     db_path: Path
     media_root: Path
     cors_origins: list[str]
-    openai_api_key: str
+    playground: PlaygroundPolicy
+    auto_simulation: bool
+    enable_chat_api: bool
+    harness_plugins: str
+    default_profile: str
+    openai_api_key: str = field(repr=False)
     openai_base_url: str
     default_model: str
     max_frame_bytes: int = 8 * 1024 * 1024
@@ -54,34 +94,35 @@ class PlatformSettings:
         storage_cfg = app_section.get("storage") or {}
         ingress_cfg = app_section.get("ingress") or {}
 
-        resolved_db = db_path or Path(
-            os.getenv("LIGHTMEM_PLATFORM_DB", str(backend_root / str(storage_cfg.get("db_path", "runtime/platform_state.sqlite3"))))
+        def ingress_limit(env, key):
+            value = int(os.getenv(env) or ingress_cfg.get(key, 8 * 1024 * 1024))
+            if value <= 0:
+                raise ValueError(f"{key} must be positive")
+            return value
+
+        resolved_db = db_path or os.getenv("LIGHTMEM_PLATFORM_DB") or (
+            backend_root / storage_cfg.get("db_path", "runtime/platform_state.sqlite3")
         )
-        resolved_media = Path(
-            os.getenv("LIGHTMEM_MEDIA_ROOT", str(backend_root / str(storage_cfg.get("media_root", "online_sessions"))))
-        )
-        raw_cors = os.getenv(
-            "EM2MEM_CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173,http://localhost:8080,https://lightmem-ego.zjukg.cn",
-        )
-        cors_origins = [origin.strip() for origin in raw_cors.split(",") if origin.strip()]
-        if "*" not in cors_origins:
-            # Allow localhost variations safely in dev
-            pass
+        public = PlaygroundPolicy.load(app_section.get("playground") or {})
 
         return cls(
             repo_root=root,
             backend_root=backend_root,
             configs_dir=configs_dir,
             protocols_dir=protocols_dir,
-            db_path=resolved_db,
-            media_root=resolved_media,
-            cors_origins=cors_origins,
+            db_path=Path(resolved_db),
+            media_root=_media_root(backend_root, storage_cfg),
+            cors_origins=cors_origins(app_section),
+            playground=public,
+            auto_simulation=os.getenv("LIGHTMEM_AUTO_SIMULATION") == "1",
+            enable_chat_api=os.getenv("LIGHTMEM_ENABLE_CHAT_API") == "1" and not public.enabled,
+            harness_plugins=os.getenv("LIGHTMEM_HARNESS_PLUGINS", ""),
+            default_profile=app_section.get("default_profile", ""),
             openai_api_key=os.getenv("OPENAI_API_KEY", ""),
             openai_base_url=os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
             default_model=os.getenv("EM2MEM_QUERY_RESPOND_MODEL", "gpt-4o-mini"),
-            max_frame_bytes=int(os.getenv("EM2MEM_FRAME_STREAM_MAX_BYTES", str(ingress_cfg.get("max_frame_bytes", 8 * 1024 * 1024)))),
-            max_audio_bytes=int(os.getenv("EM2MEM_AUDIO_CHUNK_MAX_BYTES", str(ingress_cfg.get("max_audio_bytes", 8 * 1024 * 1024)))),
+            max_frame_bytes=ingress_limit("EM2MEM_FRAME_STREAM_MAX_BYTES", "max_frame_bytes"),
+            max_audio_bytes=ingress_limit("EM2MEM_AUDIO_CHUNK_MAX_BYTES", "max_audio_bytes"),
             default_queue_capacity=int(ingress_cfg.get("default_queue_capacity", 64)),
             app_config=app_cfg,
         )

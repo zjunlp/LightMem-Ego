@@ -1,5 +1,5 @@
 import { useLanguage } from '../../i18n.jsx'
-import { AlertTriangle, Network, RefreshCw } from 'lucide-react'
+import { AlertTriangle, Network, RefreshCw, Orbit, Scan, Shrink } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useMemoryGraph } from '../../hooks/useMemoryGraph.js'
 import {
@@ -10,10 +10,14 @@ import {
 import EpisodicGraph from './EpisodicGraph.jsx'
 import GraphDetailsPanel from './GraphDetailsPanel.jsx'
 import GraphToolbar from './GraphToolbar.jsx'
+import './explorer.css'
 import SemanticGraph from './SemanticGraph.jsx'
 
 export default function MemoryGraphView({ session, authoritativeUpdate, onSessionUnavailable }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const zh=language==='zh'
+  const [wide,setWide] = useState('')
+  const [advanced,setAdvanced] = useState(false)
   const graphRequest = useMemoryGraph(session.sessionId, {
     authoritativeUpdate,
     onSessionUnavailable
@@ -56,11 +60,15 @@ export default function MemoryGraphView({ session, authoritativeUpdate, onSessio
 
   const selectEpisodic = useCallback((kind, id) => {
     setSelection({ kind, id, origin: 'episodic' })
-    if (kind === 'event') setExpandedEventId((current) => current === id ? null : id)
+    if (kind === 'event') setExpandedEventId(id)
   }, [])
 
   const selectSemantic = useCallback((kind, id) => {
     setSelection({ kind, id, origin: 'semantic' })
+    if (kind === 'fact') {
+      const first = model?.factIdToEventIds.get(id)?.find(eventId=>view.visibleEventIds.has(eventId))
+      if (first) setExpandedEventId(first)
+    }
     if (kind === 'entity') {
       const mentionedBy = model?.graph.episodic.edges.find((edge) => (
         edge.kind === 'mentions' && edge.target === id && view?.visibleEventIds.has(edge.source)
@@ -91,7 +99,18 @@ export default function MemoryGraphView({ session, authoritativeUpdate, onSessio
     setSelection({ kind: 'event', id: eventId, origin: 'details' })
     setExpandedEventId(eventId)
     setActiveMobileGraph('episodic')
+    setWide('')
+    requestAnimationFrame(()=>document.querySelector('.memory-graph-board')?.scrollIntoView({block:'nearest'}))
   }, [model])
+
+  useEffect(()=>{
+    if (!selection || !view) return
+    if ((selection.kind==='fact' && !view.visibleFactIds.has(selection.id)) ||
+        (selection.kind==='event' && !view.visibleEventIds.has(selection.id)) ||
+        (selection.kind==='entity' && ![...view.episodic.elements,...view.semantic.elements].some(e=>e.data.id===selection.id))) {
+      setSelection(null)
+    }
+  },[selection,view])
 
   if (!graphRequest.payload) {
     return (
@@ -112,12 +131,20 @@ export default function MemoryGraphView({ session, authoritativeUpdate, onSessio
   const versions = graphRequest.payload.componentVersions
 
   return (
-    <div className="memory-graph-view">
-      <div className="memory-graph-meta">
+    <div className="memory-graph-view" data-advanced={advanced}
+      onKeyDown={e=>{
+        if(e.key==='Escape' && (wide || selection)) {
+          e.preventDefault()
+          e.stopPropagation()
+          if(wide) setWide('')
+          else clearSelection()
+        }
+      }}>
+      <div className="memory-graph-meta" title={formatUpdatedAt(graphRequest.payload.updatedAt || session.updatedAt, t)}>
         <div>
           <span>{t("30-second linked memory graph")}</span>
           <strong>{t("M_lt v")}{graphRequest.payload.memoryVersion ?? session.memoryVersion} {t("· Graph v")}{versions.graph} {t("· Semantic v")}{versions.semantic}</strong>
-          <small>{formatUpdatedAt(graphRequest.payload.updatedAt || session.updatedAt, t)}</small>
+
         </div>
         <GraphStatus status={graphRequest.status} lastCheckedAt={graphRequest.lastCheckedAt} />
       </div>
@@ -141,6 +168,8 @@ export default function MemoryGraphView({ session, authoritativeUpdate, onSessio
       )}
 
       <GraphToolbar
+        advanced={advanced}
+        onToggle={()=>setAdvanced(current=>!current)}
         filters={filters}
         relationOptions={view.relationOptions}
         timeDomain={view.timeDomain}
@@ -159,46 +188,43 @@ export default function MemoryGraphView({ session, authoritativeUpdate, onSessio
         <button type="button" role="tab" aria-selected={activeMobileGraph === 'semantic'} className={activeMobileGraph === 'semantic' ? 'active' : ''} onClick={() => setActiveMobileGraph('semantic')}>{t("Semantic")}</button>
       </div>
 
-      <div className="memory-graph-board">
+      <div className="memory-graph-board" data-wide={wide}>
         <section className={`memory-graph-pane episodic ${activeMobileGraph === 'episodic' ? 'is-mobile-active' : ''}`}>
           <div className="memory-graph-pane-heading">
+            <span className="graph-symbol"><Orbit size={20}/></span>
             <div>
               <strong>{t("Episodic Graph")}</strong>
-              <span>{t("Event timeline · select an Event to expand entities")}</span>
+              <span>{zh?'沿时间轴浏览事件与实体':'Browse events and their entities'}</span>
             </div>
-            <small>{view.visibleEvents.length} {t("events")}</small>
+            <button type="button" className="graph-expand" aria-pressed={wide==='episodic'}
+              aria-label={wide?(zh?'恢复双图':'Show both graphs'):(zh?'展开':'Expand ') + t("Episodic Graph")}
+              onClick={()=>setWide(wide?'':'episodic')}>{wide?<Shrink/>:<Scan/>}</button>
           </div>
-          <EpisodicGraph
-            elements={localizeGraphLabels(view.episodic.elements, t)}
-            selection={selection}
-            linkedEventIds={linkedEventIds}
-            linkedEntityId={linkedEntityId}
-            focusEventIds={selection?.kind === 'fact' ? linkedEventIds : selection?.id ? [selection.id] : []}
-            onSelect={selectEpisodic}
-            onClear={clearSelection}
-          />
+          <EpisodicGraph view={view} selection={selection}
+            linkedIds={linkedEntityId ? [linkedEntityId] : linkedEventIds}
+            onSelect={selectEpisodic} onClear={clearSelection}/>
         </section>
 
         <section className={`memory-graph-pane semantic ${activeMobileGraph === 'semantic' ? 'is-mobile-active' : ''}`}>
           <div className="memory-graph-pane-heading">
+            <span className="graph-symbol"><Network size={20}/></span>
             <div>
               <strong>{t("Semantic Graph")}</strong>
-              <span>{t("Stable knowledge · edge width represents support")}</span>
+              <span>{zh?'选择连线查看证据，线宽表示支持度':'Select a link for evidence · Width shows support'}</span>
             </div>
-            <small>{view.visibleFacts.length} / {view.semanticCandidateCount} {t("facts")}</small>
+            <button type="button" className="graph-expand" aria-pressed={wide==='semantic'}
+              aria-label={wide?(zh?'恢复双图':'Show both graphs'):(zh?'展开':'Expand ') + t("Semantic Graph")}
+              onClick={()=>setWide(wide?'':'semantic')}>{wide?<Shrink/>:<Scan/>}</button>
           </div>
-          <SemanticGraph
-            elements={view.semantic.elements}
-            selection={selection}
-            linkedFactIds={visibleLinkedFactIds}
-            linkedEntityId={linkedEntityId}
-            focusFactIds={selection?.kind === 'event' ? visibleLinkedFactIds : selection?.id ? [selection.id] : []}
-            onSelect={selectSemantic}
-            onClear={clearSelection}
-          />
+          <SemanticGraph view={view} model={model} selection={selection}
+            linkedIds={linkedEntityId ? [linkedEntityId] : visibleLinkedFactIds}
+            onSelect={selectSemantic} onClear={clearSelection}/>
         </section>
       </div>
 
+      {selection && <button type="button" className="graph-jump" onClick={e=>e.currentTarget.nextElementSibling.scrollIntoView({block:'start',behavior:'smooth'})}>
+        {zh?'查看所选内容与证据 ↓':'View selection and evidence ↓'}
+      </button>}
       <GraphDetailsPanel
         selection={selection}
         model={model}
@@ -290,23 +316,4 @@ function useDebouncedValue(value, delay) {
     return () => window.clearTimeout(timer)
   }, [delay, value])
   return debounced
-}
-
-// Translate generated graph annotations without changing titles or relation data.
-function localizeGraphLabels(elements, t) {
-  return elements.map((element) => {
-    const data = element.data
-    let label = data.label
-    if (data.graphKind === 'event') {
-      const lines = String(label).split('\n')
-      const confidenceLine = lines.at(-1)?.match(/^confidence ([\d.]+)$/)
-      if (confidenceLine) lines[lines.length - 1] = t('confidence {confidence}', { confidence: confidenceLine[1] })
-      if (lines[0] === 'TIME —') lines[0] = t('TIME —')
-      if (lines[1] === 'Untitled event') lines[1] = t('Untitled event')
-      label = lines.join('\n')
-    } else if (data.graphKind === 'mentions' && data.occurrenceCount > 1) {
-      label = t('mentions ×{count}', { count: data.occurrenceCount })
-    }
-    return label === data.label ? element : { ...element, data: { ...data, label } }
-  })
 }

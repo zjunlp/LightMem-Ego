@@ -6,8 +6,8 @@ import httpx
 import pytest
 from openai import APIConnectionError, APITimeoutError, RateLimitError
 
-from online_query import query_engine as engine
-from online_query.generation_errors import GenerationCallError, failure_details, mark_answer_failure
+from harnesses.em2mem_online.query import query_engine as engine
+from harnesses.em2mem_online.query.generation_errors import GenerationCallError, failure_details, mark_answer_failure
 
 
 @pytest.mark.parametrize('streaming', [False, True])
@@ -62,7 +62,7 @@ def test_error_chain_retains_cause_but_redacts_credentials(monkeypatch):
 
 
 def test_progress_is_separate_from_queue_and_keeps_partial_text(tmp_path):
-    from online_query_worker import _PollingProgressHandler
+    from harnesses.em2mem_online.workers.query_worker import _PollingProgressHandler
     handler=_PollingProgressHandler(tmp_path,'s_task')
     handler({'type':'progress','stage':'generating','reset_answer':True})
     handler({'type':'delta','delta':'杯子在'})
@@ -78,11 +78,11 @@ def test_progress_is_separate_from_queue_and_keeps_partial_text(tmp_path):
 
 
 def test_failed_worker_records_failure_metadata(tmp_path,monkeypatch):
-    import online_query_worker as worker
-    from online_preprocess.task_queue import enqueue_query_task,get_queue_dirs
-    from online_preprocess.io_utils import read_json
-    from online_query.query_cache import SessionEngineCache
-    from online_qa_history import load_qa_history
+    import harnesses.em2mem_online.workers.query_worker as worker
+    from harnesses.em2mem_online.preprocess.task_queue import enqueue_query_task,get_queue_dirs
+    from harnesses.em2mem_online.preprocess.io_utils import read_json
+    from harnesses.em2mem_online.query.query_cache import SessionEngineCache
+    from harnesses.em2mem_online.reasoning.qa_history import load_qa_history
     monkeypatch.setenv('EM2MEM_SINGLE_ACTIVE_SESSION','0')
     monkeypatch.setattr(worker,'query_session',lambda **kwargs:{'status':'failed','answer':'',
         'message':'回答服务等待超时','generation_status':'local_evidence_summary',
@@ -99,18 +99,18 @@ def test_failed_worker_records_failure_metadata(tmp_path,monkeypatch):
 
 def test_task_poll_exposes_progress_only_while_running(tmp_path,monkeypatch):
     import asyncio
-    import api_server as api
-    from online_preprocess.task_queue import enqueue_query_task,claim_query_task,finish_query_task
-    from online_query_worker import _PollingProgressHandler
+    import api.em2mem as api
+    from harnesses.em2mem_online.preprocess.task_queue import enqueue_query_task,claim_query_task,finish_query_task
+    from harnesses.em2mem_online.workers.query_worker import _PollingProgressHandler
     monkeypatch.setenv('EM2MEM_SINGLE_ACTIVE_SESSION','0')
-    monkeypatch.setattr(api,'PROJECT_ROOT',tmp_path)
+    monkeypatch.setattr(api.common,'PROJECT_ROOT',tmp_path)
     queued=enqueue_query_task(tmp_path,'s','What happened?')
     claimed,task=claim_query_task(tmp_path,queued)
     handler=_PollingProgressHandler(tmp_path,task['task_id'])
     handler({'type':'delta','delta':'An object moved'})
-    response=asyncio.run(api.query_task_status(task['task_id']))
+    response=asyncio.run(api.memories.query_task_status(task['task_id']))
     assert json.loads(response.body)['progress']['partial_answer']=='An object moved'
     finish_query_task(tmp_path,claimed,task,status='done',result={'status':'ok','answer':'Done'})
-    response=asyncio.run(api.query_task_status(task['task_id']))
+    response=asyncio.run(api.memories.query_task_status(task['task_id']))
     assert 'progress' not in json.loads(response.body),'A final result must not inherit stale draft text'
     handler.close()

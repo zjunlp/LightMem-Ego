@@ -6,10 +6,10 @@ import json
 import pytest
 from PIL import Image
 
-from online_evidence_content import prompt_evidence, token_estimate
-from online_evidence_coverage import coverage_features, select_coverage
-from online_query.interaction_cache import InteractionCache
-from online_query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.retrieval.evidence_content import prompt_evidence, token_estimate
+from harnesses.em2mem_online.retrieval.evidence_coverage import coverage_features, select_coverage
+from harnesses.em2mem_online.query.interaction_cache import InteractionCache
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
 
 
 def _result():
@@ -154,7 +154,7 @@ def test_sufficient_text_target_keeps_existing_content_and_reports_no_overflow()
 
 
 def test_loaded_and_short_term_prompt_report_the_same_soft_budget(monkeypatch):
-    from online_query.query_engine import LoadedQueryEngine, _build_short_term_llm_prompt
+    from harnesses.em2mem_online.query.query_engine import LoadedQueryEngine, _build_short_term_llm_prompt
     monkeypatch.setenv("EM2MEM_PROMPT_EVIDENCE_TOKENS", "256")
     events = [{"evidence_id": f"micro_event_{i:06d}", "source_memory": "M_st",
                "start_time": i * 10, "end_time": i * 10 + 10, "caption": "A quiet room."} for i in range(16)]

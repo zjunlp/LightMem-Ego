@@ -1,11 +1,11 @@
 """Open recall must preserve inspectable evidence and the user's own scope."""
 import pytest
 
-from online_evidence_content import inspection_terms
-from online_query.coreference_resolver import CoreferenceResolver
-from online_query.evidence_packer import EvidencePacker
-from online_query.memory_router import MemoryRouter
-from online_query_constraints import parse_query_constraints
+from harnesses.em2mem_online.retrieval.evidence_content import inspection_terms
+from harnesses.em2mem_online.query.coreference_resolver import CoreferenceResolver
+from harnesses.em2mem_online.query.evidence_packer import EvidencePacker
+from harnesses.em2mem_online.query.memory_router import MemoryRouter
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints
 
 
 class Cache:
@@ -99,7 +99,7 @@ def test_multiple_named_phases_request_broad_history_without_invented_timestamps
     ("戴眼镜拿水瓶那段是什么姿势？", "The woman wears glasses and holds a bottle."),
 ])
 def test_multi_object_recall_can_recover_stored_observations_without_special_conjunction_word(question, text):
-    from online_evidence_content import supplemental_observation_matches, supplemental_requirement_support
+    from harnesses.em2mem_online.retrieval.evidence_content import supplemental_observation_matches, supplemental_requirement_support
     event = {"doc_id": "detail", "start_time": 10, "end_time": 20,
              "visual_observations": [{"timestamp": 15, "path": "saved.jpg", "description": text}]}
     scope = parse_query_constraints(question, 80)
@@ -112,7 +112,7 @@ def test_multi_object_recall_can_recover_stored_observations_without_special_con
 
 
 def test_recovery_keeps_only_child_captures_inside_the_parent_event():
-    from online_evidence_content import supplemental_observation_matches
+    from harnesses.em2mem_online.retrieval.evidence_content import supplemental_observation_matches
     question = "拿杯子和包那会儿是什么姿势？"
     parent = {"doc_id": "parent", "start_time": 0, "end_time": 30,
               "source_micro_events": [{"event_id": "overlap", "start_time": 25, "end_time": 35,

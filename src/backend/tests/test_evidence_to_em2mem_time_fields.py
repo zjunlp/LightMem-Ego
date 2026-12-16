@@ -9,29 +9,29 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _install_lightweight_stubs(monkeypatch) -> None:
-    online_preprocess = types.ModuleType("online_preprocess")
+    online_preprocess = types.ModuleType("harnesses.em2mem_online.preprocess")
     online_preprocess.__path__ = []
-    io_utils = types.ModuleType("online_preprocess.io_utils")
+    io_utils = types.ModuleType("harnesses.em2mem_online.preprocess.io_utils")
     io_utils.read_json = lambda path, default=None: json.loads(Path(path).read_text(encoding="utf-8")) if Path(path).exists() else default
     io_utils.write_json = lambda path, data: Path(path).write_text(json.dumps(data), encoding="utf-8")
-    monkeypatch.setitem(sys.modules, "online_preprocess", online_preprocess)
-    monkeypatch.setitem(sys.modules, "online_preprocess.io_utils", io_utils)
+    monkeypatch.setitem(sys.modules, "harnesses.em2mem_online.preprocess", online_preprocess)
+    monkeypatch.setitem(sys.modules, "harnesses.em2mem_online.preprocess.io_utils", io_utils)
 
-    online_memory = types.ModuleType("online_memory")
-    online_memory.__path__ = [str(ROOT / "online_memory")]
-    monkeypatch.setitem(sys.modules, "online_memory", online_memory)
+    online_memory = types.ModuleType("harnesses.em2mem_online.memory.long_term")
+    online_memory.__path__ = [str(ROOT / "harnesses.em2mem_online.memory.long_term")]
+    monkeypatch.setitem(sys.modules, "harnesses.em2mem_online.memory.long_term", online_memory)
 
 
 def _load_evidence_to_em2mem(monkeypatch):
     _install_lightweight_stubs(monkeypatch)
     spec = importlib.util.spec_from_file_location(
-        "online_memory.evidence_to_em2mem",
-        ROOT / "online_memory" / "evidence_to_em2mem.py",
+        "harnesses.em2mem_online.memory.long_term.evidence_to_em2mem",
+        ROOT / "harnesses/em2mem_online/memory/long_term" / "evidence_to_em2mem.py",
     )
     assert spec is not None
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
-    monkeypatch.setitem(sys.modules, "online_memory.evidence_to_em2mem", module)
+    monkeypatch.setitem(sys.modules, "harnesses.em2mem_online.memory.long_term.evidence_to_em2mem", module)
     spec.loader.exec_module(module)
     return module
 

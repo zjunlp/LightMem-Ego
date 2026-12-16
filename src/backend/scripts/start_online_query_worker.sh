@@ -65,7 +65,7 @@ echo "[start_online_query_worker] EM2MEM_TEXT_EMBED_BACKEND=${EM2MEM_TEXT_EMBED_
 echo "[start_online_query_worker] EM2MEM_TEXT_EMBED_URL=${EM2MEM_TEXT_EMBED_URL:-http://${EM2MEM_TEXT_EMBED_HOST:-127.0.0.1}:${EM2MEM_TEXT_EMBED_PORT:-18096}}"
 echo "[start_online_query_worker] EM2MEM_PRELOAD_QUERY_SESSIONS=${EM2MEM_PRELOAD_QUERY_SESSIONS:-}"
 echo "[start_online_query_worker] EM2MEM_PRELOAD_RECENT_MEMORY_READY=${EM2MEM_PRELOAD_RECENT_MEMORY_READY}"
-echo "[start_online_query_worker] sessions_root=online_sessions"
-echo "[start_online_query_worker] task_queue_root=online_tasks/query"
+echo "[start_online_query_worker] sessions_root=${LIGHTMEM_MEDIA_ROOT:-$PWD/runtime/online_sessions}"
+echo "[start_online_query_worker] task_queue_root=$(dirname "${LIGHTMEM_MEDIA_ROOT:-$PWD/runtime/online_sessions}")/online_tasks/query"
 
-exec python online_query_worker.py "$@"
+exec python -m harnesses.em2mem_online.workers.query_worker "$@"

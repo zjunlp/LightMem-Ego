@@ -13,7 +13,7 @@ import pytest
 
 
 def test_captionless_timestamps():
-    from online_short_term.episodic_window_builder import MSTEpisodicWindowBuilder
+    from harnesses.em2mem_online.memory.short_term.episodic_window_builder import MSTEpisodicWindowBuilder
     path = 'stream/frames/frame_000040.jpg'
     event = {'event_id': 'cross', 'start_time': 0.0, 'end_time': 10.0,
              'status': 'refined', 'event_caption_refined': 'A phone is visible.',
@@ -27,8 +27,8 @@ def test_captionless_timestamps():
 def test_readable_chunk_crash():
     import cv2
     import numpy as np
-    from online_current.mcur_updater import MCurUpdater
-    from online_short_term.micro_event_builder import MicroEventBuilder
+    from harnesses.em2mem_online.memory.current.mcur_updater import MCurUpdater
+    from harnesses.em2mem_online.memory.short_term.micro_event_builder import MicroEventBuilder
 
     with tempfile.TemporaryDirectory() as tmp:
         session = Path(tmp) / 'chunk_session'
@@ -54,7 +54,7 @@ def test_readable_chunk_crash():
 
 
 def test_audio_current_window():
-    from online_current.mcur_store import MCurStore
+    from harnesses.em2mem_online.memory.current.mcur_store import MCurStore
 
     with tempfile.TemporaryDirectory() as tmp:
         store = MCurStore(Path(tmp) / 'audio_current')
@@ -75,10 +75,10 @@ def test_audio_current_window():
 
 
 def test_cross_window_backfill():
-    from online_short_term.mst_store import MSTStore
-    from online_short_term.mst_to_episodic import build_episodic_from_mst
-    from online_streaming.transcript_backfill import TranscriptBackfiller
-    from refine_mst_micro_events import refine_session
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+    from harnesses.em2mem_online.memory.short_term.mst_to_episodic import build_episodic_from_mst
+    from harnesses.em2mem_online.streaming.transcript_backfill import TranscriptBackfiller
+    from scripts.refine_mst_micro_events import refine_session
 
     with tempfile.TemporaryDirectory() as tmp:
         sessions = Path(tmp) / 'online_sessions'
@@ -116,13 +116,13 @@ def test_cross_window_backfill():
 def test_open_frame_event_backfill(monkeypatch):
     import cv2
     import numpy as np
-    from online_short_term.frame_stream_event_builder import FrameStreamMicroEventBuilder
-    from online_short_term.mst_store import MSTStore
-    from online_short_term.mst_to_episodic import build_episodic_from_mst
-    from online_streaming.partial_transcript_store import PartialTranscriptStore
-    from online_streaming.transcript_backfill import TranscriptBackfiller
-    from online_short_term.transcript_aligner import TranscriptAligner
-    from refine_mst_micro_events import refine_session
+    from harnesses.em2mem_online.memory.short_term.frame_stream_event_builder import FrameStreamMicroEventBuilder
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+    from harnesses.em2mem_online.memory.short_term.mst_to_episodic import build_episodic_from_mst
+    from harnesses.em2mem_online.streaming.partial_transcript_store import PartialTranscriptStore
+    from harnesses.em2mem_online.streaming.transcript_backfill import TranscriptBackfiller
+    from harnesses.em2mem_online.memory.short_term.transcript_aligner import TranscriptAligner
+    from scripts.refine_mst_micro_events import refine_session
 
     # Identical valid images and an explicit maximum duration isolate timing,
     # rather than relying on a particular visual-difference heuristic.
@@ -170,10 +170,10 @@ def test_open_frame_event_backfill(monkeypatch):
 @pytest.mark.parametrize("initially_merged", [False, True])
 def test_aggregation_overwrites_backfill(initially_merged):
     from unittest.mock import patch
-    from online_short_term.episodic_window_builder import MSTEpisodicWindowBuilder
-    from online_short_term.mst_store import MSTStore
-    from online_short_term.mst_to_episodic import build_episodic_from_mst
-    from online_streaming.transcript_backfill import TranscriptBackfiller
+    from harnesses.em2mem_online.memory.short_term.episodic_window_builder import MSTEpisodicWindowBuilder
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+    from harnesses.em2mem_online.memory.short_term.mst_to_episodic import build_episodic_from_mst
+    from harnesses.em2mem_online.streaming.transcript_backfill import TranscriptBackfiller
 
     with tempfile.TemporaryDirectory() as tmp:
         sessions = Path(tmp) / 'online_sessions'
@@ -220,7 +220,7 @@ def test_aggregation_overwrites_backfill(initially_merged):
 
 
 def test_audio_current_window_advances_for_overlapping_segments(tmp_path):
-    from online_current.mcur_store import MCurStore
+    from harnesses.em2mem_online.memory.current.mcur_store import MCurStore
     store = MCurStore(tmp_path / 'audio_overlap')
     store.window_seconds = 30
     store.update_transcript_segments([{'start': 0, 'end': 1, 'text': 'OLD'}])
@@ -232,15 +232,15 @@ def test_audio_current_window_advances_for_overlapping_segments(tmp_path):
 
 
 def test_dirty_windows_use_half_open_event_ranges():
-    from online_short_term.time_windows import event_windows
+    from harnesses.em2mem_online.memory.short_term.time_windows import event_windows
     assert [w['start_time'] for w in event_windows({'start_time': 0, 'end_time': 30})] == [0]
     assert [w['start_time'] for w in event_windows({'start_time': 25, 'end_time': 65})] == [0, 30, 60]
     assert [w['start_time'] for w in event_windows({'start_time': 30, 'end_time': 30})] == [30]
 
 
 def test_dirty_completion_preserves_newer_asr_changes(tmp_path):
-    from online_short_term.mst_store import MSTStore
-    from online_streaming.transcript_backfill import (
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+    from harnesses.em2mem_online.streaming.transcript_backfill import (
         load_transcript_dirty_windows, mark_transcript_dirty_windows,
         mark_transcript_dirty_window_consolidated,
     )
@@ -264,10 +264,10 @@ def test_episode_publication_serializes_newer_asr_commit(tmp_path, monkeypatch):
     """ASR arriving at publication must survive in both episode and M_st."""
     from concurrent.futures import ThreadPoolExecutor
     from queue import Queue
-    import online_short_term.mst_to_episodic as module
-    from online_short_term.mst_store import MSTStore, _process_mutation_lock
-    from online_streaming.transcript_backfill import TranscriptBackfiller
-    from refine_mst_micro_events import refine_session
+    import harnesses.em2mem_online.memory.short_term.mst_to_episodic as module
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore, _process_mutation_lock
+    from harnesses.em2mem_online.streaming.transcript_backfill import TranscriptBackfiller
+    from scripts.refine_mst_micro_events import refine_session
 
     session = tmp_path / 'publication'
     store = MSTStore(session)
@@ -322,10 +322,10 @@ def test_episode_publication_serializes_newer_asr_commit(tmp_path, monkeypatch):
 def test_concurrent_window_publication_merges_latest_episode_and_state(tmp_path, monkeypatch):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier
-    import online_short_term.mst_to_episodic as module
-    from online_short_term.episodic_window_builder import MSTEpisodicWindowBuilder
-    from online_short_term.mst_store import MSTStore
-    from online_short_term.consolidation_state import load_consolidation_state
+    import harnesses.em2mem_online.memory.short_term.mst_to_episodic as module
+    from harnesses.em2mem_online.memory.short_term.episodic_window_builder import MSTEpisodicWindowBuilder
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+    from harnesses.em2mem_online.memory.short_term.consolidation_state import load_consolidation_state
 
     session = tmp_path / 'separate_windows'
     store = MSTStore(session)
@@ -364,11 +364,11 @@ def test_frame_closure_serializes_asr_after_alignment(tmp_path, monkeypatch):
     from queue import Queue
     import cv2
     import numpy as np
-    from online_short_term.frame_stream_event_builder import FrameStreamMicroEventBuilder
-    from online_short_term.mst_store import MSTStore, _process_mutation_lock
-    from online_short_term.transcript_aligner import TranscriptAligner
-    from online_streaming.partial_transcript_store import PartialTranscriptStore
-    from online_streaming.transcript_backfill import TranscriptBackfiller
+    from harnesses.em2mem_online.memory.short_term.frame_stream_event_builder import FrameStreamMicroEventBuilder
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore, _process_mutation_lock
+    from harnesses.em2mem_online.memory.short_term.transcript_aligner import TranscriptAligner
+    from harnesses.em2mem_online.streaming.partial_transcript_store import PartialTranscriptStore
+    from harnesses.em2mem_online.streaming.transcript_backfill import TranscriptBackfiller
 
     monkeypatch.setenv('EM2MEM_FRAME_STREAM_MAX_EVENT_SECONDS', '10')
     monkeypatch.setenv('EM2MEM_FRAME_STREAM_DIFF_THRESHOLD', '2')
@@ -423,11 +423,11 @@ def test_frame_closure_serializes_asr_after_alignment(tmp_path, monkeypatch):
 @pytest.mark.parametrize("initially_merged", [False, True])
 @pytest.mark.parametrize("refine_before_commit", [False, True])
 def test_episode_commit_rejects_new_window_members(tmp_path, monkeypatch, initially_merged, refine_before_commit):
-    import online_short_term.mst_to_episodic as module
-    from online_short_term.episodic_window_builder import MSTEpisodicWindowBuilder
-    from online_short_term.mst_store import MSTStore
-    from online_streaming.transcript_backfill import TranscriptBackfiller, load_transcript_dirty_windows
-    from online_mst_refine_worker import _run_refine_task
+    import harnesses.em2mem_online.memory.short_term.mst_to_episodic as module
+    from harnesses.em2mem_online.memory.short_term.episodic_window_builder import MSTEpisodicWindowBuilder
+    from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
+    from harnesses.em2mem_online.streaming.transcript_backfill import TranscriptBackfiller, load_transcript_dirty_windows
+    from harnesses.em2mem_online.workers.mst_refine_worker import _run_refine_task
 
     session = tmp_path / 'new_member'
     store = MSTStore(session)

@@ -6,11 +6,11 @@ import threading
 
 import pytest
 
-from online_query_constraints import parse_query_constraints, constraint_window, constraint_windows, overlaps
-from online_query.memory_router import MemoryRouter
-from online_query.memory_fusion import MemoryFusion
-from online_query.evidence_validation import validate_evidence
-from online_short_term.mst_retriever import MSTRetriever
+from harnesses.em2mem_online.reasoning.query_constraints import parse_query_constraints, constraint_window, constraint_windows, overlaps
+from harnesses.em2mem_online.query.memory_router import MemoryRouter
+from harnesses.em2mem_online.query.memory_fusion import MemoryFusion
+from harnesses.em2mem_online.query.evidence_validation import validate_evidence
+from harnesses.em2mem_online.memory.short_term.mst_retriever import MSTRetriever
 
 
 @pytest.mark.parametrize('question, expected', [
@@ -84,7 +84,7 @@ def test_dense_retrieval_executes_union_filter_and_reserves_low_score_side_witho
     # Execute the actual dense retrieval method with an offline, precomputed
     # three-document index. Avoid loading production model packages entirely.
     import numpy as np
-    path=Path('src/em2mem/memory/episodic/EpisodicMemory_rag.py')
+    path = Path(__file__).resolve().parents[1] / 'src/em2mem/memory/episodic/EpisodicMemory_rag.py'
     tree=ast.parse(path.read_text());cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and any(isinstance(x,ast.FunctionDef) and x.name=='set_query_constraints' for x in n.body))
     methods=[n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name in {'retrieve_ranked','_matches_requested_time'}]
     module=ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),ast.ClassDef(name='Offline',bases=[],keywords=[],body=methods,decorator_list=[])],type_ignores=[]);ast.fix_missing_locations(module)
@@ -106,7 +106,7 @@ def test_shared_units_composite_clocks_and_numeric_before_after():
 
 
 def test_graph_pool_filter_keeps_two_sides_and_rejects_gap_without_embedding():
-    path=Path('src/em2mem/memory/episodic/EpisodicMemory_rag.py');tree=ast.parse(path.read_text())
+    path = Path(__file__).resolve().parents[1] / 'src/em2mem/memory/episodic/EpisodicMemory_rag.py';tree=ast.parse(path.read_text())
     cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and any(isinstance(x,ast.FunctionDef) and x.name=='set_query_constraints' for x in n.body))
     methods=[n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name in {'retrieve_ranked_from_doc_id_pool','_matches_requested_time'}]
     module=ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),ast.ClassDef(name='Offline',bases=[],keywords=[],body=methods,decorator_list=[])],type_ignores=[]);ast.fix_missing_locations(module)

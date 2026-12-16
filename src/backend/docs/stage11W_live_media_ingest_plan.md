@@ -1,6 +1,6 @@
 # Stage 11W Live Media Ingest Plan
 
-Current live media ingest accepts `live_pusher_rtmp` and `web_webrtc_whip` sessions, stores SRS/live source metadata, and uses `online_live_ingest_worker.py` to pull media and call the shared realtime ingest adapters.
+Current live media ingest accepts `live_pusher_rtmp` and `web_webrtc_whip` sessions, stores SRS/live source metadata, and uses `harnesses/em2mem_online/workers/live_ingest_worker.py` to pull media and call the shared realtime ingest adapters.
 
 Rokid backend adapter is intentionally not part of this live ingest worker path. `input_mode=rokid_frame_audio` uses direct HTTP frame/audio uploads:
 

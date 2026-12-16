@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 
-from online_short_term.stream_chunk_manager import StreamChunkManager
+from harnesses.em2mem_online.memory.short_term.stream_chunk_manager import StreamChunkManager
 
 
 def test_save_stream_state_does_not_downgrade_terminal_status(tmp_path: Path) -> None:

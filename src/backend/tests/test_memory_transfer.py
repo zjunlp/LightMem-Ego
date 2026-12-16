@@ -8,12 +8,12 @@ import pytest
 from starlette.requests import Request
 from starlette.datastructures import UploadFile
 
-from online_memory_transfer import MemoryImportService, MemoryTransferError, export_memory, parse_memory
-from online_preprocess.io_utils import read_json, write_json_atomic
+from harnesses.em2mem_online.memory.memory_transfer import MemoryImportService, MemoryTransferError, export_memory, parse_memory
+from harnesses.em2mem_online.preprocess.io_utils import read_json, write_json_atomic
 
 
 def publish(session, root, project, report):
-    from online_memory import build_online_em2mem_memory
+    from harnesses.em2mem_online.memory.long_term import build_online_em2mem_memory
     report("building_memory", 25)
     config_path = build_online_em2mem_memory(session.name, root, source="imported_memory", skip_visual_embedding=True,
                                            model_name="import-test", force=True)
@@ -48,7 +48,7 @@ def test_invalid_upload_does_not_create_a_session(service, data, name, code):
 
 
 def test_upload_limit_and_record_limit(service, monkeypatch):
-    import online_memory_transfer as transfer
+    import harnesses.em2mem_online.memory.memory_transfer as transfer
     monkeypatch.setattr(transfer, "MAX_BYTES", 20)
     with pytest.raises(MemoryTransferError) as exc:
         service.receive(io.BytesIO(b"x" * 21), "memory.txt")
@@ -60,8 +60,8 @@ def test_upload_limit_and_record_limit(service, monkeypatch):
 
 
 def test_txt_import_builds_real_memory_without_requiring_a_video(service):
-    from online_memory_view.service import LongTermMemoryViewService
-    from online_memory_view.catalog import LongTermMemoryCatalogService
+    from harnesses.em2mem_online.memory.view.service import LongTermMemoryViewService
+    from harnesses.em2mem_online.memory.view.catalog import LongTermMemoryCatalogService
     receipt = service.receive(io.BytesIO("钥匙放在副驾。\n\n背包在后排。".encode()), "记忆.txt", title="导入测试")
     sid, task = receipt["session_id"], receipt["task_id"]
     assert receipt["status"] == receipt["state"] == "queued"
@@ -81,7 +81,7 @@ def test_txt_import_builds_real_memory_without_requiring_a_video(service):
 
 
 def test_export_import_round_trip_retains_full_text_and_real_times(service):
-    from online_memory_view.service import LongTermMemoryViewService
+    from harnesses.em2mem_online.memory.view.service import LongTermMemoryViewService
     content = "手机贴耳。" * 2000
     payload = [{"text": content, "start_time": "00004300", "end_time": "00004500",
                 "visual_summary": "男子朝向车窗。", "main_actions": [{"actor": "男子", "action": "举手机", "time_span": [43, 45]}],
@@ -131,29 +131,29 @@ def test_restart_recovers_queued_import_exactly_once(service):
 
 
 def test_api_upload_poll_and_export_contract(service, monkeypatch):
-    import api_server as api
-    from online_memory_view.service import LongTermMemoryViewService
-    monkeypatch.setattr(api, "ONLINE_SESSIONS_DIR", service.root)
-    monkeypatch.setattr(api, "_memory_import_service", lambda: service)
+    import api.em2mem as api
+    from harnesses.em2mem_online.memory.view.service import LongTermMemoryViewService
+    monkeypatch.setattr(api.common, "ONLINE_SESSIONS_DIR", service.root)
+    monkeypatch.setattr(api.common, "_memory_import_service", lambda: service)
     request = Request({"type": "http", "headers": [(b"x-request-id", b"test-transfer")]})
     file = UploadFile(file=io.BytesIO(b"Keys on passenger seat."), filename="memory.txt")
-    response = asyncio.run(api.create_memory_import(request, file=file, format="auto", title="Keys"))
+    response = asyncio.run(api.memories.create_memory_import(request, file=file, format="auto", title="Keys"))
     assert response.status_code == 202 and response.headers["x-request-id"] == "test-transfer"
     result = json.loads(response.body)
     service.run(result["task_id"])
-    polled = asyncio.run(api.memory_import_status(result["task_id"], request))
+    polled = asyncio.run(api.memories.memory_import_status(result["task_id"], request))
     assert json.loads(polled.body)["state"] == "ready"
     record = LongTermMemoryViewService(service.root, result["session_id"]).load().payload["episodic"]["30sec"][0]
-    exported = asyncio.run(api.export_session_memory(result["session_id"], record["id"], request))
+    exported = asyncio.run(api.memories.export_session_memory(result["session_id"], record["id"], request))
     assert exported.status_code == 200
     assert "attachment" in exported.headers["content-disposition"]
     assert json.loads(exported.body)["record"]["text"] == "Keys on passenger seat."
-    status = json.loads(asyncio.run(api.session_status(result["session_id"])).body)
+    status = json.loads(asyncio.run(api.memories.session_status(result["session_id"])).body)
     assert status["query_allowed"] is True and status["query_ready"] is True
 
 
 def test_import_runs_off_the_api_event_loop(service, monkeypatch):
-    import api_server as api
+    import api.em2mem as api
     main_thread = threading.get_ident()
     threads = []
     def receive(*args):
@@ -161,14 +161,14 @@ def test_import_runs_off_the_api_event_loop(service, monkeypatch):
         time.sleep(.02)
         return {"status": "queued"}
     monkeypatch.setattr(service, "receive", receive)
-    monkeypatch.setattr(api, "_memory_import_service", lambda: service)
+    monkeypatch.setattr(api.common, "_memory_import_service", lambda: service)
     file = UploadFile(file=io.BytesIO(b"abc"), filename="a.txt")
-    asyncio.run(api.create_memory_import(Request({"type": "http", "headers": []}), file, "auto", ""))
+    asyncio.run(api.memories.create_memory_import(Request({"type": "http", "headers": []}), file, "auto", ""))
     assert threads and threads[0] != main_thread
 
 
 def test_untimed_prompt_does_not_present_an_observed_zero_second():
-    from online_evidence_content import prompt_evidence
+    from harnesses.em2mem_online.retrieval.evidence_content import prompt_evidence
     result, _ = prompt_evidence("Where are the keys?", [{"caption": "Keys are on the seat.", "start_time": 0, "end_time": 0,
         "metadata": {"timestamp_known": False}}])
     assert result[0]["time"] == [None, None]
@@ -177,9 +177,9 @@ def test_untimed_prompt_does_not_present_an_observed_zero_second():
 
 def test_real_http_multipart_and_download_match_frontend(service, monkeypatch):
     import httpx
-    import api_server as api
-    monkeypatch.setattr(api, "ONLINE_SESSIONS_DIR", service.root)
-    monkeypatch.setattr(api, "_memory_import_service", lambda: service)
+    import api.em2mem as api
+    monkeypatch.setattr(api.common, "ONLINE_SESSIONS_DIR", service.root)
+    monkeypatch.setattr(api.common, "_memory_import_service", lambda: service)
     async def run():
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=api.app), base_url="http://test") as client:
             uploaded = await client.post("/memory-imports", files={"file": ("a.txt", b"A red backpack.", "text/plain")},
@@ -206,8 +206,8 @@ def test_real_http_multipart_and_download_match_frontend(service, monkeypatch):
 
 
 def test_export_uses_latest_edited_snapshot(service):
-    from online_memory_view.service import LongTermMemoryViewService
-    from online_memory_edit.service import MemoryEditService
+    from harnesses.em2mem_online.memory.view.service import LongTermMemoryViewService
+    from harnesses.em2mem_online.memory.edit.service import MemoryEditService
     receipt = service.receive(io.BytesIO(b"A red bag is on the seat."), "a.txt")
     service.run(receipt["task_id"])
     sid = receipt["session_id"]

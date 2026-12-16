@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class QueryBody(BaseModel):
-    question: str
+    question: str = Field(min_length=1, max_length=16384)
     mode: str = "auto"
     include_evidence: bool = True
-    max_evidence: int = 6
+    max_evidence: int = Field(6, ge=1, le=64)
 
 
 class ProactiveTickBody(BaseModel):
