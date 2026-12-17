@@ -27,6 +27,8 @@ RUN python -m pip install --upgrade pip setuptools wheel \
     && python -m pip install -e .
 
 COPY src/backend/ ./
+# Load the retrieval dependencies that the API otherwise imports on first use.
+RUN python -c "from online_query.query_engine import _em2mem_classes; _em2mem_classes()"
 COPY docker/backend-entrypoint.sh /usr/local/bin/backend-entrypoint
 COPY docker/backend-worker-entrypoint.sh /usr/local/bin/backend-worker-entrypoint
 RUN find scripts -type f -name '*.sh' -exec sed -i 's/\r$//' {} + \

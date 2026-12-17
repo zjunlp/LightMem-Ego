@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/HippoRAG/src")
 from em2mem.embedding.embedding_wrapper import EmbeddingModel
 from em2mem.memory.episodic.EpisodicMemory_rag import EpisodicMemoryRAG
 from em2mem.memory.semantic.memory import SemanticMemory
-from online_evidence_content import query_terms, query_focus, target_signals
+from online_evidence_content import prompt_evidence, query_terms, query_focus, target_signals
+from online_memory_transfer import parse_memory
 
 
 class CountingEncoder:
@@ -26,6 +27,20 @@ def wrapper():
     encoder = CountingEncoder()
     embedding._text_model = encoder
     return embedding, encoder
+
+
+def test_imported_captions_distinguish_unknown_time_from_observed_zero():
+    rows = parse_memory(b'["Keys on the seat.", {"text":"Door opens.", "start":0}]', "memories.json")
+    episodic = EpisodicMemoryRAG(wrapper()[0], None, None)
+    episodic.load_captions_from_data({"30sec": rows})
+    items = [
+        {"caption": entry.text, "start_time": entry.start_time, "end_time": entry.end_time,
+         "metadata": entry.metadata}
+        for entry in episodic.captions["30sec"]
+    ]
+    evidence, _ = prompt_evidence("Where are the keys?", items)
+    assert evidence[0]["time"] == [None, None]
+    assert evidence[1]["time"] == ["00000000", "00000000"]
 
 
 def test_episodic_and_semantic_search_share_encoding_but_keep_their_normalization():

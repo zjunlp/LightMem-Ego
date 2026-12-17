@@ -669,6 +669,14 @@ def _session_config_path(session_dir: Path, config: dict[str, Any], key: str) ->
     return path if path.is_absolute() else session_dir / path
 
 
+def _mock_visual_backend(config: dict[str, Any]) -> bool:
+    # Mock vectors encode file paths. Never use them as evidence, even if a
+    # session was built under a different backend from the current worker.
+    return any(str(backend).strip().lower() == "mock" for backend in (
+        config.get("visual_embedding_backend"), os.getenv("EM2MEM_VISUAL_BACKEND"),
+    ))
+
+
 def _load_memory_config(session_dir: Path) -> tuple[Path, dict[str, Any]]:
     memory_config_path = session_dir / "em2mem" / "memory_config.json"
     if not memory_config_path.exists():
@@ -2289,7 +2297,7 @@ class LoadedQueryEngine:
                 cache_write_enabled=cache_write_enabled,
                 cache_context=cache_context,
             )
-        if retrieval_mode == "visual_only":
+        if retrieval_mode == "visual_only" and self.visual_ready:
             result = self._query_visual_only(
                 question=question,
                 search_question=resolved_question,
@@ -2402,19 +2410,16 @@ class LoadedQueryEngine:
         memory_results: dict[str, Any] = {}
         fusion_result: dict[str, Any] = {"final_evidence": [], "fusion_summary": {}}
         memory_fusion_ms = 0
-        visual_fallback = False
+        visual_fallback = retrieval_mode in {"hybrid", "visual_only"} and not self.visual_ready
         visual_retrieval_ms = 0
         fusion_ms = 0
         final_answer = ""
         final_raw_qa = qa_result
         generation_ms: int | None = None
 
-        if retrieval_mode == "hybrid":
+        if retrieval_mode == "hybrid" and self.visual_ready:
             visual_start = time.perf_counter()
-            if self.visual_ready:
-                visual_results = self._retrieve_visual(resolved_question, visual_top_k)
-            else:
-                visual_fallback = True
+            visual_results = self._retrieve_visual(resolved_question, visual_top_k)
             visual_retrieval_ms = _ms(visual_start)
             fusion_start = time.perf_counter()
             fused_results = self._fuse_results(
@@ -2793,24 +2798,6 @@ class LoadedQueryEngine:
         stream_handler: Any = None,
     ) -> dict[str, Any]:
         short_term_results = short_term_results or []
-        if not self.visual_ready:
-            result = self.query(
-                question=question,
-                top_k=top_k,
-                latency=latency,
-                use_image_evidence=use_image_evidence,
-                max_image_frames=max_image_evidence,
-                retrieval_mode="text_only",
-                use_interaction_cache=False,
-                cache_mode="off",
-            )
-            result["retrieval_mode"] = "visual_only"
-            result["visual_fallback"] = True
-            result["visual_embedding_ready"] = False
-            result["visual_results"] = []
-            result["fused_results"] = []
-            return result
-
         self.touch()
         self.query_count += 1
         visual_start = time.perf_counter()
@@ -3400,7 +3387,7 @@ class LoadedQueryEngine:
         return results
 
     def _retrieve_visual(self, question: str, top_k: int) -> list[dict[str, Any]]:
-        if not self.visual_ready or self.visual_index is None:
+        if not self.visual_ready or self.visual_index is None or _mock_visual_backend(self.memory_config):
             return []
         runtime = get_global_vlm2vec_runtime(
             backend=self.memory_config.get("visual_embedding_backend"),
@@ -3748,7 +3735,7 @@ def load_query_engine(
         raise RuntimeError("no ready long-term memory snapshot for strict load-only query")
     query_args = dict(config.get("query_rag_args", {}) or {})
     subject = str(query_args.get("subject") or session_id)
-    default_query_model = os.getenv("EM2MEM_QUERY_LLM_MODEL") or os.getenv("OPENAI_MODEL") or "gpt-5.4"
+    default_query_model = os.getenv("EM2MEM_QUERY_LLM_MODEL") or os.getenv("OPENAI_MODEL")
     retriever_model_name = str(
         os.getenv("EM2MEM_QUERY_RETRIEVER_MODEL")
         or default_query_model
@@ -3761,6 +3748,11 @@ def load_query_engine(
         or default_query_model
         or query_args.get("respond_model")
         or retriever_model_name
+    )
+    # Sidecar filenames belong to the published memory, independent of the
+    # LLM selected for this query. Older sessions may omit the build model.
+    artifact_model_name = str(
+        query_args.get("retriever_model") or os.getenv("EM2MEM_MEMORY_MODEL") or retriever_model_name
     )
 
     episodic_caption_root = _session_path(session_dir, query_args.get("episodic_caption_root"))
@@ -3812,14 +3804,14 @@ def load_query_engine(
     else:
         episodic_triplet_files, episodic_graph_files = query_rag.build_episodic_sidecar_file_maps(
             episodic_sidecar_root,
-            retriever_model_name,
+            artifact_model_name,
         )
         episodic_triplet_files = query_rag.filter_existing_files(episodic_triplet_files)
         episodic_graph_files = query_rag.filter_existing_files(episodic_graph_files)
     semantic_path = None
     semantic_results = []
     try:
-        semantic_path = query_rag.resolve_semantic_path(semantic_root, retriever_model_name)
+        semantic_path = query_rag.resolve_semantic_path(semantic_root, artifact_model_name)
     except FileNotFoundError as exc:
         config["semantic_memory_ready"] = False
         config["semantic_load_warning"] = str(exc)
@@ -3835,8 +3827,9 @@ def load_query_engine(
         user_specified=visual_evidence_file,
     )
     visual_evidence_data = query_rag.load_json(inferred_visual_evidence or episodic_caption_files["30sec"])
+    use_visual_embeddings = not _mock_visual_backend(config)
     visual_embeddings_path = None
-    if visual_root:
+    if use_visual_embeddings and visual_root:
         candidate_visual_path = Path(visual_root) / "visual_embeddings.pkl"
         if candidate_visual_path.exists():
             visual_embeddings_path = str(candidate_visual_path)
@@ -3867,7 +3860,7 @@ def load_query_engine(
     visual_index: VisualSearchIndex | None = None
     visual_embedding_model = None
     visual_version = int(config.get("visual_version") or 0)
-    if config.get("visual_embedding_ready"):
+    if use_visual_embeddings and config.get("visual_embedding_ready"):
         try:
             visual_items_path = _session_config_path(session_dir, config, "visual_items_path")
             visual_mapping_path = _session_config_path(session_dir, config, "visual_id_mapping_path")

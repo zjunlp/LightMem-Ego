@@ -9,10 +9,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from online_memory import build_online_em2mem_memory
-from online_memory_incremental import IncrementalMemoryAppender
+from online_memory_edit.lock import session_memory_mutation_lock
+from online_memory_incremental import IncrementalAppendResult, IncrementalMemoryAppender
 from online_pipeline.runtime_state import WorkerTaskHeartbeat, get_pipeline_mode, refresh_session_pipeline_state, write_worker_runtime
 from online_pipeline.stream_timeline import append_timeline_event
-from online_preprocess.io_utils import read_json, utc_now_iso, write_json, write_json_atomic, write_status
+from online_preprocess.io_utils import read_json, utc_now_iso, write_json_atomic, write_status
 from online_preprocess.task_queue import claim_memory_task, enqueue_query_warmup_task, enqueue_visual_task, ensure_queue_dirs, finish_memory_task, list_queued_memory_tasks
 from online_retrieval_scheme import normalize_long_term_retrieval_scheme
 
@@ -35,25 +36,26 @@ def _log_stage(session_id: str, stage: str, **fields: object) -> None:
 
 def _mark_component_lagging(session_dir: Path, *, component: str, error: str, task_id: str | None = None) -> None:
     memory_config_path = session_dir / "em2mem" / "memory_config.json"
-    config = read_json(memory_config_path, default={})
-    if not isinstance(config, dict):
-        return
-    config["memory_build_state"] = "ready_with_warnings" if (
-        config.get("latest_fast_ready_version") or config.get("latest_ready_memory_version")
-    ) else "failed"
-    config[f"{component}_lagging"] = True
-    config[f"{component}_error"] = error
-    config[f"{component}_failed_at"] = utc_now_iso()
-    if task_id:
-        config["last_failed_task_id"] = task_id
-    lag = config.get("lag") if isinstance(config.get("lag"), dict) else {}
-    lag[f"{component}_lagging"] = True
-    config["lag"] = lag
-    readiness = config.get("readiness") if isinstance(config.get("readiness"), dict) else {}
-    readiness[f"{component}_ready"] = False
-    config["readiness"] = readiness
-    config["updated_at"] = utc_now_iso()
-    write_json_atomic(memory_config_path, config)
+    with session_memory_mutation_lock(session_dir):
+        config = read_json(memory_config_path, default={})
+        if not isinstance(config, dict):
+            return
+        config["memory_build_state"] = "ready_with_warnings" if (
+            config.get("latest_fast_ready_version") or config.get("latest_ready_memory_version")
+        ) else "failed"
+        config[f"{component}_lagging"] = True
+        config[f"{component}_error"] = error
+        config[f"{component}_failed_at"] = utc_now_iso()
+        if task_id:
+            config["last_failed_task_id"] = task_id
+        lag = config.get("lag") if isinstance(config.get("lag"), dict) else {}
+        lag[f"{component}_lagging"] = True
+        config["lag"] = lag
+        readiness = config.get("readiness") if isinstance(config.get("readiness"), dict) else {}
+        readiness[f"{component}_ready"] = False
+        config["readiness"] = readiness
+        config["updated_at"] = utc_now_iso()
+        write_json_atomic(memory_config_path, config)
 
 
 def _build_retrieval_artifacts(
@@ -78,18 +80,19 @@ def _build_retrieval_artifacts(
         )
         engine.close()
         memory_config_path = sessions_root / session_id / "em2mem" / "memory_config.json"
-        config = read_json(memory_config_path, default={})
-        if isinstance(config, dict):
-            config["hipporag_cache_ready"] = True
-            config["episodic_index_ready"] = True
-            config["retrieval_artifacts_ready"] = True
-            config["retrieval_artifacts_built_at"] = utc_now_iso()
-            config["default_long_term_retrieval_scheme"] = long_term_retrieval_scheme
-            schemes = list(config.get("retrieval_artifact_schemes") or [])
-            if long_term_retrieval_scheme not in schemes:
-                schemes.append(long_term_retrieval_scheme)
-            config["retrieval_artifact_schemes"] = schemes
-            write_json(memory_config_path, config)
+        with session_memory_mutation_lock(sessions_root / session_id):
+            config = read_json(memory_config_path, default={})
+            if isinstance(config, dict):
+                config["hipporag_cache_ready"] = True
+                config["episodic_index_ready"] = True
+                config["retrieval_artifacts_ready"] = True
+                config["retrieval_artifacts_built_at"] = utc_now_iso()
+                config["default_long_term_retrieval_scheme"] = long_term_retrieval_scheme
+                schemes = list(config.get("retrieval_artifact_schemes") or [])
+                if long_term_retrieval_scheme not in schemes:
+                    schemes.append(long_term_retrieval_scheme)
+                config["retrieval_artifact_schemes"] = schemes
+                write_json_atomic(memory_config_path, config)
     finally:
         if old_strict is None:
             os.environ.pop("EM2MEM_QUERY_STRICT_LOAD_ONLY", None)
@@ -159,6 +162,19 @@ def _memory_update_mode(task: dict, args: argparse.Namespace) -> str:
 
 def _full_rebuild_allowed() -> bool:
     return _env_bool("EM2MEM_ALLOW_FULL_REBUILD_FALLBACK", False)
+
+
+def _append_status(result: IncrementalAppendResult) -> tuple[str, str, str | None]:
+    if result.status in {"failed", "partial"}:
+        error = result.message or "Some episodes could not be appended"
+        if result.failed_episode_ids:
+            error += f" ({', '.join(result.failed_episode_ids)})"
+        return result.status, f"memory_incremental_{result.status}", error
+    if result.graph_lagging or result.semantic_lagging:
+        return "done", "memory_incremental_graph_semantic_pending", None
+    if not result.snapshot_path:
+        return "done", "memory_incremental_unchanged", None
+    return "done", "memory_incremental_ready", None
 
 
 def _parse_iso_datetime(value: object) -> datetime | None:
@@ -449,42 +465,56 @@ def run_worker(args: argparse.Namespace) -> None:
                             source=source,
                             verbose=args.verbose,
                         )
+                task_error = None
+                event_type = "memory_build_done"
+                should_warm = True
                 if incremental_result is not None:
+                    status, stage, task_error = _append_status(incremental_result)
+                    event_type = f"memory_append_{status}"
+                    # A failed or duplicate append can still report an older ready version.
+                    should_warm = bool(
+                        status != "failed" and incremental_result.fast_memory_version
+                        and (incremental_result.appended_episode_ids or incremental_result.repaired_episode_ids)
+                    )
                     _log_stage(
                         session_id,
                         "component_versions_update",
+                        status=incremental_result.status,
                         fast_version=incremental_result.fast_memory_version,
                         semantic_lagging=incremental_result.semantic_lagging,
                         graph_lagging=incremental_result.graph_lagging,
                         visual_lagging=incremental_result.visual_lagging,
                     )
-                    write_status(
-                        session_dir=session_dir,
-                        session_id=session_id,
-                        status="done",
-                        stage="memory_incremental_ready",
-                        progress=100,
-                        error=None,
-                        outputs=incremental_result.to_dict(),
-                    )
+                    # Visual completion also merges outputs into this session's status.
+                    with session_memory_mutation_lock(session_dir):
+                        write_status(
+                            session_dir=session_dir,
+                            session_id=session_id,
+                            status=status,
+                            stage=stage,
+                            progress=100,
+                            error=task_error,
+                            outputs=incremental_result.to_dict(),
+                        )
                 if incremental_result is None and args.auto_visual_embedding and not bool(task.get("skip_online_visual_embedding", False)):
                     _log_stage(session_id, "visual_enqueue", backend=args.visual_backend)
                     try:
-                        visual_task_path = enqueue_visual_task(
-                            project_root=project_root,
-                            session_id=session_id,
-                            backend=args.visual_backend,
-                            force=bool(task.get("force_visual_embedding", True)),
-                        )
-                        memory_config_path = session_dir / "em2mem" / "memory_config.json"
-                        config = read_json(memory_config_path, default={})
-                        if isinstance(config, dict):
-                            config["visual_embedding_ready"] = False
-                            config["visual_lagging"] = True
-                            config["visual_task_path"] = str(visual_task_path)
-                            config["memory_build_state"] = "ready_with_warnings"
-                            config["updated_at"] = utc_now_iso()
-                            write_json_atomic(memory_config_path, config)
+                        with session_memory_mutation_lock(session_dir):
+                            visual_task_path = enqueue_visual_task(
+                                project_root=project_root,
+                                session_id=session_id,
+                                backend=args.visual_backend,
+                                force=bool(task.get("force_visual_embedding", True)),
+                            )
+                            memory_config_path = session_dir / "em2mem" / "memory_config.json"
+                            config = read_json(memory_config_path, default={})
+                            if isinstance(config, dict):
+                                config["visual_embedding_ready"] = False
+                                config["visual_lagging"] = True
+                                config["visual_task_path"] = str(visual_task_path)
+                                config["memory_build_state"] = "ready_with_warnings"
+                                config["updated_at"] = utc_now_iso()
+                                write_json_atomic(memory_config_path, config)
                         _log_stage(
                             session_id,
                             "visual_build",
@@ -535,14 +565,20 @@ def run_worker(args: argparse.Namespace) -> None:
                             returncode=retrieval_result.get("returncode"),
                             long_term_retrieval_scheme=retrieval_result.get("long_term_retrieval_scheme"),
                         )
+                        if retrieval_result.get("status") == "failed":
+                            code = retrieval_result.get("returncode")
+                            raise RuntimeError(f"Retrieval index build failed (exit code {code})")
+                # The queue is binary. Retain incomplete batches for diagnosis
+                # while the append log lets retries skip already published episodes.
                 finish_memory_task(
                     project_root,
                     claimed_path,
                     task,
-                    status="done",
+                    status="failed" if task_error else "done",
+                    error=task_error,
                     result=incremental_result.to_dict() if incremental_result is not None else None,
                 )
-                if _env_bool("EM2MEM_AUTO_QUERY_WARMUP_ON_MEMORY_READY", True):
+                if should_warm and _env_bool("EM2MEM_AUTO_QUERY_WARMUP_ON_MEMORY_READY", True):
                     try:
                         warmup_task_path = enqueue_query_warmup_task(
                             project_root,
@@ -561,7 +597,7 @@ def run_worker(args: argparse.Namespace) -> None:
                         print(f"[memory_worker] query warmup enqueue failed session={session_id}: {exc}", flush=True)
                 append_timeline_event(
                     session_dir,
-                    "memory_append_done" if incremental_result is not None else "memory_build_done",
+                    event_type,
                     metadata={
                         "task_id": str(task.get("task_id") or claimed_path.stem),
                         "update_mode": update_mode,
@@ -571,34 +607,33 @@ def run_worker(args: argparse.Namespace) -> None:
                 refresh_session_pipeline_state(session_dir)
             except Exception as exc:
                 memory_config_path = session_dir / "em2mem" / "memory_config.json"
-                if memory_config_path.exists():
-                    config = read_json(memory_config_path, default={})
-                    if isinstance(config, dict):
-                        if config.get("memory_build_state") == "waiting":
-                            config["last_waiting_error"] = str(exc)
-                            config["last_waiting_at"] = utc_now_iso()
-                        elif config.get("latest_fast_ready_version") or config.get("latest_ready_memory_version"):
-                            config["memory_build_state"] = "ready_with_warnings"
-                            config["last_build_error"] = str(exc)
-                            config["last_build_failed_at"] = utc_now_iso()
-                            config["last_failed_task_id"] = str(task.get("task_id") or claimed_path.stem)
-                        else:
-                            config["memory_build_state"] = "failed"
-                            config["last_build_error"] = str(exc)
-                            config["last_build_failed_at"] = utc_now_iso()
-                        write_json(memory_config_path, config)
-                waiting = False
-                if memory_config_path.exists():
-                    config = read_json(memory_config_path, default={})
-                    waiting = isinstance(config, dict) and config.get("memory_build_state") == "waiting"
-                write_status(
-                    session_dir=session_dir,
-                    session_id=session_id,
-                    status="processing" if waiting else "failed",
-                    stage="memory_waiting_for_mst_consolidation" if waiting else "memory_worker",
-                    progress=90 if waiting else 100,
-                    error=None if waiting else str(exc),
-                )
+                with session_memory_mutation_lock(session_dir):
+                    waiting = False
+                    if memory_config_path.exists():
+                        config = read_json(memory_config_path, default={})
+                        if isinstance(config, dict):
+                            waiting = config.get("memory_build_state") == "waiting"
+                            if waiting:
+                                config["last_waiting_error"] = str(exc)
+                                config["last_waiting_at"] = utc_now_iso()
+                            elif config.get("latest_fast_ready_version") or config.get("latest_ready_memory_version"):
+                                config["memory_build_state"] = "ready_with_warnings"
+                                config["last_build_error"] = str(exc)
+                                config["last_build_failed_at"] = utc_now_iso()
+                                config["last_failed_task_id"] = str(task.get("task_id") or claimed_path.stem)
+                            else:
+                                config["memory_build_state"] = "failed"
+                                config["last_build_error"] = str(exc)
+                                config["last_build_failed_at"] = utc_now_iso()
+                            write_json_atomic(memory_config_path, config)
+                    write_status(
+                        session_dir=session_dir,
+                        session_id=session_id,
+                        status="processing" if waiting else "failed",
+                        stage="memory_waiting_for_mst_consolidation" if waiting else "memory_worker",
+                        progress=90 if waiting else 100,
+                        error=None if waiting else str(exc),
+                    )
                 finish_memory_task(project_root, claimed_path, task, status="failed", error=str(exc))
                 write_worker_runtime(
                     project_root,
