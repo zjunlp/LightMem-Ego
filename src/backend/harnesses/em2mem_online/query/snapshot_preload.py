@@ -13,6 +13,9 @@ class SnapshotPreloader:
     """One reader per active stream. No backlog of stale versions or queued questions."""
 
     def __init__(self, directory, profile, *, report=None, interval=1.0):
+        from em2mem.embedding.snapshot_vectors import SnapshotVectors
+
+        self.vectors = SnapshotVectors()
         self.directory = directory
         self.profile = profile
         self.cache = profile.engine_cache
@@ -66,10 +69,11 @@ class SnapshotPreloader:
             from .frame_index import warm_frame_index
 
             with self.cache.borrow(self.directory.name, lambda sid: load_query_engine(
-                    sid, sessions_root=self.directory.parent)) as (engine, hit, _):
+                    sid, sessions_root=self.directory.parent, preload_frames=True, snapshot_vectors=self.vectors)) as (engine, hit, _):
                 self._last_path = engine.memory_config.get("latest_snapshot_path")
                 version = engine.active_query_memory_version
-                warm_frame_index(engine)
+                if hit:
+                    warm_frame_index(engine)
             status = "cached" if hit else "loaded"
         except Exception as error:
             version = data.get("latest_snapshot_version")

@@ -1,0 +1,1049 @@
+{
+  "cpu": {
+    "files": [
+      "frame_000000.jpg",
+      "frame_000037.jpg",
+      "frame_000078.jpg",
+      "frame_000110.jpg",
+      "frame_000141.jpg",
+      "frame_000172.jpg",
+      "frame_000204.jpg",
+      "frame_000231.jpg",
+      "frame_000255.jpg",
+      "frame_000281.jpg",
+      "frame_000311.jpg",
+      "frame_000334.jpg",
+      "frame_000360.jpg",
+      "frame_000394.jpg",
+      "frame_000426.jpg",
+      "frame_000450.jpg"
+    ],
+    "repeats": 15,
+    "qa_old_8": {
+      "blocks": 8,
+      "payload_bytes": 234421,
+      "cold_ms": 49.525,
+      "repeat_ms": 50.408
+    },
+    "qa_new_8": {
+      "blocks": 8,
+      "payload_bytes": 213321,
+      "cold_ms": 19.437,
+      "repeat_ms": 0.925
+    },
+    "event_old_8": {
+      "blocks": 8,
+      "payload_bytes": 1099649,
+      "cold_ms": 2.518,
+      "repeat_ms": 2.453
+    },
+    "event_new_8": {
+      "blocks": 8,
+      "payload_bytes": 366945,
+      "cold_ms": 42.561,
+      "repeat_ms": 1.289
+    },
+    "event_new_16": {
+      "blocks": 8,
+      "payload_bytes": 385702,
+      "cold_ms": 39.969,
+      "repeat_ms": 1.934
+    }
+  },
+  "replay": [
+    {
+      "id": 1,
+      "model": "gpt-4.1-mini",
+      "codec": "legacy_qa",
+      "frames": [
+        0.0,
+        225.0
+      ],
+      "ttft_s": 3.877,
+      "total_s": 3.99,
+      "answer": "视频开头介绍的基准叫IPI Bench，结尾标语中与该基准并列出现的智能体叫IPI-Agent。"
+    },
+    {
+      "id": 1,
+      "model": "gpt-4.1-mini",
+      "codec": "new_qa",
+      "frames": [
+        0.0,
+        225.0
+      ],
+      "ttft_s": 2.993,
+      "total_s": 3.169,
+      "answer": "视频开头介绍的基准叫IPI Bench，结尾标语中与该基准并列出现的智能体叫IPI-Agent。"
+    },
+    {
+      "id": 1,
+      "model": "gpt-4o-mini",
+      "codec": "new_qa",
+      "frames": [
+        0.0,
+        225.0
+      ],
+      "ttft_s": 7.992,
+      "total_s": 8.057,
+      "answer": "基准叫“IPIBench”，与之并列的智能体叫“IPI-Agent”。"
+    },
+    {
+      "id": 2,
+      "model": "gpt-4.1-mini",
+      "codec": "new_qa",
+      "frames": [
+        55.5,
+        53.0,
+        56.0
+      ],
+      "ttft_s": 4.751,
+      "total_s": 4.881,
+      "answer": "第55秒左右的户外道路上演示的是一个人失去平衡并摔倒的动作；第95秒左右的体育场里缺失对应证据。"
+    },
+    {
+      "id": 2,
+      "model": "gpt-4o-mini",
+      "codec": "new_qa",
+      "frames": [
+        55.5,
+        53.0,
+        56.0
+      ],
+      "ttft_s": 6.407,
+      "total_s": 6.474,
+      "answer": "缺失对应证据，无法判断55秒和95秒的动作。"
+    },
+    {
+      "id": 2,
+      "model": "gpt-4.1-mini",
+      "codec": "legacy_qa",
+      "frames": [
+        55.5,
+        53.0,
+        56.0
+      ],
+      "ttft_s": 5.82,
+      "total_s": 5.95,
+      "answer": "第55秒左右的户外道路上演示的是一个人在跑步过程中失去平衡并摔倒；第95秒左右的体育场里的动作缺失，无法判断。"
+    },
+    {
+      "id": 3,
+      "model": "gpt-4o-mini",
+      "codec": "new_qa",
+      "frames": [
+        74.5,
+        155.0,
+        73.0
+      ],
+      "ttft_s": 4.321,
+      "total_s": 4.383,
+      "answer": "缺失对应证据，无法确定第75秒和第155秒的家电类型。"
+    },
+    {
+      "id": 3,
+      "model": "gpt-4.1-mini",
+      "codec": "legacy_qa",
+      "frames": [
+        74.5,
+        155.0,
+        73.0
+      ],
+      "ttft_s": 4.394,
+      "total_s": 4.519,
+      "answer": "约第75秒的第一视角厨房画面中打开了冰箱，约第155秒的第一视角厨房画面中也打开了冰箱。"
+    },
+    {
+      "id": 3,
+      "model": "gpt-4.1-mini",
+      "codec": "new_qa",
+      "frames": [
+        74.5,
+        155.0,
+        73.0
+      ],
+      "ttft_s": 2.561,
+      "total_s": 2.685,
+      "answer": "约第75秒的第一视角厨房画面中打开了冰箱，约第155秒的第一视角厨房画面中也打开了冰箱。"
+    },
+    {
+      "id": 4,
+      "model": "gpt-4.1-mini",
+      "codec": "legacy_qa",
+      "frames": [
+        120.0,
+        148.0,
+        117.5,
+        136.5
+      ],
+      "ttft_s": 2.764,
+      "total_s": 3.27,
+      "answer": "先出现穿红衣服坐在桌旁的人，后出现机器里烘烤的面包。  \n穿红衣服坐在桌旁的人出现在117.5秒和120.0秒的画面中；机器里烘烤的面包出现在136.5秒和148.0秒的画面中。"
+    },
+    {
+      "id": 4,
+      "model": "gpt-4.1-mini",
+      "codec": "new_qa",
+      "frames": [
+        120.0,
+        148.0,
+        117.5,
+        136.5
+      ],
+      "ttft_s": 4.243,
+      "total_s": 4.539,
+      "answer": "仅凭所给视频截图，先出现穿红衣服坐在桌旁的人，后出现机器里烘烤的面包。  \n描述两幕：  \n穿红衣服坐在桌旁的人出现在117.5秒和120.0秒的截图中；机器里烘烤的面包出现在136.5秒和148.0秒的截图中。"
+    },
+    {
+      "id": 4,
+      "model": "gpt-4o-mini",
+      "codec": "new_qa",
+      "frames": [
+        120.0,
+        148.0,
+        117.5,
+        136.5
+      ],
+      "ttft_s": 7.537,
+      "total_s": 7.608,
+      "answer": "缺失证据，无法判断先出现红衣服的人还是烘烤的面包。"
+    },
+    {
+      "id": 5,
+      "model": "gpt-4.1-mini",
+      "codec": "new_qa",
+      "frames": [
+        102.5,
+        210.0,
+        100.0,
+        208.5
+      ],
+      "ttft_s": 4.682,
+      "total_s": 4.765,
+      "answer": "跳高比赛先出现，场景是在体育场的跳高比赛现场；三文鱼烤串随后出现，场景是在厨房或烧烤环境中。"
+    },
+    {
+      "id": 5,
+      "model": "gpt-4o-mini",
+      "codec": "new_qa",
+      "frames": [
+        102.5,
+        210.0,
+        100.0,
+        208.5
+      ],
+      "ttft_s": 8.554,
+      "total_s": 8.623,
+      "answer": "缺失证据，无法判断跳高比赛和三文鱼烤串的场景先后。"
+    },
+    {
+      "id": 5,
+      "model": "gpt-4.1-mini",
+      "codec": "legacy_qa",
+      "frames": [
+        102.5,
+        210.0,
+        100.0,
+        208.5
+      ],
+      "ttft_s": 6.597,
+      "total_s": 6.682,
+      "answer": "跳高比赛先出现，场景是奥运会体育场；三文鱼烤串后出现，场景是厨房或烹饪环境。"
+    },
+    {
+      "id": 6,
+      "model": "gpt-4o-mini",
+      "codec": "new_qa",
+      "frames": [
+        135.0,
+        205.0,
+        136.5,
+        206.5,
+        137.0,
+        207.0
+      ],
+      "ttft_s": 7.685,
+      "total_s": 7.747,
+      "answer": "第135秒左右展示了面包，第205秒左右展示了烤三文鱼串。"
+    },
+    {
+      "id": 6,
+      "model": "gpt-4.1-mini",
+      "codec": "legacy_qa",
+      "frames": [
+        135.0,
+        205.0,
+        136.5,
+        206.5,
+        137.0,
+        207.0
+      ],
+      "ttft_s": 7.726,
+      "total_s": 7.81,
+      "answer": "第135秒左右展示的是面包片放入烤面包机中，第205秒左右展示的是烤野生三文鱼串。"
+    },
+    {
+      "id": 6,
+      "model": "gpt-4.1-mini",
+      "codec": "new_qa",
+      "frames": [
+        135.0,
+        205.0,
+        136.5,
+        206.5,
+        137.0,
+        207.0
+      ],
+      "ttft_s": 3.116,
+      "total_s": 3.287,
+      "answer": "第135秒左右展示的是面包片放入烤面包机中，第205秒左右展示的是烤野生三文鱼串。"
+    },
+    {
+      "id": 7,
+      "model": "gpt-4.1-mini",
+      "codec": "legacy_qa",
+      "frames": [
+        223.0,
+        224.0
+      ],
+      "ttft_s": 1.663,
+      "total_s": 1.769,
+      "answer": "最后的幻灯片里提到了两个项目：IPIBench和IPI-Agent。"
+    },
+    {
+      "id": 7,
+      "model": "gpt-4.1-mini",
+      "codec": "new_qa",
+      "frames": [
+        223.0,
+        224.0
+      ],
+      "ttft_s": 2.225,
+      "total_s": 2.331,
+      "answer": "最后的幻灯片里提到了两个项目：IPIBench和IPI-Agent。"
+    },
+    {
+      "id": 7,
+      "model": "gpt-4o-mini",
+      "codec": "new_qa",
+      "frames": [
+        223.0,
+        224.0
+      ],
+      "ttft_s": 17.116,
+      "total_s": 17.182,
+      "answer": "最后的幻灯片提到了“IPIBench”和“IPI-Agent”两个项目。"
+    },
+    {
+      "id": 8,
+      "model": "gpt-4.1-mini",
+      "codec": "new_qa",
+      "frames": [
+        120.0,
+        150.0,
+        30.5,
+        100.0,
+        180.0,
+        210.0,
+        60.0,
+        0.0
+      ],
+      "ttft_s": 5.641,
+      "total_s": 5.719,
+      "answer": "缺失明确证据表明红衣人买了一张去巴黎的机票。"
+    },
+    {
+      "id": 8,
+      "model": "gpt-4o-mini",
+      "codec": "new_qa",
+      "frames": [
+        120.0,
+        150.0,
+        30.5,
+        100.0,
+        180.0,
+        210.0,
+        60.0,
+        0.0
+      ],
+      "ttft_s": 8.351,
+      "total_s": 8.419,
+      "answer": "缺失。没有明确证据表明红衣人买了一张去巴黎的机票。"
+    },
+    {
+      "id": 8,
+      "model": "gpt-4.1-mini",
+      "codec": "legacy_qa",
+      "frames": [
+        120.0,
+        150.0,
+        30.5,
+        100.0,
+        180.0,
+        210.0,
+        60.0,
+        0.0
+      ],
+      "ttft_s": 6.832,
+      "total_s": 7.044,
+      "answer": "缺失明确证据表明红衣人买了一张去巴黎的机票。"
+    }
+  ],
+  "cpu_final": {
+    "files": [
+      "frame_000000.jpg",
+      "frame_000037.jpg",
+      "frame_000078.jpg",
+      "frame_000110.jpg",
+      "frame_000141.jpg",
+      "frame_000172.jpg",
+      "frame_000204.jpg",
+      "frame_000231.jpg",
+      "frame_000255.jpg",
+      "frame_000281.jpg",
+      "frame_000311.jpg",
+      "frame_000334.jpg",
+      "frame_000360.jpg",
+      "frame_000394.jpg",
+      "frame_000426.jpg",
+      "frame_000450.jpg"
+    ],
+    "repeats": 15,
+    "qa_old_8": {
+      "blocks": 8,
+      "payload_bytes": 234421,
+      "cold_ms": 55.526,
+      "repeat_ms": 51.448
+    },
+    "qa_new_8": {
+      "blocks": 8,
+      "payload_bytes": 213321,
+      "cold_ms": 19.037,
+      "repeat_ms": 0.929
+    },
+    "event_old_8": {
+      "blocks": 8,
+      "payload_bytes": 1099649,
+      "cold_ms": 2.464,
+      "repeat_ms": 2.34
+    },
+    "event_new_8": {
+      "blocks": 8,
+      "payload_bytes": 366945,
+      "cold_ms": 45.711,
+      "repeat_ms": 1.262
+    },
+    "event_new_16": {
+      "blocks": 8,
+      "payload_bytes": 385702,
+      "cold_ms": 41.091,
+      "repeat_ms": 1.827
+    }
+  },
+  "events": [
+    {
+      "start": 49.5,
+      "model": "gpt-4.1-mini",
+      "total_s": 13.435,
+      "caption": "A person walks along a curved road then loses balance and falls off the side onto dirt.",
+      "input_frames": 16,
+      "returned": 7,
+      "valid_unique": 7,
+      "accepted": [
+        {
+          "timestamp": 49.5,
+          "path": "frame_000099.jpg",
+          "description": "Person walking on curved paved road under blue sky with clouds."
+        },
+        {
+          "timestamp": 51.0,
+          "path": "frame_000102.jpg",
+          "description": "Person walking further along road, passing road warning sign."
+        },
+        {
+          "timestamp": 53.5,
+          "path": "frame_000107.jpg",
+          "description": "Person mid-stride on road, approaching bend with bushes nearby."
+        },
+        {
+          "timestamp": 55.5,
+          "path": "frame_000111.jpg",
+          "description": "Person walking away, side of road visible with dirt and bushes."
+        },
+        {
+          "timestamp": 56.5,
+          "path": "frame_000113.jpg",
+          "description": "Person partially off road, dust cloud begins to rise from side."
+        },
+        {
+          "timestamp": 58.0,
+          "path": "frame_000116.jpg",
+          "description": "Dust cloud enlarged as person falls off road beside dirt and bushes."
+        },
+        {
+          "timestamp": 59.0,
+          "path": "frame_000118.jpg",
+          "description": "Dust cloud at peak; fall impact visible but person obscured."
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "model": "gpt-4.1-mini",
+      "total_s": 12.826,
+      "caption": "Athlete in red and yellow uniform approaches and clears high jump bar, then celebrates.",
+      "input_frames": 16,
+      "returned": 16,
+      "valid_unique": 16,
+      "accepted": [
+        {
+          "timestamp": 90.0,
+          "path": "frame_000180.jpg",
+          "description": "Athlete crouching on pink high jump mat under stadium lights"
+        },
+        {
+          "timestamp": 90.5,
+          "path": "frame_000181.jpg",
+          "description": "Athlete standing near high jump bar preparing to jump"
+        },
+        {
+          "timestamp": 91.0,
+          "path": "frame_000182.jpg",
+          "description": "Athlete raising right arm, facing away from camera"
+        },
+        {
+          "timestamp": 92.0,
+          "path": "frame_000184.jpg",
+          "description": "Athlete with raised arm in front of crowd"
+        },
+        {
+          "timestamp": 93.0,
+          "path": "frame_000186.jpg",
+          "description": "Athlete running towards high jump bar on track"
+        },
+        {
+          "timestamp": 94.0,
+          "path": "frame_000188.jpg",
+          "description": "Athlete continuing approach, track and stadium in background"
+        },
+        {
+          "timestamp": 94.5,
+          "path": "frame_000189.jpg",
+          "description": "Athlete nearing jump with body slightly tilted forward"
+        },
+        {
+          "timestamp": 95.0,
+          "path": "frame_000190.jpg",
+          "description": "Athlete about to take off for high jump"
+        },
+        {
+          "timestamp": 95.5,
+          "path": "frame_000191.jpg",
+          "description": "Athlete mid-air clearing high jump bar with back facing down"
+        },
+        {
+          "timestamp": 96.5,
+          "path": "frame_000193.jpg",
+          "description": "Athlete landing on pink high jump mat"
+        },
+        {
+          "timestamp": 97.0,
+          "path": "frame_000194.jpg",
+          "description": "Athlete standing up wearing race bib"
+        },
+        {
+          "timestamp": 97.5,
+          "path": "frame_000195.jpg",
+          "description": "Athlete standing with head down and glasses visible"
+        },
+        {
+          "timestamp": 98.0,
+          "path": "frame_000196.jpg",
+          "description": "Athlete looking forward with crowd in background"
+        },
+        {
+          "timestamp": 99.0,
+          "path": "frame_000198.jpg",
+          "description": "Athlete slightly smiling, mid torso visible"
+        },
+        {
+          "timestamp": 100.0,
+          "path": "frame_000200.jpg",
+          "description": "Athlete clapping hands in celebration"
+        },
+        {
+          "timestamp": 101.0,
+          "path": "frame_000202.jpg",
+          "description": "Athlete smiling, facing right side of frame"
+        }
+      ]
+    },
+    {
+      "start": 129,
+      "model": "gpt-4.1-mini",
+      "total_s": 11.443,
+      "caption": "Person places two slices of bread into a toaster and they begin to toast.",
+      "input_frames": 16,
+      "returned": 7,
+      "valid_unique": 7,
+      "accepted": [
+        {
+          "timestamp": 129.0,
+          "path": "frame_000258.jpg",
+          "description": "Person holds a slice of bread near toaster slot."
+        },
+        {
+          "timestamp": 130.5,
+          "path": "frame_000261.jpg",
+          "description": "Person positions slice of bread closer to toaster slot."
+        },
+        {
+          "timestamp": 132.0,
+          "path": "frame_000264.jpg",
+          "description": "Hands inserting slice of bread into toaster."
+        },
+        {
+          "timestamp": 134.0,
+          "path": "frame_000268.jpg",
+          "description": "Two slices of bread partially inside toaster."
+        },
+        {
+          "timestamp": 136.5,
+          "path": "frame_000273.jpg",
+          "description": "Two slices fully placed on toaster tray."
+        },
+        {
+          "timestamp": 137.0,
+          "path": "frame_000274.jpg",
+          "description": "Toaster slot opening with bread inside."
+        },
+        {
+          "timestamp": 138.0,
+          "path": "frame_000276.jpg",
+          "description": "Slices of bread starting to toast inside toaster."
+        }
+      ]
+    }
+  ],
+  "wrapper_ms": {
+    "5e2ab60": [
+      [
+        52.198,
+        3.614
+      ],
+      [
+        37.512,
+        3.436
+      ],
+      [
+        35.428,
+        2.282
+      ],
+      [
+        38.773,
+        3.146
+      ],
+      [
+        37.65,
+        3.152
+      ],
+      [
+        37.11,
+        3.399
+      ],
+      [
+        38.319,
+        2.969
+      ],
+      [
+        36.763,
+        3.276
+      ],
+      [
+        36.758,
+        3.634
+      ],
+      [
+        36.885,
+        3.322
+      ],
+      [
+        35.977,
+        3.23
+      ],
+      [
+        36.169,
+        2.712
+      ],
+      [
+        37.423,
+        2.697
+      ],
+      [
+        36.616,
+        2.377
+      ],
+      [
+        37.096,
+        2.26
+      ],
+      [
+        36.715,
+        2.759
+      ],
+      [
+        51.17,
+        3.675
+      ],
+      [
+        38.916,
+        2.595
+      ],
+      [
+        36.955,
+        2.787
+      ],
+      [
+        37.63,
+        2.939
+      ],
+      [
+        35.738,
+        2.164
+      ],
+      [
+        37.303,
+        2.912
+      ],
+      [
+        35.857,
+        2.871
+      ],
+      [
+        36.113,
+        3.398
+      ],
+      [
+        35.885,
+        3.592
+      ],
+      [
+        34.396,
+        3.614
+      ],
+      [
+        37.168,
+        3.389
+      ],
+      [
+        35.917,
+        3.079
+      ],
+      [
+        36.419,
+        3.505
+      ],
+      [
+        36.951,
+        2.592
+      ],
+      [
+        36.916,
+        3.37
+      ],
+      [
+        36.177,
+        3.078
+      ]
+    ],
+    "new": [
+      [
+        37.249,
+        0.917
+      ],
+      [
+        27.66,
+        0.88
+      ],
+      [
+        25.935,
+        1.128
+      ],
+      [
+        25.713,
+        1.224
+      ],
+      [
+        26.609,
+        1.167
+      ],
+      [
+        25.495,
+        1.264
+      ],
+      [
+        26.976,
+        1.349
+      ],
+      [
+        25.752,
+        1.323
+      ],
+      [
+        24.649,
+        1.065
+      ],
+      [
+        25.511,
+        1.138
+      ],
+      [
+        33.662,
+        1.39
+      ],
+      [
+        30.808,
+        1.244
+      ],
+      [
+        30.099,
+        1.21
+      ],
+      [
+        30.017,
+        1.317
+      ],
+      [
+        30.352,
+        1.13
+      ],
+      [
+        30.948,
+        1.193
+      ],
+      [
+        37.52,
+        1.051
+      ],
+      [
+        26.486,
+        0.988
+      ],
+      [
+        25.614,
+        1.174
+      ],
+      [
+        25.793,
+        1.172
+      ],
+      [
+        24.399,
+        0.991
+      ],
+      [
+        25.539,
+        1.202
+      ],
+      [
+        24.104,
+        1.092
+      ],
+      [
+        25.025,
+        1.301
+      ],
+      [
+        25.508,
+        1.349
+      ],
+      [
+        26.169,
+        1.408
+      ],
+      [
+        27.419,
+        1.396
+      ],
+      [
+        27.241,
+        1.439
+      ],
+      [
+        27.04,
+        1.403
+      ],
+      [
+        26.74,
+        1.591
+      ],
+      [
+        25.51,
+        1.144
+      ],
+      [
+        25.219,
+        1.408
+      ]
+    ]
+  },
+  "interleaved_ms": {
+    "5e2ab60": [
+      [
+        42.296,
+        3.7
+      ],
+      [
+        38.602,
+        3.395
+      ],
+      [
+        39.291,
+        3.933
+      ],
+      [
+        36.613,
+        3.207
+      ],
+      [
+        37.726,
+        3.815
+      ],
+      [
+        37.71,
+        2.777
+      ],
+      [
+        36.83,
+        3.061
+      ],
+      [
+        35.769,
+        2.819
+      ],
+      [
+        38.812,
+        3.76
+      ],
+      [
+        37.046,
+        3.025
+      ],
+      [
+        38.382,
+        3.762
+      ],
+      [
+        38.571,
+        2.821
+      ],
+      [
+        38.421,
+        3.574
+      ],
+      [
+        36.52,
+        3.372
+      ],
+      [
+        37.453,
+        2.724
+      ],
+      [
+        38.15,
+        3.209
+      ]
+    ],
+    "new": [
+      [
+        37.891,
+        1.034
+      ],
+      [
+        40.697,
+        1.545
+      ],
+      [
+        33.244,
+        1.571
+      ],
+      [
+        57.577,
+        2.065
+      ],
+      [
+        51.775,
+        1.966
+      ],
+      [
+        59.287,
+        1.919
+      ],
+      [
+        50.699,
+        2.201
+      ],
+      [
+        62.23,
+        2.25
+      ],
+      [
+        51.694,
+        2.167
+      ],
+      [
+        60.686,
+        2.154
+      ],
+      [
+        50.364,
+        2.025
+      ],
+      [
+        62.059,
+        2.146
+      ],
+      [
+        49.864,
+        2.177
+      ],
+      [
+        61.917,
+        2.362
+      ],
+      [
+        50.896,
+        2.223
+      ],
+      [
+        60.648,
+        2.218
+      ]
+    ]
+  },
+  "manual_complete_question_ids": {
+    "gpt-4.1-mini/legacy_qa": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gpt-4.1-mini/new_qa": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gpt-4o-mini/new_qa": [
+      1,
+      6,
+      7,
+      8
+    ]
+  }
+}

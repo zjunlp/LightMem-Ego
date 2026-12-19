@@ -11,7 +11,8 @@ from typing import Any
 from config_values import env_bool
 from ..build_policy import realtime_build
 from harnesses.em2mem_online.preprocess.io_utils import utc_now_iso
-from harnesses.em2mem_online.preprocess.vlm_captioner import _image_data_url, select_keyframes_for_vlm
+from harnesses.em2mem_online.preprocess.image_transport import image_url, ordered_map
+from harnesses.em2mem_online.preprocess.vlm_captioner import select_keyframes_for_vlm
 from harnesses.em2mem_online.memory.long_term.visual_summary import (
     VISUAL_SUMMARY_SYSTEM_PROMPT,
     visual_summary_from_evidence,
@@ -359,9 +360,10 @@ class MSTEpisodicWindowBuilder:
                 "frames_needing_descriptions": missing,
                 "instruction": "Return JSON with visual_summary and keyframe_captions for the listed attached frames lacking saved descriptions. Generate the summary independently from the images. Text is weak context, not visual evidence.",
             }, ensure_ascii=False)}]
-            for frame in frames:
+            urls = ordered_map(image_url, (session_dir / frame["path"] for frame in frames))
+            for frame, url in zip(frames, urls, strict=True):
                 content.append({"type": "text", "text": f"Keyframe at {frame['timestamp']} seconds; path: {frame['path']}"})
-                content.append({"type": "image_url", "image_url": {"url": _image_data_url(session_dir / frame["path"])}})
+                content.append({"type": "image_url", "image_url": {"url": url}})
             visual_prompt = VISUAL_SUMMARY_SYSTEM_PROMPT
             messages = [{"role": "system", "content": visual_prompt}, {"role": "user", "content": content}]
             last_exc = None

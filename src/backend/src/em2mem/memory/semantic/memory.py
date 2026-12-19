@@ -31,6 +31,7 @@ import igraph as ig
 from ...embedding import EmbeddingModel
 from ..query_index import query_index_property
 from ...embedding.cache_identity import embedding_cache_identity
+from ...embedding.snapshot_vectors import read_vector
 
 logger = logging.getLogger(__name__)
 
@@ -169,8 +170,8 @@ class SemanticMemory:
                 with zf.open(target_name) as f:
                     data = json.load(io.TextIOWrapper(f, encoding="utf-8"))
         else:
-            with open(file_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+            from em2mem.documents import load_document
+            data = load_document(file_path)
         self.load_triples_from_data(data)
 
     def _embedding_model_id(self) -> str:
@@ -342,6 +343,8 @@ class SemanticMemory:
         root = self.embedding_cache_dir / "fact_vectors"
         root.mkdir(parents=True, exist_ok=True)
         model_id = self._embedding_model_id()
+        hot = getattr(self, "snapshot_vectors", None)
+        dimension = self._configured_embedding_dimension()
         vectors = [None] * len(entries)
         missing = {}
         paths = []
@@ -350,13 +353,7 @@ class SemanticMemory:
             path = root / (key + ".npy")
             paths.append(path)
             try:
-                vector = np.load(path, allow_pickle=False)
-                dimension = self._configured_embedding_dimension()
-                if (vector.ndim != 1 or vector.size == 0
-                        or (dimension is not None and vector.size != dimension)
-                        or not np.isfinite(vector).all()):
-                    raise ValueError("invalid fact vector")
-                vectors[i] = vector
+                vectors[i] = read_vector(path, dimension, hot)
             except (OSError, ValueError):
                 missing.setdefault(entry.text, []).append(i)
         if missing:
@@ -371,6 +368,8 @@ class SemanticMemory:
                     with temporary.open("wb") as stream:
                         np.save(stream, vector, allow_pickle=False)
                     temporary.replace(path)
+                    if hot is not None:
+                        hot.remember(path, vector)
                 finally:
                     temporary.unlink(missing_ok=True)
         self.embedding_cache_status["fact_vector_reused"] = len(entries) - sum(map(len, missing.values()))
@@ -745,7 +744,10 @@ class SemanticMemory:
                 self.graph.add_edges(edges)
                 self.graph.es["weight"] = weights
 
-        cache_path = self._semantic_cache_path(cache_key)
+        # During a live stream every snapshot changes the matrix. Persist
+        # vectors once per fact instead of compressing all old rows each time.
+        cache_path = (None if getattr(self, "snapshot_vectors", None) is not None
+                      else self._semantic_cache_path(cache_key))
         all_embeddings = self._load_embedding_cache(
             cache_path=cache_path,
             cache_key=cache_key,

@@ -19,7 +19,7 @@ def build_refined_ready_windows(store: MSTStore, window_seconds: float = 30.0, *
     if window_seconds <= 0:
         raise ValueError("window_seconds must be positive")
     if events is None:
-        events = store.load_archive_events()
+        events = store._snapshot(archive=True).rows
     state = store.get_state()
     last_processed = float(state.get("last_processed_time", 0.0) or 0.0)
     if not events:

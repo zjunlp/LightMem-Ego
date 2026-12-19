@@ -90,14 +90,20 @@ def definitions(relative_path, overrides=None):
 
 QUERY_INDEX = definitions("src/em2mem/memory/query_index.py")
 CACHE_IDENTITY = definitions("src/em2mem/embedding/cache_identity.py")
+VECTOR_ROWS = definitions("src/em2mem/embedding/snapshot_vectors.py")
 TIMESTAMP_UTILS = definitions("src/em2mem/memory/timestamp_utils.py")
 UTIL = definitions("src/em2mem/memory/utils.py")
 EPISODIC = definitions("src/em2mem/memory/episodic/EpisodicMemory_rag.py", {
     "embedding_cache_identity": CACHE_IDENTITY.embedding_cache_identity,
+    "read_vector": VECTOR_ROWS.read_vector,
     "memory_timestamp_range": TIMESTAMP_UTILS.memory_timestamp_range,
 })
 VISUAL = definitions("src/em2mem/memory/visual/memory.py", {"query_index_property": QUERY_INDEX.query_index_property})
-SEMANTIC = definitions("src/em2mem/memory/semantic/memory.py", {"query_index_property": QUERY_INDEX.query_index_property, "embedding_cache_identity": CACHE_IDENTITY.embedding_cache_identity})
+SEMANTIC = definitions("src/em2mem/memory/semantic/memory.py", {
+    "query_index_property": QUERY_INDEX.query_index_property,
+    "embedding_cache_identity": CACHE_IDENTITY.embedding_cache_identity,
+    "read_vector": VECTOR_ROWS.read_vector,
+})
 UNIFIED = definitions("src/em2mem/memory/EM2Memory.py", {
     "EpisodicMemoryRAG": EPISODIC.EpisodicMemoryRAG,
     "SemanticMemory": SEMANTIC.SemanticMemory,

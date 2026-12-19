@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from config_values import env_int as _env_int
-from harnesses.em2mem_online.memory.time import keyframe_path_seconds, seconds_value
+from harnesses.em2mem_online.memory.time import event_time_seconds, keyframe_path_seconds, seconds_value
 from .evidence_budget import evidence_budget
 from harnesses.em2mem_online.query.cache_schema import has_valid_binding, has_exact_frame_binding
 from harnesses.em2mem_online.query.evidence_schema import evidence_frames, normalize_evidence
@@ -287,6 +287,17 @@ class EvidencePacker:
             per_evidence_limit=per_evidence_image_limit,
             total_limit=total_image_limit,
         )
+        if anchors:
+            # Balance subjects before truncation, then present the surviving
+            # images in capture order so a later repeat cannot invert the pair.
+            times = {str(f["path"]): event_time_seconds(f["timestamp"]) for f in anchors}
+            selected_images.sort(key=times.__getitem__)
+        elif constraints.get("approximate_points") and not prefer_current:
+            # First allocate a fair share to each time window. Only then
+            # order the actual images, keeping each movement contiguous.
+            times = {str(f["path"]): event_time_seconds(f.get("timestamp")) for f in selected_frames}
+            if all(times.get(path) is not None for path in selected_images):
+                selected_images.sort(key=times.__getitem__)
         prompt_visual = []
         seen_visual = set()
         for fused in fused_results:
@@ -316,7 +327,11 @@ class EvidencePacker:
             missing_image_sources.append("current")
         if constraints.get("requires_history") and not sent_sources.intersection({"M_st", "M_lt", "M_cache"}):
             missing_image_sources.append("history")
+        sent_times = [f.get("timestamp") for f in selected_frames
+                      if f.get("path") in selected_images and f.get("timestamp") is not None]
+        missing_windows = [window for window in windows if not any(overlaps(t, t, window) for t in sent_times)]
         summary = {
+            "uncovered_image_windows": missing_windows if use_image else [],
             "frame_lookup": bool(anchors and len(selected_images) >= 2),
             "required_image_sources_missing": missing_image_sources,
             "budget": budget,
@@ -871,6 +886,10 @@ class EvidencePacker:
         # For "around t", a retained frame near t can contradict a broad
         # event caption. Reserve a view per requested point before dedup.
         anchors_by_window = []
+        # Use the spare inspection slots to show motion on both sides of
+        # each approximate time, after reserving the closest frame for all.
+        motion = bool(re.search(r"动作|过程|行为|正在做|\b(?:actions?|doing|happening|motion)\b", query, re.I))
+        motion_edges = []
         points = constraints.get("approximate_points") or []
         for window in windows:
             point = next((t for t in points if overlaps(t, t, window)), None)
@@ -883,6 +902,27 @@ class EvidencePacker:
                     abs(float(frame["timestamp"]) - point), -frame.get("_local_relevance", 0)))
                 closest["selection_reason"] = "closest retained capture to requested approximate time"
                 anchors_by_window.append(closest)
+                if motion:
+                    ordered = sorted(nearby, key=lambda frame: float(frame["timestamp"]))
+                    motion_edges.append((ordered[-1], ordered[0]))
+        for group in zip(*motion_edges):
+            for frame in group:
+                if frame not in anchors_by_window:
+                    anchors_by_window.append(frame)
+        if constraints.get("closing_scene") and len(windows) == 1:
+            # Inspect the latest capture plus a nearby alternative in case
+            # the video fades out. Stay inside the selected event and scope.
+            closing = sorted((f for f in flat if f.get("timestamp") is not None
+                              and overlaps(f["timestamp"], f["timestamp"], windows[0])),
+                             key=lambda f: float(f["timestamp"]), reverse=True)
+            if closing:
+                last = closing[0]
+                last["selection_reason"] = "latest eligible closing capture"
+                anchors_by_window.append(last)
+                earlier = next((f for f in closing if float(last["timestamp"]) - float(f["timestamp"]) >= 1), None)
+                if earlier:
+                    earlier["selection_reason"] = "preceding closing capture before a possible fade"
+                    anchors_by_window.append(earlier)
         if anchors_by_window:
             flat = anchors_by_window + [frame for frame in flat if frame not in anchors_by_window]
         if overview or not targeted:
@@ -904,6 +944,9 @@ class EvidencePacker:
             per_event_counts[event_id] = per_event_counts.get(event_id, 0) + 1
         if initial is not None:
             reserve(initial)
+        if constraints.get("closing_scene") or motion_edges:
+            for frame in anchors_by_window:
+                reserve(frame)
         # Each requested window gets its own direct inspection opportunity.
         # A gap between windows is never used to satisfy either side.
         for window in windows or preferred_windows or []:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import os
 import json
 import re
@@ -10,10 +11,11 @@ from pathlib import Path
 from typing import Any
 
 from harnesses.em2mem_online.memory.build_policy import realtime_build, visual_gap
+from harnesses.em2mem_online.memory.short_term.consolidation_state import load_consolidation_state
 from harnesses.em2mem_online.memory.short_term.micro_event_refiner import MicroEventRefiner
 from harnesses.em2mem_online.memory.short_term.refine_lease import acquire_refine_event_lease
 from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
-from harnesses.em2mem_online.memory.short_term.refine_status import write_refine_status
+from harnesses.em2mem_online.memory.short_term.refine_status import refresh_refine_windows
 from harnesses.em2mem_online.memory.short_term.schemas import DEFAULT_SESSIONS_ROOT, build_retrieval_text
 
 
@@ -154,7 +156,8 @@ def _merge_refine_result(
 
     source_transcript_version = int(source_event.get("transcript_version", 0) or 0)
     latest_transcript_version = int(latest_event.get("transcript_version", 0) or 0)
-    transcript_changed = latest_transcript_version != source_transcript_version
+    visual_only = (refined_event.get("refine") or {}).get("visual_only") is True
+    transcript_changed = latest_transcript_version != source_transcript_version and not visual_only
     if str(refined_event.get("status") or "") == "refine_failed":
         merged["status"] = "refine_failed"
         merged["needs_refine"] = True
@@ -193,9 +196,9 @@ def refine_session(
     session_dir = sessions_root / session_id
     store = MSTStore(session_dir)
     with store.mutation_lock():
-        source_events = store.load_events() if only_active else store.load_archive_events()
+        source_events = store._snapshot(archive=not only_active).rows
         if not source_events and not only_archive:
-            source_events = store.load_events()
+            source_events = store._snapshot().rows
     selected = _select_events(
         source_events,
         event_id=event_id,
@@ -206,9 +209,13 @@ def refine_session(
     refined = []
     skipped_already_refined: list[str] = []
     skipped_lease_timeout: list[str] = []
+    selected = deepcopy(selected)
+    del source_events
     update_results: list[dict[str, bool]] = []
     profile = realtime_build()
     max_concurrency = max(1, _env_int("EM2MEM_REFINE_MAX_CONCURRENCY", 4 if profile else 1))
+
+    refiner = MicroEventRefiner(backend=backend, compact=True) if profile else MicroEventRefiner(backend=backend)
 
     def _refine_one(event: dict) -> tuple[str, str, dict[str, Any] | None, dict[str, bool] | None]:
         event_id_value = str(event.get("event_id") or "")
@@ -243,7 +250,6 @@ def refine_session(
             if completed_by_other_task or (not force_refine and not is_auto_refine_eligible(latest)):
                 return "already_refined", event_id_value, None, None
 
-            refiner = MicroEventRefiner(backend=backend, compact=True) if profile else MicroEventRefiner(backend=backend)
             updated = refiner.refine_event(
                 latest,
                 session_dir,
@@ -282,20 +288,26 @@ def refine_session(
         elif status == "lease_timeout":
             skipped_lease_timeout.append(event_id_value)
 
-    if max_concurrency > 1 and len(selected) > 1:
-        with ThreadPoolExecutor(max_workers=min(max_concurrency, len(selected))) as executor:
-            futures = [executor.submit(_refine_one, event) for event in selected]
-            for future in as_completed(futures):
-                _record_result(future.result())
-    else:
-        for event in selected:
-            _record_result(_refine_one(event))
+    try:
+        if max_concurrency > 1 and len(selected) > 1:
+            with ThreadPoolExecutor(max_workers=min(max_concurrency, len(selected))) as executor:
+                futures = [executor.submit(_refine_one, event) for event in selected]
+                for future in as_completed(futures):
+                    _record_result(future.result())
+        else:
+            for event in selected:
+                _record_result(_refine_one(event))
+    finally:
+        if hasattr(refiner, "close"):
+            refiner.close()
     update_result = {
         "active_updated": any(item.get("active_updated") for item in update_results),
         "archive_updated": any(item.get("archive_updated") for item in update_results),
     }
     with store.mutation_lock():
-        windows_path, refine_state_path = write_refine_status(store)
+        windows = refresh_refine_windows(store)
+        consolidated = load_consolidation_state(session_dir, session_id)["window_to_episode"]
+        ready = [w["window_id"] for w in windows if w["ready_for_30s_episodic"]]
     return {
         "session_id": session_id,
         "backend": backend,
@@ -311,8 +323,10 @@ def refine_session(
         "update_result": update_result,
         "mst_state": store.get_state(),
         "archive_state": store.get_archive_state(),
-        "refine_state_path": str(refine_state_path),
-        "refined_ready_windows_path": str(windows_path),
+        "refine_state_path": str(store.refine_state_path),
+        "refined_ready_windows_path": str(store.ready_windows_path),
+        "ready_30s_window_count": len(ready),
+        "pending_ready_window_count": sum(key not in consolidated for key in ready),
     }
 
 

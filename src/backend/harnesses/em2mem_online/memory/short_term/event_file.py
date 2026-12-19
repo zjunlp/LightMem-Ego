@@ -143,6 +143,10 @@ class ArchiveFile(EventFile):
             return False
         line = _encode(event)
         size = self._stamp[-1]
+        with _LOCK:
+            prior = _CACHE.get(self.key)
+        if prior is not None and prior.generation != self._stamp:
+            prior = None
         self._stamp = None
         with self.path.open("ab", buffering=0) as handle:
             try:
@@ -156,6 +160,11 @@ class ArchiveFile(EventFile):
         self._last = key
         self._ids.add(key[1])
         self._stamp = _generation(self.path)
+        # The next reader should only decode this row. Never alias the caller's
+        # mutable event or extend a snapshot from a different file generation.
+        if (prior is not None and self._stamp and prior.generation[:2] == self._stamp[:2]
+                and self._stamp[-1] == size + len(line) <= _BUDGET):
+            _remember(self.key, Snapshot(prior.rows + (json.loads(line),), prior.lines + (line,), self._stamp))
         return True
 
 

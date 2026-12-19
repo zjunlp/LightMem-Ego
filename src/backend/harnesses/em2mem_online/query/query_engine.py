@@ -1224,7 +1224,8 @@ class LoadedQueryEngine:
         )
         pool_size = len(selected_events)
         if comparison is not None:
-            selected_events = shortlist(selected_events, self.em2mem_memory.episodic_memory, comparison)
+            selected_events = shortlist(selected_events, self.em2mem_memory.episodic_memory, comparison,
+                                        frame_index=getattr(self, "frame_index", None))
             long_term_retrieval_ms += comparison_ms
             text_query_ms += comparison_ms
         retrieved_items_summary = query_rag.summarize_retrieved_items(qa_result)
@@ -2385,6 +2386,7 @@ def load_query_engine(
     sessions_root: Path = storage_settings.sessions_root(),
     long_term_retrieval_scheme: str | None = None,
     memory_config_override: tuple[Path, dict[str, Any]] | None = None,
+    *, preload_frames: bool = False, snapshot_vectors=None,
 ) -> LoadedQueryEngine:
     query_rag = _query_rag_helpers()
     long_term_retrieval_scheme = normalize_long_term_retrieval_scheme(long_term_retrieval_scheme)
@@ -2517,7 +2519,20 @@ def load_query_engine(
         str(query_args.get("until_date") or "DAY1"),
         str(query_args.get("until_time") or "23595999"),
     )
-    em2mem_memory.index(until_time)
+    frame_index = None
+    if preload_frames:
+        from .frame_index import index_with_frames
+        if snapshot_vectors is not None and embedding_model.text_backend == "openai":
+            em2mem_memory.episodic_memory.snapshot_vectors = snapshot_vectors
+            em2mem_memory.semantic_memory.snapshot_vectors = snapshot_vectors
+        try:
+            frame_index = index_with_frames(em2mem_memory, until_time, visual_evidence_data)
+        finally:
+            # A leased engine must not retain the working set of a stopped stream.
+            em2mem_memory.episodic_memory.snapshot_vectors = None
+            em2mem_memory.semantic_memory.snapshot_vectors = None
+    else:
+        em2mem_memory.index(until_time)
 
     visual_ready = False
     visual_items: dict[str, dict[str, Any]] = {}
@@ -2552,7 +2567,7 @@ def load_query_engine(
         active_query_memory_version=latest_ready_memory_version,
     )
 
-    return LoadedQueryEngine(
+    engine = LoadedQueryEngine(
         session_id=session_id,
         session_dir=session_dir,
         memory_config_path=memory_config_path,
@@ -2574,6 +2589,8 @@ def load_query_engine(
         preload_status="loaded",
         long_term_retrieval_scheme=long_term_retrieval_scheme,
     )
+    engine.frame_index = frame_index
+    return engine
 
 
 def _get_short_term_answer_model() -> Any:

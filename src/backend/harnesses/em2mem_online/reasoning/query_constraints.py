@@ -392,6 +392,7 @@ def parse_query_constraints(question: str, latest: float | None = None) -> dict[
             and not out.get("time_explicit") and re.search(
                 r"最后(?:的|一张|一个)?(?:画面|镜头|幻灯片|场景)|片尾|\b(?:closing|final|last) (?:slide|shot|scene)\b", q)):
         # A closing scene may precede a cut to black.
+        out["closing_scene"] = True
         found.append((0, [max(0.0, latest - 5.0), latest]))
     if found:
         windows=[]

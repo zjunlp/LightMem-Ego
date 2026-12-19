@@ -52,7 +52,7 @@ def comparison_vectors(memory, question, constraints):
         return None
 
 
-def shortlist(events, episodic, vectors):
+def shortlist(events, episodic, vectors, frame_index=None):
     """Only prune already eligible events. Never introduce out-of-scope documents."""
     if vectors is None or len(events) <= 4:
         return events
@@ -80,4 +80,7 @@ def shortlist(events, episodic, vectors):
         keep.update((first, second))
         if ids[first] - 1 in ids:
             keep.add(ids.index(ids[first] - 1))
+    if frame_index is not None:
+        protected = frame_index.comparison_docs(vectors, {e["doc_id"]: pos for e, pos in zip(events, ids)})
+        keep.update(i for i, event in enumerate(events) if event["doc_id"] in protected)
     return [event for i, event in enumerate(events) if i in keep]

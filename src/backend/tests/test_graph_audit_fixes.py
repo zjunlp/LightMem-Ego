@@ -256,3 +256,25 @@ def test_noop_retains_independent_component_lag_flags(app):
     assert not result.graph_lagging and result.semantic_lagging
     noop = app.append_ready_episodes(skip_graph_semantic=True)
     assert not noop.graph_lagging and noop.semantic_lagging
+
+
+def test_page_backed_graph_replacement_keeps_old_publication(app, monkeypatch):
+    from harnesses.em2mem_online.memory.view.graph_repository import LongTermMemoryGraphRepository
+    from harnesses.em2mem_online.memory.incremental.snapshot_manager import pin_query_snapshot
+    from harnesses.em2mem_online.preprocess.io_utils import documents
+
+    monkeypatch.setenv("EM2MEM_PAGE_THRESHOLD_BYTES", "1")
+    app.append_ready_episodes()
+    repo = LongTermMemoryGraphRepository(app.session_dir.parent, app.session_id)
+    original = pin_query_snapshot(app.session_dir, repo.probe().config)
+    assert documents.MARKER in json.loads(app.layout.caption_30sec_path.read_text())
+    previous = repo.load_sources(original)
+    assert previous.captions and previous.episodic_graph["edges"]
+    seed(app, [episode("A")], [evidence("A", obj="book")])
+    app.append_ready_episodes(episode_ids=["A"], force=True)
+    updated = repo.load_sources(pin_query_snapshot(app.session_dir, repo.probe().config))
+    assert repo.load_sources(original) == previous
+    assert ["person", "holds", "phone"] in [f["triple"] for f in previous.semantic_memory["facts"]]
+    triples = [f["triple"] for f in updated.semantic_memory["facts"]]
+    assert ["person", "holds", "book"] in triples
+    assert ["person", "holds", "phone"] not in triples

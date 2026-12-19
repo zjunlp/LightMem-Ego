@@ -1,0 +1,1475 @@
+{
+  "video": "IPI_Demo.mp4",
+  "sample_fps": 2,
+  "playback_speed": 2,
+  "workers": 6,
+  "provider": "DMXAPI",
+  "vlm": "gpt-4.1-mini",
+  "asr": "gpt-4o-transcribe",
+  "text_embedding": "text-embedding-3-small",
+  "paired_refinement": [
+    {
+      "start": 49.5,
+      "version": "before",
+      "trial": 1,
+      "tokens": 1168,
+      "prompt_tokens": 4759,
+      "summary": "A person in white clothing loses balance and falls while running on a curved road near houses and trees, causing dust to rise on impact.",
+      "observations": 16,
+      "actions": 2,
+      "changes": 1,
+      "objects": 6,
+      "seconds": 13.867
+    },
+    {
+      "start": 49.5,
+      "version": "after",
+      "trial": 1,
+      "tokens": 293,
+      "prompt_tokens": 4240,
+      "summary": "A person walks along a curved road and then falls off the side.",
+      "observations": 9,
+      "actions": 2,
+      "changes": 2,
+      "objects": 7,
+      "seconds": 9.316
+    },
+    {
+      "start": 90,
+      "version": "after",
+      "trial": 1,
+      "tokens": 459,
+      "prompt_tokens": 4240,
+      "summary": "An athlete in a red and yellow uniform performs a high jump in a stadium while an interaction log records 'High jump starts.'",
+      "observations": 16,
+      "actions": 7,
+      "changes": 0,
+      "objects": 4,
+      "seconds": 9.65
+    },
+    {
+      "start": 90,
+      "version": "before",
+      "trial": 1,
+      "tokens": 1038,
+      "prompt_tokens": 4755,
+      "summary": "Athlete in red and yellow prepares and completes a high jump at an Olympic stadium, then claps and walks away.",
+      "observations": 16,
+      "actions": 4,
+      "changes": 0,
+      "objects": 4,
+      "seconds": 11.027
+    },
+    {
+      "start": 129,
+      "version": "before",
+      "trial": 1,
+      "tokens": 790,
+      "prompt_tokens": 4755,
+      "summary": "Person places slices of bread into a toaster and toasts them.",
+      "observations": 9,
+      "actions": 2,
+      "changes": 2,
+      "objects": 4,
+      "seconds": 14.89
+    },
+    {
+      "start": 129,
+      "version": "after",
+      "trial": 1,
+      "tokens": 287,
+      "prompt_tokens": 4240,
+      "summary": "A person puts two slices of bread into a toaster and the bread is toasted.",
+      "observations": 9,
+      "actions": 2,
+      "changes": 2,
+      "objects": 3,
+      "seconds": 9.985
+    },
+    {
+      "start": 49.5,
+      "version": "after",
+      "trial": 2,
+      "tokens": 228,
+      "prompt_tokens": 4240,
+      "summary": "A person walks on a curved road, loses balance, and falls off the side onto the dirt.",
+      "observations": 3,
+      "actions": 2,
+      "changes": 2,
+      "objects": 8,
+      "seconds": 9.18
+    },
+    {
+      "start": 49.5,
+      "version": "before",
+      "trial": 2,
+      "tokens": 1196,
+      "prompt_tokens": 4759,
+      "summary": "A person walking along a curved road outdoors loses balance and falls, creating a dust cloud.",
+      "observations": 16,
+      "actions": 2,
+      "changes": 2,
+      "objects": 6,
+      "seconds": 9.949
+    },
+    {
+      "start": 90,
+      "version": "before",
+      "trial": 2,
+      "tokens": 1170,
+      "prompt_tokens": 4755,
+      "summary": "High jumper approaches, performs jump over bar, lands on mat, and celebrates at Olympic event.",
+      "observations": 16,
+      "actions": 4,
+      "changes": 0,
+      "objects": 5,
+      "seconds": 11.721
+    },
+    {
+      "start": 90,
+      "version": "after",
+      "trial": 2,
+      "tokens": 527,
+      "prompt_tokens": 4240,
+      "summary": "A female high jumper performs a high jump attempt at an athletic event and then walks off the mat area.",
+      "observations": 16,
+      "actions": 6,
+      "changes": 3,
+      "objects": 5,
+      "seconds": 7.197
+    },
+    {
+      "start": 129,
+      "version": "after",
+      "trial": 2,
+      "tokens": 220,
+      "prompt_tokens": 4240,
+      "summary": "A person puts slices of bread into a toaster and then the bread toasts inside the toaster.",
+      "observations": 5,
+      "actions": 1,
+      "changes": 2,
+      "objects": 3,
+      "seconds": 6.901
+    },
+    {
+      "start": 129,
+      "version": "before",
+      "trial": 2,
+      "tokens": 729,
+      "prompt_tokens": 4755,
+      "summary": "Person places two slices of bread into a toaster and they begin to toast.",
+      "observations": 8,
+      "actions": 2,
+      "changes": 2,
+      "objects": 3,
+      "seconds": 14.673
+    }
+  ],
+  "archive_microbenchmark": {
+    "events": 1500,
+    "bytes": 19197275,
+    "repeats": 10,
+    "median_ms": {
+      "pending": {
+        "before": 161.578,
+        "after": 1.371
+      },
+      "windows": {
+        "before": 164.688,
+        "after": 3.786
+      }
+    }
+  },
+  "offline_window_equivalence": {
+    "verified_fields": [
+      "start_time",
+      "end_time",
+      "caption",
+      "fine_caption",
+      "visual_summary",
+      "transcript",
+      "keyframe_paths",
+      "keyframe_captions",
+      "main_actions",
+      "state_changes",
+      "visual_objects",
+      "source_micro_event_ids"
+    ],
+    "windows": 8
+  },
+  "build": {
+    "events": [
+      {
+        "start": 0.0,
+        "end": 8.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 11,
+        "observations": 11
+      },
+      {
+        "start": 8.5,
+        "end": 12.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 5,
+        "observations": 5
+      },
+      {
+        "start": 12.0,
+        "end": 19.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 9,
+        "observations": 9
+      },
+      {
+        "start": 19.5,
+        "end": 22.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 4,
+        "observations": 4
+      },
+      {
+        "start": 22.5,
+        "end": 30.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 9,
+        "observations": 7
+      },
+      {
+        "start": 30.5,
+        "end": 35.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 6,
+        "observations": 6
+      },
+      {
+        "start": 35.5,
+        "end": 39.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 5,
+        "observations": 5
+      },
+      {
+        "start": 39.0,
+        "end": 48.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 12,
+        "observations": 12
+      },
+      {
+        "start": 48.5,
+        "end": 58.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 16,
+        "observations": 4
+      },
+      {
+        "start": 58.0,
+        "end": 60.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 4,
+        "observations": 3
+      },
+      {
+        "start": 60.0,
+        "end": 70.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 13,
+        "observations": 6
+      },
+      {
+        "start": 70.0,
+        "end": 76.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 10,
+        "observations": 6
+      },
+      {
+        "start": 76.5,
+        "end": 79.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 4,
+        "observations": 4
+      },
+      {
+        "start": 79.5,
+        "end": 89.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 15,
+        "observations": 8
+      },
+      {
+        "start": 89.5,
+        "end": 90.0,
+        "status": "final",
+        "gap": true,
+        "asr": true,
+        "inputs": 0,
+        "observations": 0
+      },
+      {
+        "start": 90.0,
+        "end": 100.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 15,
+        "observations": 15
+      },
+      {
+        "start": 100.0,
+        "end": 104.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 6,
+        "observations": 6
+      },
+      {
+        "start": 104.0,
+        "end": 107.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 5,
+        "observations": 4
+      },
+      {
+        "start": 107.5,
+        "end": 117.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 16,
+        "observations": 16
+      },
+      {
+        "start": 117.5,
+        "end": 120.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 6,
+        "observations": 3
+      },
+      {
+        "start": 120.0,
+        "end": 126.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 11,
+        "observations": 3
+      },
+      {
+        "start": 126.5,
+        "end": 136.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 16,
+        "observations": 6
+      },
+      {
+        "start": 136.5,
+        "end": 147.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 16,
+        "observations": 11
+      },
+      {
+        "start": 147.0,
+        "end": 150.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 5,
+        "observations": 3
+      },
+      {
+        "start": 150.0,
+        "end": 160.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 16,
+        "observations": 6
+      },
+      {
+        "start": 160.0,
+        "end": 164.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 9,
+        "observations": 9
+      },
+      {
+        "start": 164.5,
+        "end": 172.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 14,
+        "observations": 14
+      },
+      {
+        "start": 172.0,
+        "end": 180.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 14,
+        "observations": 5
+      },
+      {
+        "start": 180.0,
+        "end": 184.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 5,
+        "observations": 2
+      },
+      {
+        "start": 184.0,
+        "end": 188.5,
+        "status": "final",
+        "gap": true,
+        "asr": true,
+        "inputs": 0,
+        "observations": 0
+      },
+      {
+        "start": 188.5,
+        "end": 198.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 15,
+        "observations": 15
+      },
+      {
+        "start": 198.5,
+        "end": 208.5,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 13,
+        "observations": 4
+      },
+      {
+        "start": 208.5,
+        "end": 210.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 4,
+        "observations": 4
+      },
+      {
+        "start": 210.0,
+        "end": 213.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 4,
+        "observations": 4
+      },
+      {
+        "start": 213.0,
+        "end": 223.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 13,
+        "observations": 10
+      },
+      {
+        "start": 223.0,
+        "end": 225.0,
+        "status": "refined",
+        "gap": false,
+        "asr": true,
+        "inputs": 3,
+        "observations": 2
+      }
+    ],
+    "stream": [
+      {
+        "stage": "asr",
+        "video_end": 8.5,
+        "wall": 8.0377,
+        "seconds": 3.6808
+      },
+      {
+        "stage": "asr",
+        "video_end": 12.0,
+        "wall": 9.1895,
+        "seconds": 3.0826
+      },
+      {
+        "stage": "refined",
+        "video_end": 8.5,
+        "wall": 12.7338,
+        "seconds": 8.3668
+      },
+      {
+        "stage": "asr",
+        "video_end": 19.5,
+        "wall": 12.8155,
+        "seconds": 2.9527
+      },
+      {
+        "stage": "asr",
+        "video_end": 22.5,
+        "wall": 14.0682,
+        "seconds": 2.711
+      },
+      {
+        "stage": "refined",
+        "video_end": 19.5,
+        "wall": 17.0379,
+        "seconds": 7.1654
+      },
+      {
+        "stage": "refined",
+        "video_end": 12.0,
+        "wall": 17.1798,
+        "seconds": 11.0647
+      },
+      {
+        "stage": "asr",
+        "video_end": 30.5,
+        "wall": 17.3733,
+        "seconds": 2.0044
+      },
+      {
+        "stage": "refined",
+        "video_end": 22.5,
+        "wall": 19.7813,
+        "seconds": 8.4085
+      },
+      {
+        "stage": "asr",
+        "video_end": 35.5,
+        "wall": 20.842,
+        "seconds": 2.9789
+      },
+      {
+        "stage": "asr",
+        "video_end": 39.0,
+        "wall": 21.5678,
+        "seconds": 1.9299
+      },
+      {
+        "stage": "refined",
+        "video_end": 30.5,
+        "wall": 21.6472,
+        "seconds": 6.2664
+      },
+      {
+        "stage": "episode",
+        "video_end": 30,
+        "wall": 21.711,
+        "seconds": 0.0636
+      },
+      {
+        "stage": "published",
+        "video_end": 30,
+        "wall": 21.7815,
+        "seconds": 0.0701
+      },
+      {
+        "stage": "refined",
+        "video_end": 39.0,
+        "wall": 24.5069,
+        "seconds": 4.8582
+      },
+      {
+        "stage": "asr",
+        "video_end": 48.5,
+        "wall": 26.0885,
+        "seconds": 1.7289
+      },
+      {
+        "stage": "asr",
+        "video_end": 60.0,
+        "wall": 31.2763,
+        "seconds": 1.1359
+      },
+      {
+        "stage": "asr",
+        "video_end": 58.0,
+        "wall": 32.1959,
+        "seconds": 3.0484
+      },
+      {
+        "stage": "refined",
+        "video_end": 35.5,
+        "wall": 32.6863,
+        "seconds": 14.8152
+      },
+      {
+        "stage": "refined",
+        "video_end": 58.0,
+        "wall": 33.8674,
+        "seconds": 4.7104
+      },
+      {
+        "stage": "refined",
+        "video_end": 48.5,
+        "wall": 34.0892,
+        "seconds": 9.7189
+      },
+      {
+        "stage": "asr",
+        "video_end": 70.0,
+        "wall": 37.9465,
+        "seconds": 2.8256
+      },
+      {
+        "stage": "refined",
+        "video_end": 60.0,
+        "wall": 38.0849,
+        "seconds": 7.9344
+      },
+      {
+        "stage": "episode",
+        "video_end": 60,
+        "wall": 38.1467,
+        "seconds": 0.0615
+      },
+      {
+        "stage": "published",
+        "video_end": 60,
+        "wall": 38.2878,
+        "seconds": 0.1408
+      },
+      {
+        "stage": "refined",
+        "video_end": 70.0,
+        "wall": 39.1108,
+        "seconds": 3.9807
+      },
+      {
+        "stage": "asr",
+        "video_end": 79.5,
+        "wall": 41.212,
+        "seconds": 1.3376
+      },
+      {
+        "stage": "asr",
+        "video_end": 76.5,
+        "wall": 41.346,
+        "seconds": 2.9163
+      },
+      {
+        "stage": "asr",
+        "video_end": 90.0,
+        "wall": 46.0333,
+        "seconds": 0.8742
+      },
+      {
+        "stage": "refined",
+        "video_end": 79.5,
+        "wall": 46.2986,
+        "seconds": 6.4148
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 90.0,
+        "wall": 47.534,
+        "seconds": 2.3753
+      },
+      {
+        "stage": "asr",
+        "video_end": 89.5,
+        "wall": 48.2075,
+        "seconds": 3.3383
+      },
+      {
+        "stage": "refined",
+        "video_end": 76.5,
+        "wall": 50.9094,
+        "seconds": 12.4709
+      },
+      {
+        "stage": "asr",
+        "video_end": 100.0,
+        "wall": 51.9515,
+        "seconds": 1.8333
+      },
+      {
+        "stage": "asr",
+        "video_end": 104.0,
+        "wall": 53.7037,
+        "seconds": 1.5802
+      },
+      {
+        "stage": "asr",
+        "video_end": 107.5,
+        "wall": 55.231,
+        "seconds": 1.3271
+      },
+      {
+        "stage": "refined",
+        "video_end": 100.0,
+        "wall": 55.8938,
+        "seconds": 5.7645
+      },
+      {
+        "stage": "refined",
+        "video_end": 89.5,
+        "wall": 56.2532,
+        "seconds": 11.376
+      },
+      {
+        "stage": "episode",
+        "video_end": 90,
+        "wall": 56.3375,
+        "seconds": 0.084
+      },
+      {
+        "stage": "published",
+        "video_end": 90,
+        "wall": 56.4622,
+        "seconds": 0.1243
+      },
+      {
+        "stage": "refined",
+        "video_end": 104.0,
+        "wall": 59.8524,
+        "seconds": 7.7199
+      },
+      {
+        "stage": "asr",
+        "video_end": 117.5,
+        "wall": 60.8323,
+        "seconds": 1.959
+      },
+      {
+        "stage": "asr",
+        "video_end": 120.0,
+        "wall": 61.4251,
+        "seconds": 1.3221
+      },
+      {
+        "stage": "refined",
+        "video_end": 107.5,
+        "wall": 61.5381,
+        "seconds": 7.6239
+      },
+      {
+        "stage": "asr",
+        "video_end": 126.5,
+        "wall": 65.1231,
+        "seconds": 1.7473
+      },
+      {
+        "stage": "refined",
+        "video_end": 120.0,
+        "wall": 68.2718,
+        "seconds": 8.1526
+      },
+      {
+        "stage": "refined",
+        "video_end": 117.5,
+        "wall": 68.375,
+        "seconds": 9.4926
+      },
+      {
+        "stage": "episode",
+        "video_end": 120,
+        "wall": 68.4564,
+        "seconds": 0.0811
+      },
+      {
+        "stage": "published",
+        "video_end": 120,
+        "wall": 68.6486,
+        "seconds": 0.1918
+      },
+      {
+        "stage": "refined",
+        "video_end": 126.5,
+        "wall": 71.2241,
+        "seconds": 7.8399
+      },
+      {
+        "stage": "asr",
+        "video_end": 136.5,
+        "wall": 71.6162,
+        "seconds": 3.1055
+      },
+      {
+        "stage": "asr",
+        "video_end": 147.0,
+        "wall": 75.7943,
+        "seconds": 2.206
+      },
+      {
+        "stage": "refined",
+        "video_end": 136.5,
+        "wall": 76.6513,
+        "seconds": 8.1317
+      },
+      {
+        "stage": "asr",
+        "video_end": 150.0,
+        "wall": 77.1235,
+        "seconds": 2.0356
+      },
+      {
+        "stage": "asr",
+        "video_end": 160.0,
+        "wall": 82.0219,
+        "seconds": 1.9155
+      },
+      {
+        "stage": "refined",
+        "video_end": 150.0,
+        "wall": 83.0292,
+        "seconds": 7.9266
+      },
+      {
+        "stage": "asr",
+        "video_end": 164.5,
+        "wall": 83.7019,
+        "seconds": 1.3259
+      },
+      {
+        "stage": "refined",
+        "video_end": 147.0,
+        "wall": 83.9951,
+        "seconds": 10.3976
+      },
+      {
+        "stage": "episode",
+        "video_end": 150,
+        "wall": 84.0929,
+        "seconds": 0.0976
+      },
+      {
+        "stage": "published",
+        "video_end": 150,
+        "wall": 84.2273,
+        "seconds": 0.134
+      },
+      {
+        "stage": "asr",
+        "video_end": 172.0,
+        "wall": 87.8314,
+        "seconds": 1.6971
+      },
+      {
+        "stage": "refined",
+        "video_end": 160.0,
+        "wall": 89.256,
+        "seconds": 9.1396
+      },
+      {
+        "stage": "asr",
+        "video_end": 180.0,
+        "wall": 92.0571,
+        "seconds": 1.8913
+      },
+      {
+        "stage": "asr",
+        "video_end": 184.0,
+        "wall": 93.597,
+        "seconds": 1.4636
+      },
+      {
+        "stage": "refined",
+        "video_end": 164.5,
+        "wall": 94.1965,
+        "seconds": 11.8113
+      },
+      {
+        "stage": "refined",
+        "video_end": 180.0,
+        "wall": 95.9184,
+        "seconds": 5.7443
+      },
+      {
+        "stage": "asr",
+        "video_end": 188.5,
+        "wall": 96.4751,
+        "seconds": 2.0574
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 188.5,
+        "wall": 97.245,
+        "seconds": 2.8276
+      },
+      {
+        "stage": "refined",
+        "video_end": 184.0,
+        "wall": 98.5663,
+        "seconds": 6.4248
+      },
+      {
+        "stage": "asr",
+        "video_end": 198.5,
+        "wall": 101.5718,
+        "seconds": 2.1576
+      },
+      {
+        "stage": "refined",
+        "video_end": 172.0,
+        "wall": 102.7867,
+        "seconds": 16.6315
+      },
+      {
+        "stage": "episode",
+        "video_end": 180,
+        "wall": 102.8842,
+        "seconds": 0.0971
+      },
+      {
+        "stage": "published",
+        "video_end": 180,
+        "wall": 103.0124,
+        "seconds": 0.1279
+      },
+      {
+        "stage": "asr",
+        "video_end": 210.0,
+        "wall": 106.1404,
+        "seconds": 1.0287
+      },
+      {
+        "stage": "asr",
+        "video_end": 208.5,
+        "wall": 106.9888,
+        "seconds": 2.6259
+      },
+      {
+        "stage": "asr",
+        "video_end": 213.0,
+        "wall": 108.5199,
+        "seconds": 1.9264
+      },
+      {
+        "stage": "refined",
+        "video_end": 198.5,
+        "wall": 109.6242,
+        "seconds": 10.1991
+      },
+      {
+        "stage": "refined",
+        "video_end": 210.0,
+        "wall": 112.4629,
+        "seconds": 7.3419
+      },
+      {
+        "stage": "eof",
+        "video_end": 225.0,
+        "wall": 112.6136,
+        "seconds": 112.6136
+      },
+      {
+        "stage": "refined",
+        "video_end": 208.5,
+        "wall": 113.3505,
+        "seconds": 8.9793
+      },
+      {
+        "stage": "episode",
+        "video_end": 210,
+        "wall": 113.4517,
+        "seconds": 0.1009
+      },
+      {
+        "stage": "published",
+        "video_end": 210,
+        "wall": 113.5958,
+        "seconds": 0.1438
+      },
+      {
+        "stage": "asr",
+        "video_end": 223.0,
+        "wall": 114.0401,
+        "seconds": 2.4289
+      },
+      {
+        "stage": "refined",
+        "video_end": 213.0,
+        "wall": 114.4807,
+        "seconds": 7.8781
+      },
+      {
+        "stage": "asr",
+        "video_end": 225.0,
+        "wall": 115.0048,
+        "seconds": 2.3982
+      },
+      {
+        "stage": "refined",
+        "video_end": 223.0,
+        "wall": 115.4936,
+        "seconds": 3.8721
+      },
+      {
+        "stage": "refined",
+        "video_end": 225.0,
+        "wall": 120.1866,
+        "seconds": 7.5688
+      },
+      {
+        "stage": "episode",
+        "video_end": 225.0,
+        "wall": 120.2658,
+        "seconds": 0.0789
+      },
+      {
+        "stage": "published",
+        "video_end": 225.0,
+        "wall": 120.4069,
+        "seconds": 0.1407
+      }
+    ],
+    "preload": [
+      {
+        "status": "loaded",
+        "version": 1,
+        "seconds": 16.2311,
+        "wall": 38.2881
+      },
+      {
+        "status": "loaded",
+        "version": 2,
+        "seconds": 11.7763,
+        "wall": 51.065
+      },
+      {
+        "status": "loaded",
+        "version": 3,
+        "seconds": 8.1502,
+        "wall": 65.2175
+      },
+      {
+        "status": "loaded",
+        "version": 4,
+        "seconds": 33.3389,
+        "wall": 102.5606
+      },
+      {
+        "status": "loaded",
+        "version": 6,
+        "seconds": 13.0796,
+        "wall": 116.6407
+      },
+      {
+        "status": "loaded",
+        "version": 7,
+        "seconds": 9.9821,
+        "wall": 127.6234
+      },
+      {
+        "status": "loaded",
+        "version": 8,
+        "seconds": 5.6305,
+        "wall": 133.2555
+      }
+    ],
+    "memory": {
+      "status": "memory_ready",
+      "latest_snapshot_version": 8,
+      "lag": {
+        "semantic_lagging": false,
+        "graph_lagging": false,
+        "visual_lagging": false,
+        "semantic_lag_versions": 0,
+        "graph_lag_versions": 0,
+        "visual_lag_versions": 8
+      }
+    },
+    "sampled_frames": 451,
+    "retained_frame_files": 315,
+    "distinct_successful_input_frames": 298
+  },
+  "initial": {
+    "timings": [
+      {
+        "stage": "build",
+        "seconds": 120.563
+      },
+      {
+        "stage": "preload_drain",
+        "seconds": 12.6482
+      },
+      {
+        "stage": "stream",
+        "seconds": 133.2127
+      },
+      {
+        "stage": "qa",
+        "seconds": 44.5685
+      }
+    ],
+    "requests": [
+      {
+        "stage": "stream",
+        "responses": {
+          "audio/transcriptions 200": 36,
+          "chat/completions 200": 34,
+          "embeddings 200": 21,
+          "chat/completions 400": 2
+        }
+      },
+      {
+        "stage": "qa",
+        "responses": {
+          "chat/completions 200": 8,
+          "embeddings 200": 3,
+          "chat/completions 400": 1
+        }
+      }
+    ],
+    "qa": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "answer": "视频开头介绍的基准叫“IPI Bench”。  \n结尾标语中与这个基准并列出现的智能体叫“IPI-Agent”。",
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 3.9055,
+        "ttft_ms": 3820.94,
+        "model_ttft_ms": 3610,
+        "tokens": 168,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "answer": "第55秒左右的户外道路上，演示的是有人在骑滑板失去平衡后摔倒的动作（包括失去平衡和跌倒过程）；第95秒左右的体育场里，演示的是一个运动员正在进行跳高动作。",
+        "frames": [
+          55.0,
+          95.0,
+          53.0,
+          97.0,
+          56.5,
+          93.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 6.8854,
+        "ttft_ms": 6655.77,
+        "model_ttft_ms": 6507,
+        "tokens": 176,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "answer": "约第75秒的第一视角厨房画面中，打开的是冰箱（时间点74.5秒和73.0秒的画面显示冰箱门开着，冰箱内有食物）。  \n约第155秒的第一视角厨房画面中，也打开的是冰箱（时间点155.0秒的画面显示冰箱门开着，手拿着冰箱内食物）。",
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 3.4329,
+        "ttft_ms": 3164.67,
+        "model_ttft_ms": 3056,
+        "tokens": 171,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "answer": "先出现机器里烘烤的面包：画面显示面包片放入烤面包机，时间约138.0秒。  \n后出现穿红衣服坐在桌旁的人：画面显示穿红衣服的人坐在桌旁，时间约213.0秒。",
+        "frames": [
+          217.5,
+          139.5,
+          213.0,
+          138.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 4.5519,
+        "ttft_ms": 4090.34,
+        "model_ttft_ms": 2091,
+        "tokens": 610,
+        "manual_core_fact_match": false
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "answer": "跳高比赛画面先出现，场景是运动员准备起跳的田径赛场，捕捉时间约为91秒；三文鱼烤串画面稍后出现，场景是厨房里烤架上放着插有柠檬片和三文鱼块的烤串，捕捉时间约为208.5秒。",
+        "frames": [
+          94.0,
+          210.0,
+          91.0,
+          208.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 6.2053,
+        "ttft_ms": 6018.88,
+        "model_ttft_ms": 4486,
+        "tokens": 639,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "answer": "第135秒左右展示的是有人将面包片放入烤面包机中；  \n第205秒左右展示的是烤野生三文鱼串（Grilled Wild Salmon Kebabs）。",
+        "frames": [
+          135.0,
+          205.0,
+          133.0,
+          136.5,
+          203.0,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 6.8734,
+        "ttft_ms": 6703.06,
+        "model_ttft_ms": 6582,
+        "tokens": 179,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "answer": "根据220.5秒和222.5秒的幻灯片截图，最后的幻灯片里提到的两个项目是“Robust across model families”和“I-PI-AGENT”。图片左上角显示了“MODEL GENERALITY”标题，底部还有“Robust across model families”的文字说明。这两项就是幻灯片中提到的项目名称。",
+        "frames": [
+          220.5,
+          222.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 4.6496,
+        "ttft_ms": 4479.94,
+        "model_ttft_ms": 4423,
+        "tokens": 87,
+        "manual_core_fact_match": false
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "answer": "根据提供的全部证据和图像信息，这段视频中没有任何明确的画面或文字证据显示红衣人在任何时间点买了一张去巴黎的机票。视频内容多为红衣人（或身穿红色上衣的男性）坐在沙发上、与桌面物品互动、饮茶、解除提醒任务，以及厨房和体育场的运动场景，但未展示任何与购票行为相关的票据、界面或明确动作。\n\n因此，基于现有证据，**无法确认红衣人买了一张去巴黎的机票。**",
+        "frames": [
+          60.0,
+          89.5,
+          90.0,
+          0.0,
+          30.5,
+          120.0,
+          210.0,
+          180.0,
+          150.0
+        ],
+        "generation_status": "text_only_success",
+        "fallback": true,
+        "seconds": 8.0578,
+        "ttft_ms": 7778.33,
+        "model_ttft_ms": 2422,
+        "tokens": 11307,
+        "manual_core_fact_match": true
+      }
+    ]
+  },
+  "retrieval_replay": {
+    "timings": [
+      {
+        "stage": "preload",
+        "seconds": 20.4759
+      },
+      {
+        "stage": "qa",
+        "seconds": 52.5107
+      }
+    ],
+    "requests": [
+      {
+        "stage": "preload",
+        "responses": {
+          "embeddings 200": 3
+        }
+      },
+      {
+        "stage": "qa",
+        "responses": {
+          "chat/completions 200": 8,
+          "embeddings 200": 3,
+          "chat/completions 400": 1
+        }
+      }
+    ],
+    "qa": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "answer": "视频开头介绍的基准叫“IPI Bench”。  \n结尾标语中与这个基准并列出现的智能体叫“IPI-Agent”。",
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 6.0972,
+        "ttft_ms": 6012.79,
+        "model_ttft_ms": 5775,
+        "tokens": 168,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "answer": "第55秒左右的户外道路画面中，有人在失去平衡后跌倒在地（53秒到56.5秒间显示有人正在摔倒），演示的是摔倒动作。\n\n第95秒左右的体育场内画面中，有人在进行跳高运动（93秒到97秒间显示有人在跳高动作），演示的是跳高动作。",
+        "frames": [
+          55.0,
+          95.0,
+          53.0,
+          97.0,
+          56.5,
+          93.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 5.5791,
+        "ttft_ms": 5050.09,
+        "model_ttft_ms": 4908,
+        "tokens": 176,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "answer": "约第75秒的第一视角厨房画面中，冰箱门被打开（证据时间74.5秒和73.0秒均显示冰箱门敞开，内部物品可见）。\n\n第155秒的第一视角厨房画面中，同样是冰箱门被打开（证据时间155.0秒显示手正在拿取冰箱内物品，冰箱门打开）。\n\n总结：两个时间点（约75秒和155秒）均打开的是冰箱。",
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 4.0472,
+        "ttft_ms": 3553.42,
+        "model_ttft_ms": 3454,
+        "tokens": 171,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "answer": "画面里先出现穿红衣服坐在桌旁的人，画面时间为107.5秒，画面中人物穿红色衣服，坐在沙发旁。\n\n随后出现机器里烘烤的面包，画面时间为138.0秒，画面中可以看到烤面包机内放有一片面包。",
+        "frames": [
+          217.5,
+          139.5,
+          107.5,
+          138.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 6.1681,
+        "ttft_ms": 5903.69,
+        "model_ttft_ms": 4036,
+        "tokens": 636,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "answer": "先出现的是跳高比赛场景，捕获时间约91秒，画面中选手正在助跑准备跳高，背景是奥运会赛场和观众。  \n随后出现的是展示三文鱼烤串的场景，捕获时间约208.5秒，画面上有摆放在烤架上的三文鱼烤串，配有柠檬片。",
+        "frames": [
+          94.0,
+          210.0,
+          91.0,
+          208.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 10.3672,
+        "ttft_ms": 10043.02,
+        "model_ttft_ms": 6706,
+        "tokens": 639,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "answer": "第135秒左右展示的是正在放入烤面包机的两片面包。\n\n第205秒左右展示的是烤野生三文鱼串（Grilled Wild Salmon Kebabs）。",
+        "frames": [
+          135.0,
+          205.0,
+          133.0,
+          136.5,
+          203.0,
+          207.0
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 6.0166,
+        "ttft_ms": 5845.28,
+        "model_ttft_ms": 5721,
+        "tokens": 179,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "answer": "最后的幻灯片里提到了两个项目：IPI Bench和IPI-Agent。",
+        "frames": [
+          225.0,
+          224.0,
+          220.5
+        ],
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "seconds": 6.7728,
+        "ttft_ms": 6692.44,
+        "model_ttft_ms": 6639,
+        "tokens": 90,
+        "manual_core_fact_match": true
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "answer": "根据所有提供的证据和画面，没有任何直接或明确的影像或文字证据显示红衣人在视频中购买了一张去巴黎的机票。视频中显示的红衣人主要是在家中坐沙发、与物品互动、取消提醒任务，以及相关的生活场景，没有涉及机票购买、机场、航班信息或相关票据等内容。\n\n因此，结论是：这段视频里没有明确证据表明红衣人买了一张去巴黎的机票。",
+        "frames": [
+          60.0,
+          89.5,
+          90.0,
+          0.0,
+          30.5,
+          120.0,
+          210.0,
+          180.0,
+          150.0
+        ],
+        "generation_status": "text_only_success",
+        "fallback": true,
+        "seconds": 7.4568,
+        "ttft_ms": 7194.88,
+        "model_ttft_ms": 1760,
+        "tokens": 11307,
+        "manual_core_fact_match": true
+      }
+    ]
+  }
+}

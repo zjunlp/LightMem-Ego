@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from harnesses.em2mem_online.preprocess.io_utils import ensure_dir, read_json, relative_to_session, utc_now_iso, write_json_atomic
+from harnesses.em2mem_online.preprocess.io_utils import documents, ensure_dir, read_json, relative_to_session, utc_now_iso, write_json_atomic
 from harnesses.em2mem_online.memory.edit.lock import session_memory_mutation_lock
 
 
@@ -108,7 +108,7 @@ class SnapshotManager:
         if not src.exists():
             return
         if src.is_dir():
-            shutil.copytree(src, dst)
+            documents.copy_component(src, dst)
         else:
             ensure_dir(dst.parent)
             shutil.copy2(src, dst)

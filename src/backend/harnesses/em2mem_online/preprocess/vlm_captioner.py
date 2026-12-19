@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import base64
 import json
 import os
 import re
@@ -10,6 +9,7 @@ from typing import Any
 from config_values import first_value
 from harnesses.em2mem_online.reasoning.llm_config import local_llm_enabled, merge_local_chat_request_kwargs, reasoning_options
 
+from .image_transport import frame_blocks
 from .evidence_schema import build_fallback_payload, normalize_caption_payload
 
 SYSTEM_PROMPT = """You are converting a 30-second first-person video segment into a grounded evidence document for long-video memory retrieval.
@@ -58,13 +58,6 @@ def select_keyframes_for_vlm(keyframes: list[dict[str, Any]], max_keyframes: int
             selected.append(keyframes[idx])
             seen.add(idx)
     return selected
-
-
-def _image_data_url(path: Path) -> str:
-    suffix = path.suffix.lower()
-    mime = "image/png" if suffix == ".png" else "image/jpeg"
-    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{encoded}"
 
 
 def _extract_json_object(text: str) -> dict[str, Any]:
@@ -145,7 +138,8 @@ class OpenAIVLMCaptioner(VLMCaptioner):
         transcript: str,
     ) -> dict[str, Any]:
         frames = segment.get("keyframes", []) or [{"path": path} for path in keyframe_paths]
-        selected_keyframes = select_keyframes_for_vlm(frames, self.max_keyframes)
+        available = [f for f in frames if f.get("path") and (self.session_dir / f["path"]).is_file()]
+        selected_keyframes = select_keyframes_for_vlm(available, self.max_keyframes)
         keyframe_table = "\n".join(
             f"- {frame.get('timestamp')}: {frame.get('path')}"
             for frame in selected_keyframes
@@ -159,17 +153,7 @@ class OpenAIVLMCaptioner(VLMCaptioner):
         )
 
         content: list[dict[str, Any]] = [{"type": "text", "text": user_text}]
-        for frame in selected_keyframes:
-            rel_path = str(frame.get("path", "")).strip()
-            image_path = self.session_dir / rel_path
-            if not rel_path or not image_path.is_file():
-                continue
-            content.append(
-                {
-                    "type": "image_url",
-                    "image_url": {"url": _image_data_url(image_path)},
-                }
-            )
+        content.extend(frame_blocks(self.session_dir, selected_keyframes, self.max_keyframes))
 
         if not any(part.get("type") == "image_url" for part in content):
             payload = build_fallback_payload({**segment, "transcript": transcript})

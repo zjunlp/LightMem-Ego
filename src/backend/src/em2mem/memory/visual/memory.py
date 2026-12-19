@@ -80,9 +80,8 @@ def _transform_timestamp(ts_str: str) -> str:
 
 
 def _load_json(file_path: str) -> Any:
-    import json
-    with open(file_path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+    from em2mem.documents import load_document
+    return load_document(file_path)
 
 
 

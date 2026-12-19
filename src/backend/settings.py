@@ -80,6 +80,8 @@ class PlatformSettings:
     max_audio_bytes: int = 8 * 1024 * 1024
     default_queue_capacity: int = 64
     app_config: dict[str, Any] = field(default_factory=dict)
+    enable_prostream: bool = False
+    prostream_voice_dir: str = ""
 
     @classmethod
     def load(cls, *, repo_root: Path | None = None, db_path: Path | None = None) -> "PlatformSettings":
@@ -114,6 +116,8 @@ class PlatformSettings:
             media_root=_media_root(backend_root, storage_cfg),
             cors_origins=cors_origins(app_section),
             playground=public,
+            enable_prostream=os.getenv("LIGHTMEM_ENABLE_PROSTREAM") == "1" and not public.enabled,
+            prostream_voice_dir=os.getenv("LIGHTMEM_PROSTREAM_VOICE", ""),
             auto_simulation=os.getenv("LIGHTMEM_AUTO_SIMULATION") == "1",
             enable_chat_api=os.getenv("LIGHTMEM_ENABLE_CHAT_API") == "1" and not public.enabled,
             harness_plugins=os.getenv("LIGHTMEM_HARNESS_PLUGINS", ""),

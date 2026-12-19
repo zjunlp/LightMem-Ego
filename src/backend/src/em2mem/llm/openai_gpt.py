@@ -6,9 +6,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
-import copy
 import functools
-import io
 import json
 import logging
 import httpx
@@ -16,8 +14,6 @@ import os
 import sqlite3
 import hashlib
 import time
-from collections import OrderedDict
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -32,6 +28,7 @@ from PIL import Image
 from tqdm.asyncio import tqdm as tqdm_asyncio
 
 from .utils import dynamic_retry_decorator
+from harnesses.em2mem_online.preprocess import image_transport
 from harnesses.em2mem_online.reasoning.llm_config import (
     local_cache_namespace,
     local_llm_enabled,
@@ -62,11 +59,6 @@ MODEL_DICT = {
     "Qwen3.5-9B": "Qwen3.5-9B",
     "qwen3.5-9b": "Qwen3.5-9B",
 }
-
-# Global cache configuration
-_CACHE: OrderedDict[Tuple, Any] = OrderedDict()
-_MAX_CACHE_SIZE = 500
-
 
 def _truncate_debug(value: Any, limit: int = 1000) -> str:
     try:
@@ -159,6 +151,11 @@ def cache_response(func):
         if prompt is None:
             raise ValueError("Missing required 'prompt' parameter for caching.")
 
+        # A path alone cannot identify the pixels. Only cache the encoded media,
+        # never a generated response keyed by a mutable filename.
+        if self._prompt_has_image(self._normalize_prompt(prompt)):
+            return func(self, *args, **kwargs)
+
         # get additional parameters from kwargs or self attributes
         model = getattr(self, "model_name", None)
         text_format = args[1] if len(args) > 1 else kwargs.get("text_format")
@@ -236,6 +233,11 @@ def async_cache_response(func):
             prompt = kwargs.get("prompt")
         if prompt is None:
             raise ValueError("Missing required 'prompt' parameter for caching.")
+
+        # A path alone cannot identify the pixels. Only cache the encoded media,
+        # never a generated response keyed by a mutable filename.
+        if self._prompt_has_image(self._normalize_prompt(prompt)):
+            return await func(self, *args, **kwargs)
 
         # get additional parameters from kwargs or self attributes
         model = getattr(self, "model_name", None)
@@ -417,121 +419,24 @@ class OpenAIModel:
             raise FileNotFoundError(f"File not found: {file_path}")
         return path
 
-    def _image_cache_identifier(self, img: Image.Image) -> str:
-        """Return a stable identifier for a PIL Image for caching.
-
-        If the image was loaded from a file, use its filename. Otherwise
-        compute an MD5 of a PNG-serialized bytes representation.
-        """
-        # Prefer filename when available
-        filename = getattr(img, "filename", None)
-        if filename:
-            return str(filename)
-
-        # Compute md5 of PNG bytes for an in-memory image
-        try:
-            buf = io.BytesIO()
-            img_rgb = img.convert("RGB")
-            img_rgb.save(buf, format="PNG", optimize=True)
-            return hashlib.md5(buf.getvalue()).hexdigest()
-        except Exception:
-            # Fallback to object id if anything goes wrong
-            return f"pil-id-{id(img)}"
-
-    def _manage_cache(self, key: Tuple, value: Any) -> None:
-        """Manage cache with LRU eviction policy."""
-        _CACHE[key] = value
-        _CACHE.move_to_end(key)
-        
-        if len(_CACHE) > _MAX_CACHE_SIZE:
-            _CACHE.popitem(last=False)
-            logger.debug(f"Cache evicted oldest entry. Current size: {len(_CACHE)}")
-
     def _preprocess_prompt(self, prompt: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """Preprocess prompt by handling images and videos in parallel."""
-        prompt_copy = copy.deepcopy(prompt)
-        
-        # Collect items with content to process in parallel
-        content_items = [(i, item) for i, item in enumerate(prompt_copy)]
-            
-        # Process content items in parallel using ThreadPoolExecutor
-        max_workers = min(len(content_items), (os.cpu_count() or 1) + 4)
-        with ThreadPoolExecutor(max_workers=max_workers) as executor:
-            future_to_index = {
-                executor.submit(self._process_content, item["content"]): i 
-                for i, item in content_items
-            }
-            
-            # Wait for all content processing to complete
-            for future in as_completed(future_to_index):
-                try:
-                    future.result()  # This will raise any exceptions that occurred
-                except Exception as e:
-                    logger.error(f"Failed to process content item: {e}")
-                    
-        return prompt_copy
-    
+        """Only copy containers we change. Encoding never mutates caller images."""
+        messages = []
+        for message in prompt:
+            content = message["content"]
+            if isinstance(content, dict):
+                content = [content]
+            if isinstance(content, list):
+                content = list(content)
+                self._process_content(content)
+            messages.append({**message, "content": content})
+        return messages
+
     def encode_image(self, image: Union[str, Path, Image.Image]) -> str:
-        """
-        Encode image to base64 with caching and optimization.
-        
-        Args:
-            image: Path to the image file or a PIL Image object
-
-        Returns:
-            Base64 encoded image string
-            
-        Raises:
-            FileNotFoundError: If image file doesn't exist
-            OpenAIModelError: If image processing fails
-        """
-        # Accept either a PIL Image or a path-like object
         try:
-            if isinstance(image, Image.Image):
-                img = image
-                identifier = self._image_cache_identifier(img)
-            else:
-                path = self._validate_file_path(image)
-                identifier = str(path)
-                # Open image from path
-                img = Image.open(path)
-
-            cache_key = (identifier, self.max_size, self.quality)
-
-            # Check cache first
-            if cache_key in _CACHE:
-                _CACHE.move_to_end(cache_key)
-                logger.debug(f"Cache hit for image: {identifier}")
-                return _CACHE[cache_key]
-
-            # Ensure RGB
-            if img.mode != "RGB":
-                img = img.convert("RGB")
-
-            # Resize maintaining aspect ratio
-            img.thumbnail(self.max_size, Image.Resampling.LANCZOS)
-
-            # Encode to JPEG
-            buffered = io.BytesIO()
-            img.save(buffered, format="JPEG", quality=self.quality, optimize=True)
-            encoded = base64.b64encode(buffered.getvalue()).decode("utf-8")
-
-            # Cache the result
-            self._manage_cache(cache_key, encoded)
-            logger.debug(f"Encoded and cached image: {identifier}")
-
-            # If we opened the image from path, close the file-handle
-            if not isinstance(image, Image.Image):
-                try:
-                    img.close()
-                except Exception:
-                    pass
-            
-            return encoded
-            
-        except Exception as e:
-            logger.error(f"Failed to encode image {image}: {e}")
-            raise OpenAIModelError(f"Failed to encode image: {e}") from e
+            return image_transport.encode_image(image, self.max_size, self.quality)
+        except (OSError, ValueError) as error:
+            raise OpenAIModelError(f"Failed to encode image: {error}") from error
 
     def encode_video(self, video_path: Union[str, Path]) -> List[str]:
         """
@@ -548,13 +453,11 @@ class OpenAIModel:
             OpenAIModelError: If video processing fails
         """
         video_path = self._validate_file_path(video_path)
-        cache_key = (str(video_path), self.max_size_video, self.quality, self.fps, self.nframes)
-        
-        # Check cache first
-        if cache_key in _CACHE:
-            _CACHE.move_to_end(cache_key)
-            logger.debug(f"Cache hit for video: {video_path}")
-            return _CACHE[cache_key]
+        cache_key = ("video", image_transport.file_key(video_path), tuple(self.max_size_video),
+                     self.quality, self.fps, self.nframes)
+        cached = image_transport.CACHE.get(cache_key)
+        if cached is not None:
+            return list(cached)
 
         try:
             vr = VideoReader(str(video_path), ctx=cpu(0))
@@ -597,7 +500,7 @@ class OpenAIModel:
                 raise OpenAIModelError(f"No frames could be extracted from video: {video_path}")
 
             # Cache the result
-            self._manage_cache(cache_key, base64_frames)
+            image_transport.CACHE.put(cache_key, tuple(base64_frames))
             logger.info(f"Encoded {len(base64_frames)} frames from video: {video_path}")
             return base64_frames
             
@@ -623,6 +526,8 @@ class OpenAIModel:
             if self.nframes <= 0:
                 raise ValueError("nframes must be a positive integer")
                 
+            if self.nframes == 1:
+                return [0]
             if self.nframes >= total_frames:
                 sample_indices = list(range(total_frames))
             else:
@@ -660,69 +565,28 @@ class OpenAIModel:
         if not isinstance(content, list):
             raise ValueError("content must be a str, dict, or list")
 
-        # Collect image/video tasks; handle text synchronously to avoid mixing
-        media_tasks: List[Tuple[int, str, Any]] = []
-        for i, item in enumerate(content):
-            if not isinstance(item, dict):
-                raise ValueError(f"Content item must be a dict, got {type(item)}")
+        if any(not isinstance(item, dict) for item in content):
+            raise ValueError("Content items must be dictionaries")
 
-            t = item.get("type")
-            if t == "text" and "text" in item:
-                content[i] = {"type": "input_text", "text": item["text"]}
-            elif t == "image" and "image" in item:
-                media_tasks.append((i, "image", item["image"]))
-            elif t == "video" and "video" in item:
-                media_tasks.append((i, "video", item["video"]))
+        def convert(item):
+            kind = item.get("type")
+            if kind in ("input_text", "input_image", "image_url"):
+                return [item]
+            if kind == "text":
+                return [{"type": "input_text", "text": item["text"]}]
+            if kind == "image":
+                frames = [self.encode_image(item["image"])]
+            elif kind == "video":
+                frames = self.encode_video(item["video"])
             else:
-                raise ValueError(f"Unsupported media item at index {i}: {item}")
+                raise ValueError(f"Unsupported content type {kind!r}")
+            return [{"type": "input_image", "image_url": f"data:image/jpeg;base64,{frame}"}
+                    for frame in frames]
 
-        if not media_tasks:
-            return
-
-        # Process image/video tasks in parallel
-        max_workers = min(len(media_tasks), (os.cpu_count() or 1) + 4)
-        with ThreadPoolExecutor(max_workers=max_workers) as executor:
-            future_to_task = {}
-            for task in media_tasks:
-                i, media_type, file = task
-                if media_type == "image":
-                    fut = executor.submit(self.encode_image, file)
-                elif media_type == "video":
-                    fut = executor.submit(self.encode_video, file)
-                else:
-                    raise ValueError(f"Unsupported media type at index {i}: {media_type}")
-                future_to_task[fut] = task
-
-            # Collect results in a list to maintain order
-            results = []
-            for fut in as_completed(future_to_task):
-                i, media_type, _ = future_to_task[fut]
-                try:
-                    if media_type == "image":
-                        image_base64 = fut.result()
-                        results.append((i, "image", image_base64))
-                    elif media_type == "video":
-                        video_frames = fut.result()
-                        results.append((i, "video", video_frames))
-                except Exception as e:
-                    logger.error(f"Failed to process {media_type} content at index {i}: {e}")
-                    results.append((i, "error", None))
-
-            # Sort results by original index to maintain order
-            results.sort(key=lambda x: x[0])
-
-            # Apply results to content with proper shifting
-            shift = 0
-            for i, media_type, result in results:
-                if media_type == "error":
-                    continue
-                elif media_type == "image":
-                    content[i + shift] = {"type": "input_image", "image_url": f"data:image/jpeg;base64,{result}"}
-                elif media_type == "video":
-                    image_items = [{"type": "input_image", "image_url": f"data:image/jpeg;base64,{frame}"}
-                                   for frame in result]
-                    content[i + shift:i + shift + 1] = image_items
-                    shift += len(image_items) - 1
+        # Ordered results retain the timestamp immediately preceding each frame.
+        convert_all = image_transport.ordered_map if sum(
+            item.get("type") in ("image", "video") for item in content) > 1 else map
+        content[:] = [block for group in convert_all(convert, content) for block in group]
 
     def _normalize_prompt(self, prompt: Union[str, List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
         """Coerce string prompts into a single user message."""
@@ -738,7 +602,7 @@ class OpenAIModel:
             if not isinstance(content, list):
                 continue
             for item in content:
-                if isinstance(item, dict) and item.get("type") in {"image", "input_image", "image_url"}:
+                if isinstance(item, dict) and item.get("type") in {"image", "video", "input_image", "image_url"}:
                     return True
         return False
 
@@ -795,8 +659,7 @@ class OpenAIModel:
         Returns:
             Generated response string
         """
-        prompt_copy = copy.deepcopy(self._normalize_prompt(prompt))
-        processed_prompt = self._preprocess_prompt(prompt_copy)
+        processed_prompt = self._preprocess_prompt(self._normalize_prompt(prompt))
         if self._prompt_has_image(processed_prompt):
             return self._generate_with_chat_fallback(
                 processed_prompt,
@@ -898,8 +761,7 @@ class OpenAIModel:
         This keeps the legacy generate() path intact while providing a true
         incremental path for SSE / progressive UI updates.
         """
-        prompt_copy = copy.deepcopy(self._normalize_prompt(prompt))
-        processed_prompt = self._preprocess_prompt(prompt_copy)
+        processed_prompt = self._preprocess_prompt(self._normalize_prompt(prompt))
         return self._stream_with_chat_fallback(
             processed_prompt,
             text_format=text_format,
@@ -919,20 +781,12 @@ class OpenAIModel:
         Returns:
             List of response strings
         """
-        # Normalize and preprocess
-        batch_prompts_copy = [copy.deepcopy(self._normalize_prompt(prompt)) for prompt in batch_prompts]
-
-        if not batch_prompts_copy:
+        if not batch_prompts:
             return []
-        
-        # Process prompts in parallel using ThreadPoolExecutor
-        max_workers = min(len(batch_prompts_copy), (os.cpu_count() or 1) + 4)
-        with ThreadPoolExecutor(max_workers=max_workers) as executor:
-            processed_prompts = list(executor.map(self._preprocess_prompt, batch_prompts_copy))
-        
+
         # Use async generation for batch processing
         try:
-            return asyncio.run(self.async_generation(processed_prompts, text_format=text_format))
+            return asyncio.run(self.async_generation(batch_prompts, text_format=text_format))
         except Exception as e:
             logger.error(f"Batch generation failed: {e}")
             raise OpenAIModelError(f"Batch generation failed: {e}") from e
@@ -1062,7 +916,7 @@ class OpenAIModel:
             item_type = item.get("type")
             if item_type in {"text", "input_text"}:
                 chat_content.append({"type": "text", "text": _to_prompt_text(item.get("text", ""))})
-            elif item_type in {"image", "input_image", "image_url"}:
+            elif item_type in {"image", "video", "input_image", "image_url"}:
                 image_url = item.get("image_url") or item.get("image")
                 if isinstance(image_url, dict):
                     chat_content.append({"type": "image_url", "image_url": image_url})
@@ -1484,11 +1338,14 @@ class OpenAIModel:
     @dynamic_retry_decorator
     async def _generate_single_prompt(self, prompt: Union[str, List[Dict[str, Any]]], text_format: Optional[type] = None) -> Any:
         """Generate completion for a single prompt asynchronously. Supports optional structured parsing via `text_format`."""
+        prompt = self._normalize_prompt(prompt)
+        if self._prompt_has_image(prompt):
+            prompt = await asyncio.to_thread(self._preprocess_prompt, prompt)
+            return await self._generate_with_chat_fallback_async(prompt, text_format=text_format)
+        prompt = self._preprocess_prompt(prompt)
         try:
-            prompt = self._normalize_prompt(prompt)
             if _env_bool("EM2MEM_OPENAI_FORCE_CHAT_COMPLETIONS", True):
-                processed_prompt = self._preprocess_prompt(copy.deepcopy(prompt))
-                return await self._generate_with_chat_fallback_async(processed_prompt, text_format=text_format)
+                return await self._generate_with_chat_fallback_async(prompt, text_format=text_format)
             if text_format is not None:
                 response = await self.async_client.responses.parse(
                     model=self.model_name,
@@ -1548,16 +1405,10 @@ class OpenAIModel:
 
     def get_cache_stats(self) -> Dict[str, Union[int, float]]:
         """Get current cache statistics."""
-        return {
-            "cache_size": len(_CACHE),
-            "max_cache_size": _MAX_CACHE_SIZE,
-            "cache_hit_rate": getattr(self, '_cache_hits', 0) / max(getattr(self, '_cache_requests', 1), 1)
-        }
+        return image_transport.CACHE.stats()
 
     def clear_cache(self) -> None:
-        """Clear the global cache."""
-        _CACHE.clear()
-        logger.info("Cache cleared")
+        image_transport.CACHE.clear()
 
     def __repr__(self) -> str:
         """String representation of the model instance."""

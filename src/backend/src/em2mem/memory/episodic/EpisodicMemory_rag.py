@@ -32,6 +32,7 @@ from ...llm import LLMModel, PromptTemplateManager
 from ...embedding import EmbeddingModel
 from ..timestamp_utils import memory_timestamp_range
 from ...embedding.cache_identity import embedding_cache_identity
+from ...embedding.snapshot_vectors import read_vector
 
 logger = logging.getLogger(__name__)
 
@@ -93,8 +94,8 @@ def _transform_timestamp(ts_str: str) -> str:
 
 
 def _load_json(file_path: str) -> Any:
-    with open(file_path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+    from em2mem.documents import load_document
+    return load_document(file_path)
 
 
 def _tokenize(text: str) -> set:
@@ -545,6 +546,7 @@ class EpisodicMemoryRAG:
         stats = getattr(self, "dense_cache_stats", {})
         dimension = getattr(self.embedding_model, "dimension", None) or getattr(self.embedding_model, "embedding_dimension", None)
         cache_dir = self._document_vector_cache_dir()
+        hot = getattr(self, "snapshot_vectors", None)
         for level, texts in groups.items():
             hits = 0
             new_count = len(missing)
@@ -552,10 +554,7 @@ class EpisodicMemoryRAG:
                 path = os.path.join(cache_dir, _md5_text(text) + ".npy")
                 if not force_rebuild and text not in missing:
                     try:
-                        vector = np.load(path, allow_pickle=False)
-                        if vector.ndim != 1 or (dimension and len(vector) != dimension) or not np.isfinite(vector).all():
-                            raise ValueError("invalid cached document vector")
-                        vectors[level][index] = vector
+                        vectors[level][index] = read_vector(path, dimension, hot)
                         hits += 1
                         continue
                     except (OSError, ValueError):
@@ -581,6 +580,8 @@ class EpisodicMemoryRAG:
                     with open(temporary, "wb") as stream:
                         np.save(stream, vector, allow_pickle=False)
                     os.replace(temporary, path)
+                    if hot is not None:
+                        hot.remember(path, vector)
                 finally:
                     if os.path.exists(temporary):
                         os.unlink(temporary)

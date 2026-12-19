@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
-from harnesses.em2mem_online.preprocess.io_utils import read_json, relative_to_session, utc_now_iso, write_json, write_json_atomic
+from harnesses.em2mem_online.preprocess.io_utils import read_json, relative_to_session, utc_now_iso, write_json, write_memory_document, write_json_atomic
 from harnesses.em2mem_online.memory.short_term.consolidation_state import load_consolidation_state, memory_handoff, write_consolidation_state
 from harnesses.em2mem_online.memory.short_term.episodic_window_builder import MSTEpisodicWindowBuilder
 from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
@@ -19,9 +21,33 @@ REFINED_STATUSES = {"refined", "final"}
 
 def _write_jsonl(path: Path, items: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as f:
-        for item in items:
-            f.write(json.dumps(item, ensure_ascii=False) + "\n")
+    # The caller holds the MST mutation lock. Keep this legacy export as
+    # ordinary JSONL. Edits, out-of-order inserts and damaged tails take
+    # the atomic rebuild path rather than appending to an invalid prefix.
+    lines = [(json.dumps(item, ensure_ascii=False) + "\n").encode() for item in items]
+    if path.exists():
+        with path.open("rb") as stream:
+            index = 0
+            for line in stream:
+                if index >= len(lines) or line != lines[index]:
+                    break
+                index += 1
+            else:
+                if index < len(lines):
+                    with path.open("ab") as dest:
+                        dest.writelines(lines[index:])
+                        dest.flush()
+                        os.fsync(dest.fileno())
+                return
+    temp = path.with_name(f".{path.name}.{uuid4().hex}.tmp")
+    try:
+        with temp.open("xb") as dest:
+            dest.writelines(lines)
+            dest.flush()
+            os.fsync(dest.fileno())
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def _window_episode_id(window: dict[str, Any]) -> str:
@@ -175,7 +201,7 @@ def _write_outputs(session_dir: Path, episodes: list[dict[str, Any]], result: di
     captioned_path = captions_dir / "mst_session_30sec_captioned.json"
     evidence_path = evidence_dir / "mst_session_evidence.json"
 
-    write_json_atomic(episodes_path, episodes)
+    write_memory_document(episodes_path, episodes)
     _write_jsonl(episodes_jsonl_path, episodes)
     mapping = {
         "window_to_episode": {f"{item.get('start_time')}-{item.get('end_time')}": item.get("episode_id") for item in episodes},
@@ -186,8 +212,8 @@ def _write_outputs(session_dir: Path, episodes: list[dict[str, Any]], result: di
         },
     }
     write_json(mapping_path, mapping)
-    write_json(captioned_path, [_caption_doc_from_episode(item) for item in episodes])
-    write_json_atomic(evidence_path, [_evidence_doc_from_episode(item) for item in episodes])
+    write_memory_document(captioned_path, [_caption_doc_from_episode(item) for item in episodes])
+    write_memory_document(evidence_path, [_evidence_doc_from_episode(item) for item in episodes])
     state = {
         "session_id": result.get("session_id"),
         "status": "ready" if episodes else "empty",
@@ -299,10 +325,12 @@ def build_episodic_from_mst(
 ) -> dict[str, Any]:
     session_dir = Path(sessions_root) / session_id
     store = MSTStore(session_dir)
-    archive_events = store.load_archive_events()
-    windows = refresh_refine_windows(store, events=archive_events, seal_tail=seal_tail)
+    with store.mutation_lock():
+        archive = store._snapshot(archive=True)
+        windows = refresh_refine_windows(store, events=archive.rows, seal_tail=seal_tail)
     windows = _select_ready_windows(windows, window_start=window_start, window_end=window_end)
-    events_by_id = {str(event.get("event_id")): event for event in archive_events if event.get("event_id")}
+    # Hold one source generation and copy only the rows entering the model.
+    lines_by_id = {str(row["event_id"]): line for row, line in zip(archive.rows, archive.lines)}
     state = load_consolidation_state(session_dir, session_id)
     window_to_episode = dict(state.get("window_to_episode", {}) or {})
     existing_path = session_dir / "em2mem" / "mst_episodic" / "mst_30sec_episodes.json"
@@ -325,11 +353,11 @@ def build_episodic_from_mst(
             skipped.append({"window_id": window_id, "reason": "already consolidated", "episode_id": window_to_episode[window_id]})
             continue
         event_ids = _event_ids_for_window(window)
-        missing = [event_id for event_id in event_ids if event_id not in events_by_id]
+        missing = [event_id for event_id in event_ids if event_id not in lines_by_id]
         if missing:
             skipped.append({"window_id": window_id, "reason": "missing archive events", "event_ids": missing})
             continue
-        events = [events_by_id[event_id] for event_id in event_ids]
+        events = [json.loads(lines_by_id[event_id]) for event_id in event_ids]
         invalid = [event.get("event_id") for event in events if event.get("status") not in REFINED_STATUSES]
         if invalid:
             skipped.append({"window_id": window_id, "reason": "not all micro-events are refined", "event_ids": invalid})
@@ -378,7 +406,7 @@ def build_episodic_from_mst(
     # the latest episode/state files, publication, and merge flags form one
     # serialized commit shared with ASR and other consolidation workers.
     with store.mutation_lock():
-        latest_by_id = {str(item.get("event_id")): item for item in store.load_archive_events()}
+        latest_by_id = {str(item["event_id"]): item for item in store._snapshot(archive=True).rows}
         state = load_consolidation_state(session_dir, session_id)
         window_to_episode = dict(state.get("window_to_episode", {}) or {})
         episodes = _load_existing_episodes(existing_path)

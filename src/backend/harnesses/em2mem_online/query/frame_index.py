@@ -10,6 +10,19 @@ from ..memory.time import event_time_seconds
 logger = logging.getLogger(__name__)
 
 
+def _competitive_floor(scores):
+    """Allow a strong runner-up when one outlier would hide an earlier occurrence."""
+    best = float(scores.max())
+    background = max(0., float(np.median(scores)))
+    floor = best - 0.05
+    if len(scores) >= 3:
+        # Widen only for the top three, within the upper quarter of the
+        # distance from background to peak. Keep flat-score safeguards.
+        third = float(np.partition(scores, -3)[-3])
+        floor = min(floor, max(third, best - (best - background) / 4))
+    return max(background + 0.05, floor)
+
+
 @dataclass(frozen=True)
 class FrameIndex:
     keys: tuple
@@ -37,6 +50,23 @@ class FrameIndex:
         if not np.isfinite(norms).all() or np.any(norms == 0):
             return None
         return cls(tuple((doc, path) for doc, path, _ in rows), matrix / norms)
+
+    def comparison_docs(self, vectors, eligible):
+        """Retain earlier close matches even if a later shot dominates the event synopsis."""
+        if vectors.shape != (2, self.vectors.shape[1]):
+            return set()
+        ids = [i for i, (doc, _) in enumerate(self.keys) if doc in eligible]
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+        if not ids or not np.isfinite(norms).all() or np.any(norms == 0):
+            return set()
+        keep = set()
+        for scores in (vectors / norms) @ self.vectors[ids].T:
+            best = float(scores.max())
+            if best <= max(0., float(np.median(scores))) + 0.05:
+                continue
+            candidates = [self.keys[ids[i]][0] for i in np.flatnonzero(scores >= _competitive_floor(scores))]
+            keep.add(min(candidates, key=eligible.get))
+        return keep
 
     def choose(self, vectors, frames, events, exists, thumbnail=None):
         """Reserve one strong match per subject, then a distinct supporting view."""
@@ -114,18 +144,45 @@ def _subject_views(subject, scores, frames, times, pixels, exists):
 
     others = [i for i in available if abs(times[i] - times[first]) >= 1]
     if others:
-        chosen.append(max(others, key=complementary))
+        # Comparison asks which came first. An earlier competitive match in a
+        # different event is more informative than another view of the same shot.
+        floor = _competitive_floor(scores)
+        earlier = [i for i in others if times[i] < times[first]
+                   and frames[i]["evidence_id"] != frames[first]["evidence_id"]
+                   and scores[i] >= floor]
+        chosen.append(min(earlier, key=lambda i: times[i]) if earlier else max(others, key=complementary))
     return [dict(frames[i], frame_relevance_score=float(scores[i]), frame_score_method="caption_cosine",
                  selection_reason=f"event comparison, subject {subject}") for i in chosen]
 
 
-def warm_frame_index(engine):
-    """Only the background reader may incur extra embedding calls."""
-    if not env_bool("EM2MEM_COMPARE_EVENTS", True) or not env_bool("EM2MEM_FRAME_INDEX", True):
-        return
+def _enabled(memory):
+    return (env_bool("EM2MEM_COMPARE_EVENTS", True) and env_bool("EM2MEM_FRAME_INDEX", True)
+            and getattr(memory.embedding_model, "text_backend", None) == "openai")
+
+
+def _build_optional(memory, catalog):
     try:
-        memory = engine.em2mem_memory
-        if getattr(memory.embedding_model, "text_backend", None) == "openai":
-            engine.frame_index = FrameIndex.build(engine.evidence_by_doc_id, memory.episodic_memory)
+        return FrameIndex.build(catalog, memory.episodic_memory)
     except Exception as exc:
         logger.warning("Frame preload unavailable (%s), retaining normal frame selection", type(exc).__name__)
+        return None
+
+
+def index_with_frames(memory, until_time, evidence):
+    """Overlap independent hosted frame embeddings with semantic and episodic indexing."""
+    if not _enabled(memory):
+        memory.index(until_time)
+        return None
+    from concurrent.futures import ThreadPoolExecutor
+
+    catalog = {str(e["doc_id"]): e for e in evidence if isinstance(e, dict) and e.get("doc_id")}
+    with ThreadPoolExecutor(1, thread_name_prefix="frame-preload") as pool:
+        future = pool.submit(_build_optional, memory, catalog)
+        memory.index(until_time)
+        return future.result()
+
+
+def warm_frame_index(engine):
+    """Also support engines that a foreground query loaded before the background reader."""
+    if engine.frame_index is None and _enabled(engine.em2mem_memory):
+        engine.frame_index = _build_optional(engine.em2mem_memory, engine.evidence_by_doc_id)

@@ -8,7 +8,7 @@ import time
 from threading import Lock
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from urllib.parse import urlsplit
 from pathlib import Path
 
@@ -38,6 +38,15 @@ def provider_timing(root, stage):
             finally:
                 row = dict(stage=stage, endpoint=endpoint, status=status,
                            seconds=round(time.perf_counter() - start, 4))
+                if endpoint == "chat/completions" and status == 200 and not kwargs.get("stream"):
+                    # Only inspect buffered, completed responses. Never consume SSE.
+                    try:
+                        usage = response.json().get("usage") or {}
+                        for key in ("prompt_tokens", "completion_tokens"):
+                            if type(usage.get(key)) is int:
+                                row[key] = usage[key]
+                    except (ValueError, AttributeError, httpx.ResponseNotRead):
+                        pass
                 if endpoint == "embeddings":
                     try:
                         inputs = json.loads(request.content).get("input")
@@ -116,8 +125,12 @@ def replay(root, video, model, fps, *, consumer=None, speed=0):
     print("frames", count, flush=True)
 
 
-def transcribe(event, video, asr):
+def _asr_client():
     from openai import OpenAI
+    return OpenAI(timeout=float(os.getenv("EM2MEM_BENCH_ASR_TIMEOUT", "15")), max_retries=1)
+
+
+def transcribe(event, video, asr, *, client=None):
     start, end = event["start_time"], event["end_time"]
     if end <= start:
         return []
@@ -125,7 +138,7 @@ def transcribe(event, video, asr):
         "ffmpeg", "-loglevel", "error", "-ss", str(start), "-i", str(video), "-t", str(end-start),
         "-vn", "-ar", "16000", "-ac", "1", "-f", "wav", "pipe:1",
     ])
-    with OpenAI(timeout=float(os.getenv("EM2MEM_BENCH_ASR_TIMEOUT", "15")), max_retries=1) as client:
+    with (nullcontext(client) if client is not None else _asr_client()) as client:
         text = client.audio.transcriptions.create(file=("clip.wav", audio, "audio/wav"), model=asr).text.strip()
     return [dict(start=start, end=end, text=text)] if text else []
 
@@ -259,12 +272,13 @@ def stream(root, args, model):
             print(json.dumps(row), file=log)
         print(row, flush=True)
 
-    audio = partial(transcribe, video=args.video, asr=args.asr) if args.asr else None
-    with StreamingMemoryBuilder(root / "sessions/video", model, workers=args.workers,
-                                transcribe=audio, report=report, realtime=args.realtime,
-                                excluded_intervals=args.exclude_visual) as builder:
-        replay(root, args.video, model, args.fps, consumer=builder.submit, speed=args.speed)
-        report("eof", builder.last, time.perf_counter() - started)
+    with (_asr_client() if args.asr else nullcontext()) as client:
+        audio = partial(transcribe, video=args.video, asr=args.asr, client=client) if args.asr else None
+        with StreamingMemoryBuilder(root / "sessions/video", model, workers=args.workers,
+                                    transcribe=audio, report=report, realtime=args.realtime,
+                                    excluded_intervals=args.exclude_visual) as builder:
+            replay(root, args.video, model, args.fps, consumer=builder.submit, speed=args.speed)
+            report("eof", builder.last, time.perf_counter() - started)
 
 
 @contextmanager
@@ -283,6 +297,7 @@ def warm_replay(root, args, model):
     def report(status, version, seconds):
         with (root / "preload.jsonl").open("a") as log:
             print(json.dumps(dict(status=status, version=version, seconds=round(seconds, 4),
+                                  cumulative_vector_hits=reader.vectors.hits,
                                   wall=round(time.perf_counter() - start, 4))), file=log)
 
     with query_profile() as profile:

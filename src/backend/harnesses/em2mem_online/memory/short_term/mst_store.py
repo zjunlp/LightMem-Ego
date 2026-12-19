@@ -113,6 +113,16 @@ class MSTStore:
     def load_archive_events(self) -> list[dict[str, Any]]:
         return self._snapshot(archive=True).copy()
 
+    def pending_archive_ids(self, eligible, limit):
+        """Evaluate the worker predicate on a stable generation without decoding the archive."""
+        ids = []
+        for row in self._snapshot(archive=True).rows:
+            if row.get("event_id") and eligible(row):
+                ids.append(str(row["event_id"]))
+                if len(ids) >= limit:
+                    break
+        return ids
+
     def archive_by_ids(self, event_ids):
         rows = self._snapshot(archive=True).rows
         wanted = set(event_ids)
@@ -224,6 +234,7 @@ class MSTStore:
             updated_events: list[dict[str, Any]] = []
             needs_refine: list[str] = []
             recon_windows: list[dict[str, Any]] = []
+            matched_count = 0
             now = utc_now_iso()
             for event in archive_events:
                 event_start = float(event.get("start_time", 0.0) or 0.0)
@@ -236,7 +247,10 @@ class MSTStore:
                 ]
                 if not matched:
                     continue
+                matched_count += 1
                 merged_segments = self._merge_transcript_segments(list(event.get("transcript_segments", []) or []), matched)
+                if merged_segments == event.get("transcript_segments"):
+                    continue
                 updated = deepcopy(event)
                 updated["transcript_segments"] = merged_segments
                 updated["transcript"] = " ".join(str(seg.get("text") or "").strip() for seg in merged_segments if seg.get("text")).strip()
@@ -246,7 +260,12 @@ class MSTStore:
                 updated["version"] = int(updated.get("version", 1) or 1) + 1
                 updated["updated_at"] = now
                 status = str(updated.get("status") or "provisional")
-                if status in {"provisional", "refine_failed", "refined", "final"}:
+                # Late speech still invalidates the published window. It cannot
+                # change a completed image-only annotation of the same captures.
+                visual_ready = (status in {"refined", "final"} and not updated.get("needs_refine")
+                                and not updated.get("refined_stale")
+                                and (updated.get("refine") or {}).get("visual_only") is True)
+                if not visual_ready and status in {"provisional", "refine_failed", "refined", "final"}:
                     updated["needs_refine"] = True
                     if status in {"refined", "final"}:
                         updated["refined_stale"] = True
@@ -268,6 +287,7 @@ class MSTStore:
             update_result = self.update_events(updated_events) if updated_events else {"active_updated": False, "archive_updated": False}
             return {
                 "backfilled_event_count": len(updated_events),
+                "matched_event_count": matched_count,
                 "updated_event_ids": [str(event.get("event_id")) for event in updated_events if event.get("event_id")],
                 "active_updated_event_ids": [str(event.get("event_id")) for event in updated_events if str(event.get("event_id")) in active_ids],
                 "needs_refine_event_ids": list(dict.fromkeys(needs_refine)),

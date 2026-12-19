@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shutil
 from pathlib import Path
 from typing import Any
 
@@ -108,7 +107,7 @@ def publish_repair(session_dir: Path, draft: dict[str, Any], *, runtime_validato
         service._copy_configured_components(pinned, layout, include_derived=True)
         source_visual_file = (pinned.get("query_rag_args") or {}).get("visual_evidence_file")
         if source_visual_file and (session_dir / source_visual_file).is_file():
-            shutil.copy2(session_dir / source_visual_file, layout.visual_root / "session_visual_evidence.json")
+            write_json_atomic(layout.visual_evidence_path, read_json(session_dir / source_visual_file))
         write_json_atomic(layout.caption_30sec_path, updated)
         for scale, path in [("3min", layout.caption_3min_path), ("10min", layout.caption_10min_path), ("1h", layout.caption_1h_path)]:
             parents = read_json(path, default=[]) or []

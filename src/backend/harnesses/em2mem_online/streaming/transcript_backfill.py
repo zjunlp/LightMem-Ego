@@ -141,7 +141,7 @@ class TranscriptBackfiller:
         store = MSTStore(self.session_dir)
         mst_result = store.backfill_transcript_segments(normalized, reason=reason)
         audio_only_created = []
-        if int(mst_result.get("backfilled_event_count", 0) or 0) == 0 and _is_audio_backfill_reason(reason):
+        if not mst_result.get("matched_event_count") and _is_audio_backfill_reason(reason):
             audio_only_created = self._append_audio_only_micro_events(store, normalized, reason=reason)
             if audio_only_created:
                 mst_result = store.backfill_transcript_segments(normalized, reason=reason)

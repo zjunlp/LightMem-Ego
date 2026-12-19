@@ -11,6 +11,12 @@ from typing import Any, Sequence
 from uuid import uuid4
 
 
+try:
+    from em2mem import documents
+except ModuleNotFoundError:  # Lightweight backend worker with only backend/ on sys.path.
+    from src.em2mem import documents
+
+
 class OnlinePreprocessError(RuntimeError):
     pass
 
@@ -81,7 +87,22 @@ def write_json_atomic(path: Path, data: Any, *, indent: int | None = 2) -> None:
 def read_json(path: Path, default: Any = None) -> Any:
     if not path.exists():
         return default
-    return json.loads(path.read_text(encoding="utf-8"))
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(value, dict) and documents.MARKER in value:
+        return documents.expand(path, value)
+    return value
+
+
+def write_memory_document(path: Path, data: Any, *, indent: int | None = 2) -> None:
+    """Keep legacy, offline and small documents directly readable as ordinary JSON."""
+    from config_values import env_int
+    from harnesses.em2mem_online.memory.build_policy import realtime_build
+
+    threshold = env_int("EM2MEM_PAGE_THRESHOLD_BYTES", 131072 if realtime_build() else 0)
+    if threshold <= 0:
+        write_json_atomic(path, data, indent=indent)
+        return
+    documents.publish(path, data, threshold)
 
 
 def resolve_tool_binary(tool_name: str, env_name: str) -> str:

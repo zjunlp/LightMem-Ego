@@ -1,0 +1,7628 @@
+{
+  "baseline": {
+    "summary": {
+      "visual_s": {
+        "count": 35,
+        "total": 246.038,
+        "median": 7.2264,
+        "p90": 9.70484,
+        "p95": 9.96284,
+        "max": 10.9448
+      },
+      "counts": {
+        "visual_observations": 218,
+        "main_actions": 58,
+        "state_changes": 91,
+        "frames": 331
+      },
+      "rejections": [
+        [
+          184.0,
+          188.5
+        ]
+      ],
+      "timings_s": {
+        "build": 120.1853,
+        "preload_drain": 2.4361,
+        "stream": 122.6875,
+        "qa": 29.809
+      },
+      "ttft_ms": {
+        "count": 8,
+        "total": 26948.13,
+        "median": 3353.49,
+        "p90": 4541.929,
+        "p95": 4876.2945,
+        "max": 5210.66
+      },
+      "publish_work_s": {
+        "count": 8,
+        "total": 0.9432,
+        "median": 0.1251,
+        "p90": 0.13793,
+        "p95": 0.14181,
+        "max": 0.1457
+      },
+      "total_s": 152.4965
+    },
+    "stream": [
+      {
+        "stage": "asr",
+        "video_end": 8.5,
+        "wall": 7.7253,
+        "seconds": 3.078
+      },
+      {
+        "stage": "asr",
+        "video_end": 12.0,
+        "wall": 8.9993,
+        "seconds": 2.6024
+      },
+      {
+        "stage": "asr",
+        "video_end": 19.5,
+        "wall": 11.7224,
+        "seconds": 1.5734
+      },
+      {
+        "stage": "refined",
+        "video_end": 12.0,
+        "wall": 12.7987,
+        "seconds": 6.4013
+      },
+      {
+        "stage": "refined",
+        "video_end": 8.5,
+        "wall": 13.655,
+        "seconds": 9.0069
+      },
+      {
+        "stage": "asr",
+        "video_end": 22.5,
+        "wall": 13.9486,
+        "seconds": 2.2985
+      },
+      {
+        "stage": "asr",
+        "video_end": 30.5,
+        "wall": 17.2403,
+        "seconds": 1.5866
+      },
+      {
+        "stage": "asr",
+        "video_end": 35.5,
+        "wall": 19.3897,
+        "seconds": 1.2389
+      },
+      {
+        "stage": "refined",
+        "video_end": 22.5,
+        "wall": 19.5555,
+        "seconds": 7.9052
+      },
+      {
+        "stage": "refined",
+        "video_end": 19.5,
+        "wall": 19.7096,
+        "seconds": 9.5603
+      },
+      {
+        "stage": "asr",
+        "video_end": 39.0,
+        "wall": 21.185,
+        "seconds": 1.2619
+      },
+      {
+        "stage": "refined",
+        "video_end": 35.5,
+        "wall": 24.4126,
+        "seconds": 6.2606
+      },
+      {
+        "stage": "refined",
+        "video_end": 39.0,
+        "wall": 24.4355,
+        "seconds": 4.5122
+      },
+      {
+        "stage": "refined",
+        "video_end": 30.5,
+        "wall": 25.4546,
+        "seconds": 9.8012
+      },
+      {
+        "stage": "episode",
+        "video_end": 30,
+        "wall": 25.5295,
+        "seconds": 0.063
+      },
+      {
+        "stage": "published",
+        "video_end": 30,
+        "wall": 25.574,
+        "seconds": 0.044
+      },
+      {
+        "stage": "asr",
+        "video_end": 48.5,
+        "wall": 28.3412,
+        "seconds": 3.6916
+      },
+      {
+        "stage": "asr",
+        "video_end": 60.0,
+        "wall": 31.4906,
+        "seconds": 1.0647
+      },
+      {
+        "stage": "asr",
+        "video_end": 58.0,
+        "wall": 32.513,
+        "seconds": 3.0823
+      },
+      {
+        "stage": "refined",
+        "video_end": 48.5,
+        "wall": 34.8581,
+        "seconds": 10.2084
+      },
+      {
+        "stage": "refined",
+        "video_end": 60.0,
+        "wall": 35.1129,
+        "seconds": 4.6873
+      },
+      {
+        "stage": "asr",
+        "video_end": 70.0,
+        "wall": 38.2851,
+        "seconds": 2.8826
+      },
+      {
+        "stage": "refined",
+        "video_end": 58.0,
+        "wall": 38.5451,
+        "seconds": 9.1142
+      },
+      {
+        "stage": "episode",
+        "video_end": 60,
+        "wall": 38.6315,
+        "seconds": 0.0645
+      },
+      {
+        "stage": "published",
+        "video_end": 60,
+        "wall": 38.7665,
+        "seconds": 0.1346
+      },
+      {
+        "stage": "refined",
+        "video_end": 70.0,
+        "wall": 39.4976,
+        "seconds": 4.0948
+      },
+      {
+        "stage": "asr",
+        "video_end": 76.5,
+        "wall": 41.6452,
+        "seconds": 2.9684
+      },
+      {
+        "stage": "asr",
+        "video_end": 79.5,
+        "wall": 42.8076,
+        "seconds": 2.6579
+      },
+      {
+        "stage": "refined",
+        "video_end": 76.5,
+        "wall": 44.6681,
+        "seconds": 5.9922
+      },
+      {
+        "stage": "asr",
+        "video_end": 90.0,
+        "wall": 46.3124,
+        "seconds": 0.8407
+      },
+      {
+        "stage": "asr",
+        "video_end": 89.5,
+        "wall": 47.0771,
+        "seconds": 1.9229
+      },
+      {
+        "stage": "refined",
+        "video_end": 90.0,
+        "wall": 48.1892,
+        "seconds": 2.7179
+      },
+      {
+        "stage": "refined",
+        "video_end": 79.5,
+        "wall": 48.3127,
+        "seconds": 8.1632
+      },
+      {
+        "stage": "refined",
+        "video_end": 89.5,
+        "wall": 49.8272,
+        "seconds": 4.6728
+      },
+      {
+        "stage": "episode",
+        "video_end": 90,
+        "wall": 49.8879,
+        "seconds": 0.0477
+      },
+      {
+        "stage": "published",
+        "video_end": 90,
+        "wall": 50.0177,
+        "seconds": 0.1296
+      },
+      {
+        "stage": "asr",
+        "video_end": 100.0,
+        "wall": 52.1724,
+        "seconds": 1.7707
+      },
+      {
+        "stage": "asr",
+        "video_end": 104.0,
+        "wall": 53.9196,
+        "seconds": 1.5227
+      },
+      {
+        "stage": "asr",
+        "video_end": 107.5,
+        "wall": 55.567,
+        "seconds": 1.3843
+      },
+      {
+        "stage": "refined",
+        "video_end": 104.0,
+        "wall": 60.3511,
+        "seconds": 7.954
+      },
+      {
+        "stage": "refined",
+        "video_end": 107.5,
+        "wall": 60.4099,
+        "seconds": 6.2271
+      },
+      {
+        "stage": "asr",
+        "video_end": 117.5,
+        "wall": 60.7255,
+        "seconds": 1.5717
+      },
+      {
+        "stage": "refined",
+        "video_end": 100.0,
+        "wall": 61.3461,
+        "seconds": 10.9448
+      },
+      {
+        "stage": "asr",
+        "video_end": 120.0,
+        "wall": 61.6209,
+        "seconds": 1.2258
+      },
+      {
+        "stage": "refined",
+        "video_end": 117.5,
+        "wall": 64.633,
+        "seconds": 5.4789
+      },
+      {
+        "stage": "asr",
+        "video_end": 126.5,
+        "wall": 66.5341,
+        "seconds": 2.8937
+      },
+      {
+        "stage": "refined",
+        "video_end": 120.0,
+        "wall": 66.721,
+        "seconds": 6.3261
+      },
+      {
+        "stage": "episode",
+        "video_end": 120,
+        "wall": 66.8013,
+        "seconds": 0.0721
+      },
+      {
+        "stage": "published",
+        "video_end": 120,
+        "wall": 66.9292,
+        "seconds": 0.1273
+      },
+      {
+        "stage": "asr",
+        "video_end": 136.5,
+        "wall": 70.3409,
+        "seconds": 1.7013
+      },
+      {
+        "stage": "refined",
+        "video_end": 126.5,
+        "wall": 72.0601,
+        "seconds": 8.4195
+      },
+      {
+        "stage": "asr",
+        "video_end": 147.0,
+        "wall": 75.803,
+        "seconds": 1.9282
+      },
+      {
+        "stage": "refined",
+        "video_end": 136.5,
+        "wall": 76.2492,
+        "seconds": 7.6095
+      },
+      {
+        "stage": "asr",
+        "video_end": 150.0,
+        "wall": 76.6491,
+        "seconds": 1.2742
+      },
+      {
+        "stage": "refined",
+        "video_end": 147.0,
+        "wall": 81.6632,
+        "seconds": 7.7882
+      },
+      {
+        "stage": "asr",
+        "video_end": 160.0,
+        "wall": 82.0415,
+        "seconds": 1.647
+      },
+      {
+        "stage": "refined",
+        "video_end": 150.0,
+        "wall": 83.0408,
+        "seconds": 7.6656
+      },
+      {
+        "stage": "episode",
+        "video_end": 150,
+        "wall": 83.1161,
+        "seconds": 0.0668
+      },
+      {
+        "stage": "published",
+        "video_end": 150,
+        "wall": 83.2392,
+        "seconds": 0.1229
+      },
+      {
+        "stage": "asr",
+        "video_end": 164.5,
+        "wall": 83.864,
+        "seconds": 1.2137
+      },
+      {
+        "stage": "asr",
+        "video_end": 172.0,
+        "wall": 87.8089,
+        "seconds": 1.4101
+      },
+      {
+        "stage": "refined",
+        "video_end": 160.0,
+        "wall": 88.9978,
+        "seconds": 8.6038
+      },
+      {
+        "stage": "refined",
+        "video_end": 164.5,
+        "wall": 90.6374,
+        "seconds": 7.9866
+      },
+      {
+        "stage": "asr",
+        "video_end": 180.0,
+        "wall": 92.2297,
+        "seconds": 1.832
+      },
+      {
+        "stage": "asr",
+        "video_end": 184.0,
+        "wall": 93.6503,
+        "seconds": 1.2739
+      },
+      {
+        "stage": "refined",
+        "video_end": 172.0,
+        "wall": 96.2565,
+        "seconds": 9.8576
+      },
+      {
+        "stage": "refined",
+        "video_end": 180.0,
+        "wall": 96.3844,
+        "seconds": 5.9871
+      },
+      {
+        "stage": "episode",
+        "video_end": 180,
+        "wall": 96.4884,
+        "seconds": 0.0936
+      },
+      {
+        "stage": "published",
+        "video_end": 180,
+        "wall": 96.6115,
+        "seconds": 0.1228
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 188.5,
+        "wall": 96.687,
+        "seconds": 2.0404
+      },
+      {
+        "stage": "asr",
+        "video_end": 188.5,
+        "wall": 96.6953,
+        "seconds": 2.0497
+      },
+      {
+        "stage": "refined",
+        "video_end": 184.0,
+        "wall": 96.7389,
+        "seconds": 4.3634
+      },
+      {
+        "stage": "asr",
+        "video_end": 198.5,
+        "wall": 102.6339,
+        "seconds": 2.9384
+      },
+      {
+        "stage": "refined",
+        "video_end": 198.5,
+        "wall": 105.9728,
+        "seconds": 6.2775
+      },
+      {
+        "stage": "asr",
+        "video_end": 208.5,
+        "wall": 106.2132,
+        "seconds": 1.5481
+      },
+      {
+        "stage": "asr",
+        "video_end": 210.0,
+        "wall": 106.8114,
+        "seconds": 1.3609
+      },
+      {
+        "stage": "asr",
+        "video_end": 213.0,
+        "wall": 108.3941,
+        "seconds": 1.4777
+      },
+      {
+        "stage": "refined",
+        "video_end": 208.5,
+        "wall": 111.1907,
+        "seconds": 6.526
+      },
+      {
+        "stage": "refined",
+        "video_end": 210.0,
+        "wall": 112.6771,
+        "seconds": 7.2264
+      },
+      {
+        "stage": "episode",
+        "video_end": 210,
+        "wall": 112.7831,
+        "seconds": 0.0954
+      },
+      {
+        "stage": "published",
+        "video_end": 210,
+        "wall": 112.929,
+        "seconds": 0.1457
+      },
+      {
+        "stage": "eof",
+        "video_end": 225.0,
+        "wall": 113.0085,
+        "seconds": 113.0085
+      },
+      {
+        "stage": "refined",
+        "video_end": 213.0,
+        "wall": 113.3711,
+        "seconds": 6.4545
+      },
+      {
+        "stage": "asr",
+        "video_end": 223.0,
+        "wall": 113.4341,
+        "seconds": 1.4832
+      },
+      {
+        "stage": "asr",
+        "video_end": 225.0,
+        "wall": 114.1439,
+        "seconds": 1.1443
+      },
+      {
+        "stage": "refined",
+        "video_end": 225.0,
+        "wall": 116.3672,
+        "seconds": 3.3674
+      },
+      {
+        "stage": "refined",
+        "video_end": 223.0,
+        "wall": 119.8269,
+        "seconds": 7.8755
+      },
+      {
+        "stage": "episode",
+        "video_end": 225.0,
+        "wall": 119.9379,
+        "seconds": 0.0946
+      },
+      {
+        "stage": "published",
+        "video_end": 225.0,
+        "wall": 120.0544,
+        "seconds": 0.1163
+      }
+    ],
+    "preload": [
+      {
+        "status": "loaded",
+        "version": 1,
+        "seconds": 6.6429,
+        "cumulative_vector_hits": 0,
+        "wall": 32.8013
+      },
+      {
+        "status": "loaded",
+        "version": 2,
+        "seconds": 4.9515,
+        "cumulative_vector_hits": 115,
+        "wall": 44.759
+      },
+      {
+        "status": "loaded",
+        "version": 3,
+        "seconds": 3.4486,
+        "cumulative_vector_hits": 325,
+        "wall": 54.2223
+      },
+      {
+        "status": "loaded",
+        "version": 4,
+        "seconds": 6.3609,
+        "cumulative_vector_hits": 612,
+        "wall": 73.5883
+      },
+      {
+        "status": "loaded",
+        "version": 5,
+        "seconds": 2.5311,
+        "cumulative_vector_hits": 1016,
+        "wall": 86.1227
+      },
+      {
+        "status": "loaded",
+        "version": 6,
+        "seconds": 4.5035,
+        "cumulative_vector_hits": 1468,
+        "wall": 101.6333
+      },
+      {
+        "status": "loaded",
+        "version": 7,
+        "seconds": 3.7762,
+        "cumulative_vector_hits": 2004,
+        "wall": 117.42
+      },
+      {
+        "status": "loaded",
+        "version": 8,
+        "seconds": 2.4353,
+        "cumulative_vector_hits": 2610,
+        "wall": 122.747
+      }
+    ],
+    "http": [
+      {
+        "stage": "stream",
+        "responses": {
+          "audio/transcriptions 200": 36,
+          "chat/completions 200": 35,
+          "embeddings 200": 34,
+          "chat/completions 400": 1
+        }
+      },
+      {
+        "stage": "qa",
+        "responses": {
+          "chat/completions 200": 8,
+          "embeddings 200": 3
+        }
+      }
+    ],
+    "visual_http": [
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.3477
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.5231
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.8429
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.4306
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.1373
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.4397
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.7036
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.086
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.612
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.9541
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.9563
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.8368
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 2.6569
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.103
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.5127
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.8622
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.1597
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.8249
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.3274
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.2162
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.2966
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.4945
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.687
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.5865
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.4907
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.8698
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.7214
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.8331
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 400,
+        "seconds": 1.9373
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.2564
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.1408
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.3946
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.1473
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.4171
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.3091
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.7222
+      }
+    ],
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "ttft_ms": 1686.42,
+        "model_ttft_ms": 1466,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫做“IPIBench”；  \n结尾标语中与这个基准并列出现的智能体叫做“IPI-Agent”。",
+        "seconds": 1.8184,
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 21,
+          "memory_router_ms": 21,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 3,
+          "evidence_pack_ms": 34,
+          "generation_ms": 1598,
+          "final_generation_ms": 1598,
+          "answer_generation_ms": 1598,
+          "stream_model_first_token_ms": 1466,
+          "total_ms": 1807
+        }
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "frames": [
+          55.0,
+          95.0,
+          56.5,
+          97.0,
+          53.0,
+          93.0
+        ],
+        "ttft_ms": 2908.08,
+        "model_ttft_ms": 2748,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "第55秒左右的户外道路上，有人在滑旱冰，并且出现了摔倒的动作（失去平衡后跌倒）；  \n第95秒左右的体育场里，有运动员在进行男子跳高动作。",
+        "seconds": 3.0483,
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 9,
+          "evidence_pack_ms": 85,
+          "generation_ms": 2917,
+          "final_generation_ms": 2917,
+          "answer_generation_ms": 2917,
+          "stream_model_first_token_ms": 2748,
+          "total_ms": 3037
+        }
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "frames": [
+          75.5,
+          155.0,
+          76.5
+        ],
+        "ttft_ms": 4255.33,
+        "model_ttft_ms": 4150,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "约第75秒的第一视角厨房画面中，打开了冰箱（见75.5秒截图）；  \n约第155秒的第一视角厨房画面中，依然打开的是冰箱（见155.0秒截图）。",
+        "seconds": 4.4,
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 9,
+          "evidence_pack_ms": 59,
+          "generation_ms": 4301,
+          "final_generation_ms": 4301,
+          "answer_generation_ms": 4301,
+          "stream_model_first_token_ms": 4150,
+          "total_ms": 4389
+        }
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "frames": [
+          107.5,
+          126.5,
+          154.0,
+          213.0
+        ],
+        "ttft_ms": 3574.31,
+        "model_ttft_ms": 2194,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "先出现的是穿红衣服坐在桌旁的人，画面显示该人物穿红色上衣，坐在沙发上，捕获时间为107.5秒。  \n随后出现的是机器里烘烤的面包，画面中有人操作烤面包机，捕获时间为126.5秒。",
+        "seconds": 3.7307,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1122,
+          "comparison_embedding_ms": 1003,
+          "long_term_pipeline_ms": 1122,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1122,
+          "em2mem_answer_ms": 1123,
+          "long_term_rag_ms": 118,
+          "long_term_retrieval_ms": 1122,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 10,
+          "evidence_pack_ms": 190,
+          "generation_ms": 2373,
+          "final_generation_ms": 2373,
+          "answer_generation_ms": 2373,
+          "stream_model_first_token_ms": 2194,
+          "total_ms": 3719
+        }
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "frames": [
+          81.0,
+          93.0,
+          208.5,
+          210.0
+        ],
+        "ttft_ms": 3132.67,
+        "model_ttft_ms": 1586,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "跳高比赛画面先出现：捕获时间81秒，场景为室外田径场，运动员Anna Chicherova站在赛场上。  \n三文鱼烤串展示画面稍后出现：捕获时间208.5秒，场景为厨房内烤盘上的三文鱼串准备好。",
+        "seconds": 3.7927,
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 3,
+          "engine_load_ms": 0,
+          "query_ms": 1317,
+          "comparison_embedding_ms": 1217,
+          "long_term_pipeline_ms": 1317,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1317,
+          "em2mem_answer_ms": 1318,
+          "long_term_rag_ms": 99,
+          "long_term_retrieval_ms": 1317,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 7,
+          "evidence_pack_ms": 171,
+          "generation_ms": 2259,
+          "final_generation_ms": 2259,
+          "answer_generation_ms": 2259,
+          "stream_model_first_token_ms": 1586,
+          "total_ms": 3781
+        }
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "frames": [
+          135.0,
+          205.0,
+          133.0,
+          136.0,
+          203.0,
+          207.0
+        ],
+        "ttft_ms": 4106.33,
+        "model_ttft_ms": 3813,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "第135秒左右展示的是正在放入烤面包机中的面包片。\n\n第205秒左右展示的是“GRILLED WILD SALMON KEBABS”（烤野生三文鱼串）。",
+        "seconds": 4.2457,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 8,
+          "evidence_pack_ms": 229,
+          "generation_ms": 3976,
+          "final_generation_ms": 3976,
+          "answer_generation_ms": 3976,
+          "stream_model_first_token_ms": 3813,
+          "total_ms": 4233
+        }
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "frames": [
+          225.0,
+          224.0,
+          220.5
+        ],
+        "ttft_ms": 2074.33,
+        "model_ttft_ms": 2021,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "最后的幻灯片里提到了两个项目：\"IPIBench\"和\"IPI-Agent\"。",
+        "seconds": 2.2251,
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 2,
+          "evidence_pack_ms": 24,
+          "generation_ms": 2169,
+          "final_generation_ms": 2169,
+          "answer_generation_ms": 2169,
+          "stream_model_first_token_ms": 2021,
+          "total_ms": 2214
+        }
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "frames": [
+          120.0,
+          150.0,
+          90.0,
+          60.0,
+          180.0,
+          30.5,
+          210.0,
+          0.0
+        ],
+        "ttft_ms": 5210.66,
+        "model_ttft_ms": 3457,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "根据所提供的所有视频内容和图像截帧的观察，可以确认以下情况：\n\n- 视频中多次出现一位穿红衣服的人坐在客厅沙发上（时间段约90秒至150秒），以及与厨房场景、烤面包机相关的动作（120秒至150秒），但这些画面中只涉及该红衣人坐着、放面包片进烤面包机、取出面包片，没有任何直接显示机票或机票购买行为的画面或交互日志信息。\n\n- 其他时间段内，视频展示了运动员跳高、厨房烹饪、办公与烧烤等场景，也没有任何提及或显示与去巴黎机票相关的动作、物品或对话。\n\n- 交互日志、界面文本和视频内容均未显示预订或持有“去巴黎”机票的任何明确证据。\n\n综上，当前提供的视频内容与图像中，没有明确证据表明红衣人买了一张去巴黎的机票。",
+        "seconds": 6.5409,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000150_000180",
+          "mst_evd_000210_000225",
+          "mst_evd_000000_000030"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1150,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1150,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1150,
+          "em2mem_answer_ms": 1152,
+          "long_term_rag_ms": 1149,
+          "long_term_retrieval_ms": 1150,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 15,
+          "evidence_pack_ms": 424,
+          "generation_ms": 4916,
+          "final_generation_ms": 4916,
+          "answer_generation_ms": 4916,
+          "stream_model_first_token_ms": 3457,
+          "total_ms": 6527
+        }
+      }
+    ]
+  },
+  "first": {
+    "summary": {
+      "visual_s": {
+        "count": 35,
+        "total": 240.1635,
+        "median": 6.6515,
+        "p90": 9.88502,
+        "p95": 10.78473,
+        "max": 16.5359
+      },
+      "counts": {
+        "visual_observations": 204,
+        "main_actions": 71,
+        "state_changes": 50,
+        "frames": 336
+      },
+      "rejections": [
+        [
+          89.5,
+          90.0
+        ]
+      ],
+      "timings_s": {
+        "build": 121.5711,
+        "preload_drain": 2.282,
+        "stream": 123.9199,
+        "qa": 50.8362
+      },
+      "ttft_ms": {
+        "count": 8,
+        "total": 49143.05,
+        "median": 6784.275,
+        "p90": 8007.487,
+        "p95": 8348.4885,
+        "max": 8689.49
+      },
+      "publish_work_s": {
+        "count": 8,
+        "total": 0.9534,
+        "median": 0.09705,
+        "p90": 0.18946,
+        "p95": 0.23293,
+        "max": 0.2764
+      },
+      "total_s": 174.7561,
+      "verified_manifests": 30,
+      "exports": [
+        "episodic",
+        "semantic"
+      ],
+      "graph_edges": 686,
+      "semantic_facts": 303
+    },
+    "stream": [
+      {
+        "stage": "asr",
+        "video_end": 8.5,
+        "wall": 8.1771,
+        "seconds": 3.5082
+      },
+      {
+        "stage": "asr",
+        "video_end": 12.0,
+        "wall": 9.1713,
+        "seconds": 2.7499
+      },
+      {
+        "stage": "refined",
+        "video_end": 8.5,
+        "wall": 10.1749,
+        "seconds": 5.5053
+      },
+      {
+        "stage": "asr",
+        "video_end": 19.5,
+        "wall": 13.2879,
+        "seconds": 3.1115
+      },
+      {
+        "stage": "refined",
+        "video_end": 12.0,
+        "wall": 14.0244,
+        "seconds": 7.6026
+      },
+      {
+        "stage": "asr",
+        "video_end": 22.5,
+        "wall": 14.3728,
+        "seconds": 2.7153
+      },
+      {
+        "stage": "refined",
+        "video_end": 22.5,
+        "wall": 16.617,
+        "seconds": 4.9593
+      },
+      {
+        "stage": "refined",
+        "video_end": 19.5,
+        "wall": 16.7163,
+        "seconds": 6.5398
+      },
+      {
+        "stage": "asr",
+        "video_end": 30.5,
+        "wall": 18.5759,
+        "seconds": 2.9066
+      },
+      {
+        "stage": "asr",
+        "video_end": 35.5,
+        "wall": 19.3401,
+        "seconds": 1.1667
+      },
+      {
+        "stage": "asr",
+        "video_end": 39.0,
+        "wall": 21.6939,
+        "seconds": 1.7459
+      },
+      {
+        "stage": "refined",
+        "video_end": 30.5,
+        "wall": 23.0348,
+        "seconds": 7.3653
+      },
+      {
+        "stage": "episode",
+        "video_end": 30,
+        "wall": 23.0917,
+        "seconds": 0.0471
+      },
+      {
+        "stage": "published",
+        "video_end": 30,
+        "wall": 23.1575,
+        "seconds": 0.0654
+      },
+      {
+        "stage": "refined",
+        "video_end": 35.5,
+        "wall": 25.9531,
+        "seconds": 7.7805
+      },
+      {
+        "stage": "refined",
+        "video_end": 39.0,
+        "wall": 26.2295,
+        "seconds": 6.2813
+      },
+      {
+        "stage": "asr",
+        "video_end": 48.5,
+        "wall": 28.7261,
+        "seconds": 3.2994
+      },
+      {
+        "stage": "asr",
+        "video_end": 60.0,
+        "wall": 31.4546,
+        "seconds": 1.0051
+      },
+      {
+        "stage": "asr",
+        "video_end": 58.0,
+        "wall": 31.9553,
+        "seconds": 2.5045
+      },
+      {
+        "stage": "refined",
+        "video_end": 48.5,
+        "wall": 32.415,
+        "seconds": 6.9887
+      },
+      {
+        "stage": "refined",
+        "video_end": 60.0,
+        "wall": 33.9819,
+        "seconds": 3.5322
+      },
+      {
+        "stage": "asr",
+        "video_end": 70.0,
+        "wall": 37.3756,
+        "seconds": 1.9482
+      },
+      {
+        "stage": "refined",
+        "video_end": 58.0,
+        "wall": 39.2465,
+        "seconds": 9.7955
+      },
+      {
+        "stage": "episode",
+        "video_end": 60,
+        "wall": 39.3078,
+        "seconds": 0.0478
+      },
+      {
+        "stage": "published",
+        "video_end": 60,
+        "wall": 39.3614,
+        "seconds": 0.0534
+      },
+      {
+        "stage": "asr",
+        "video_end": 76.5,
+        "wall": 40.3802,
+        "seconds": 1.7053
+      },
+      {
+        "stage": "refined",
+        "video_end": 70.0,
+        "wall": 41.3972,
+        "seconds": 5.9696
+      },
+      {
+        "stage": "asr",
+        "video_end": 79.5,
+        "wall": 41.4341,
+        "seconds": 1.264
+      },
+      {
+        "stage": "refined",
+        "video_end": 79.5,
+        "wall": 46.329,
+        "seconds": 6.1591
+      },
+      {
+        "stage": "asr",
+        "video_end": 90.0,
+        "wall": 46.3442,
+        "seconds": 0.8864
+      },
+      {
+        "stage": "asr",
+        "video_end": 89.5,
+        "wall": 47.2187,
+        "seconds": 2.0456
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 90.0,
+        "wall": 47.4243,
+        "seconds": 1.9663
+      },
+      {
+        "stage": "refined",
+        "video_end": 89.5,
+        "wall": 49.7365,
+        "seconds": 4.5632
+      },
+      {
+        "stage": "refined",
+        "video_end": 76.5,
+        "wall": 50.487,
+        "seconds": 11.8124
+      },
+      {
+        "stage": "episode",
+        "video_end": 90,
+        "wall": 50.5632,
+        "seconds": 0.0549
+      },
+      {
+        "stage": "published",
+        "video_end": 90,
+        "wall": 50.6625,
+        "seconds": 0.099
+      },
+      {
+        "stage": "asr",
+        "video_end": 100.0,
+        "wall": 52.8283,
+        "seconds": 2.4051
+      },
+      {
+        "stage": "asr",
+        "video_end": 104.0,
+        "wall": 53.931,
+        "seconds": 1.5108
+      },
+      {
+        "stage": "asr",
+        "video_end": 107.5,
+        "wall": 55.7531,
+        "seconds": 1.5473
+      },
+      {
+        "stage": "refined",
+        "video_end": 107.5,
+        "wall": 59.3655,
+        "seconds": 5.1595
+      },
+      {
+        "stage": "refined",
+        "video_end": 104.0,
+        "wall": 59.8591,
+        "seconds": 7.4388
+      },
+      {
+        "stage": "refined",
+        "video_end": 100.0,
+        "wall": 60.7677,
+        "seconds": 10.3443
+      },
+      {
+        "stage": "asr",
+        "video_end": 117.5,
+        "wall": 62.4959,
+        "seconds": 3.3194
+      },
+      {
+        "stage": "asr",
+        "video_end": 120.0,
+        "wall": 62.9185,
+        "seconds": 2.4568
+      },
+      {
+        "stage": "refined",
+        "video_end": 120.0,
+        "wall": 64.2283,
+        "seconds": 3.7665
+      },
+      {
+        "stage": "asr",
+        "video_end": 126.5,
+        "wall": 66.6497,
+        "seconds": 2.9381
+      },
+      {
+        "stage": "refined",
+        "video_end": 117.5,
+        "wall": 69.1218,
+        "seconds": 9.9447
+      },
+      {
+        "stage": "episode",
+        "video_end": 120,
+        "wall": 69.1672,
+        "seconds": 0.0276
+      },
+      {
+        "stage": "published",
+        "video_end": 120,
+        "wall": 69.2625,
+        "seconds": 0.0951
+      },
+      {
+        "stage": "refined",
+        "video_end": 126.5,
+        "wall": 70.0094,
+        "seconds": 6.2981
+      },
+      {
+        "stage": "asr",
+        "video_end": 136.5,
+        "wall": 71.4843,
+        "seconds": 2.7735
+      },
+      {
+        "stage": "asr",
+        "video_end": 147.0,
+        "wall": 76.4257,
+        "seconds": 2.4902
+      },
+      {
+        "stage": "asr",
+        "video_end": 150.0,
+        "wall": 76.7691,
+        "seconds": 1.3404
+      },
+      {
+        "stage": "refined",
+        "video_end": 136.5,
+        "wall": 77.8757,
+        "seconds": 9.1647
+      },
+      {
+        "stage": "refined",
+        "video_end": 147.0,
+        "wall": 81.7785,
+        "seconds": 7.8428
+      },
+      {
+        "stage": "refined",
+        "video_end": 150.0,
+        "wall": 82.0804,
+        "seconds": 6.6515
+      },
+      {
+        "stage": "episode",
+        "video_end": 150,
+        "wall": 82.1456,
+        "seconds": 0.0555
+      },
+      {
+        "stage": "published",
+        "video_end": 150,
+        "wall": 82.2362,
+        "seconds": 0.0902
+      },
+      {
+        "stage": "asr",
+        "video_end": 160.0,
+        "wall": 82.3123,
+        "seconds": 1.8747
+      },
+      {
+        "stage": "asr",
+        "video_end": 164.5,
+        "wall": 83.9678,
+        "seconds": 1.2956
+      },
+      {
+        "stage": "refined",
+        "video_end": 164.5,
+        "wall": 86.322,
+        "seconds": 3.6495
+      },
+      {
+        "stage": "asr",
+        "video_end": 172.0,
+        "wall": 90.3118,
+        "seconds": 3.8731
+      },
+      {
+        "stage": "asr",
+        "video_end": 180.0,
+        "wall": 93.4015,
+        "seconds": 2.9399
+      },
+      {
+        "stage": "refined",
+        "video_end": 172.0,
+        "wall": 93.4689,
+        "seconds": 7.0308
+      },
+      {
+        "stage": "asr",
+        "video_end": 184.0,
+        "wall": 93.7399,
+        "seconds": 1.3074
+      },
+      {
+        "stage": "asr",
+        "video_end": 188.5,
+        "wall": 96.1681,
+        "seconds": 1.4469
+      },
+      {
+        "stage": "refined",
+        "video_end": 184.0,
+        "wall": 96.2909,
+        "seconds": 3.8583
+      },
+      {
+        "stage": "refined",
+        "video_end": 160.0,
+        "wall": 96.9736,
+        "seconds": 16.5359
+      },
+      {
+        "stage": "refined",
+        "video_end": 180.0,
+        "wall": 97.8798,
+        "seconds": 7.4185
+      },
+      {
+        "stage": "episode",
+        "video_end": 180,
+        "wall": 97.9571,
+        "seconds": 0.0672
+      },
+      {
+        "stage": "published",
+        "video_end": 180,
+        "wall": 98.2337,
+        "seconds": 0.2764
+      },
+      {
+        "stage": "refined",
+        "video_end": 188.5,
+        "wall": 101.5397,
+        "seconds": 6.8182
+      },
+      {
+        "stage": "asr",
+        "video_end": 198.5,
+        "wall": 101.5708,
+        "seconds": 1.8996
+      },
+      {
+        "stage": "asr",
+        "video_end": 208.5,
+        "wall": 106.5288,
+        "seconds": 1.8754
+      },
+      {
+        "stage": "asr",
+        "video_end": 210.0,
+        "wall": 106.6017,
+        "seconds": 1.1603
+      },
+      {
+        "stage": "refined",
+        "video_end": 198.5,
+        "wall": 107.4881,
+        "seconds": 7.8165
+      },
+      {
+        "stage": "asr",
+        "video_end": 213.0,
+        "wall": 108.287,
+        "seconds": 1.3849
+      },
+      {
+        "stage": "refined",
+        "video_end": 208.5,
+        "wall": 109.5832,
+        "seconds": 4.9295
+      },
+      {
+        "stage": "refined",
+        "video_end": 213.0,
+        "wall": 109.8638,
+        "seconds": 2.9616
+      },
+      {
+        "stage": "refined",
+        "video_end": 210.0,
+        "wall": 111.1953,
+        "seconds": 5.7537
+      },
+      {
+        "stage": "episode",
+        "video_end": 210,
+        "wall": 111.2883,
+        "seconds": 0.0836
+      },
+      {
+        "stage": "published",
+        "video_end": 210,
+        "wall": 111.4408,
+        "seconds": 0.1522
+      },
+      {
+        "stage": "eof",
+        "video_end": 225.0,
+        "wall": 112.9505,
+        "seconds": 112.9505
+      },
+      {
+        "stage": "asr",
+        "video_end": 223.0,
+        "wall": 113.6568,
+        "seconds": 1.661
+      },
+      {
+        "stage": "asr",
+        "video_end": 225.0,
+        "wall": 114.2026,
+        "seconds": 1.2608
+      },
+      {
+        "stage": "refined",
+        "video_end": 225.0,
+        "wall": 115.702,
+        "seconds": 2.7599
+      },
+      {
+        "stage": "refined",
+        "video_end": 223.0,
+        "wall": 121.1606,
+        "seconds": 9.1654
+      },
+      {
+        "stage": "episode",
+        "video_end": 225.0,
+        "wall": 121.2466,
+        "seconds": 0.0696
+      },
+      {
+        "stage": "published",
+        "video_end": 225.0,
+        "wall": 121.3686,
+        "seconds": 0.1217
+      }
+    ],
+    "preload": [
+      {
+        "status": "loaded",
+        "version": 1,
+        "seconds": 8.3334,
+        "cumulative_vector_hits": 0,
+        "wall": 32.4696
+      },
+      {
+        "status": "loaded",
+        "version": 2,
+        "seconds": 4.0203,
+        "cumulative_vector_hits": 92,
+        "wall": 44.4952
+      },
+      {
+        "status": "loaded",
+        "version": 3,
+        "seconds": 5.1229,
+        "cumulative_vector_hits": 254,
+        "wall": 56.6233
+      },
+      {
+        "status": "loaded",
+        "version": 4,
+        "seconds": 4.5237,
+        "cumulative_vector_hits": 471,
+        "wall": 74.1526
+      },
+      {
+        "status": "loaded",
+        "version": 5,
+        "seconds": 4.4446,
+        "cumulative_vector_hits": 770,
+        "wall": 87.6093
+      },
+      {
+        "status": "loaded",
+        "version": 6,
+        "seconds": 5.3757,
+        "cumulative_vector_hits": 1113,
+        "wall": 103.9896
+      },
+      {
+        "status": "loaded",
+        "version": 7,
+        "seconds": 3.2914,
+        "cumulative_vector_hits": 1537,
+        "wall": 115.2861
+      },
+      {
+        "status": "loaded",
+        "version": 8,
+        "seconds": 2.2811,
+        "cumulative_vector_hits": 2011,
+        "wall": 123.9808
+      }
+    ],
+    "http": [
+      {
+        "stage": "stream",
+        "responses": {
+          "audio/transcriptions 200": 36,
+          "chat/completions 200": 35,
+          "embeddings 200": 30,
+          "chat/completions 400": 1
+        }
+      },
+      {
+        "stage": "qa",
+        "responses": {
+          "chat/completions 200": 8,
+          "embeddings 200": 3,
+          "chat/completions 400": 1
+        }
+      }
+    ],
+    "visual_http": [
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.1199
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.5733
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.8916
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.4821
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.2945
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.7015
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.2254
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.8977
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.4702
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.7006
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.9028
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.0846
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 400,
+        "seconds": 1.908
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.4447
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.7247
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.1001
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.3963
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.223
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.6952
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.787
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.1874
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.9815
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.7153
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.5856
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.5653
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.9208
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.8099
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 16.4093
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.3121
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.7431
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.6833
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.846
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 2.8849
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.7016
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 2.705
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.0318
+      }
+    ],
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "ttft_ms": 3551.41,
+        "model_ttft_ms": 3351,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫IPI Bench。  \n结尾标语中与该基准并列出现的智能体叫IPI-Agent。",
+        "seconds": 3.6413,
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 22,
+          "memory_router_ms": 22,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 3,
+          "evidence_pack_ms": 30,
+          "generation_ms": 3441,
+          "final_generation_ms": 3441,
+          "answer_generation_ms": 3441,
+          "stream_model_first_token_ms": 3351,
+          "total_ms": 3630
+        }
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "frames": [
+          55.0,
+          95.0,
+          56.5,
+          97.0,
+          53.0,
+          93.0
+        ],
+        "ttft_ms": 8689.49,
+        "model_ttft_ms": 8550,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "第55秒左右的户外道路画面中，有人在滑板上失去平衡并摔倒（53.0秒至56.5秒，户外道路背景，有树木、房屋和曲折道路）。\n\n第95秒左右的体育场画面中，有运动员正在进行跳高动作（93.0秒至97.0秒，体育场背景，运动员跃过横杆，立标志Olympic rings可见）。",
+        "seconds": 9.0155,
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 7,
+          "evidence_pack_ms": 71,
+          "generation_ms": 8903,
+          "final_generation_ms": 8903,
+          "answer_generation_ms": 8903,
+          "stream_model_first_token_ms": 8550,
+          "total_ms": 9004
+        }
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "ttft_ms": 6614.88,
+        "model_ttft_ms": 6513,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "约第75秒的第一视角厨房画面中，冰箱门是打开的（74.5秒图），电磁炉未见开启（73秒图）；  \n约第155秒的第一视角厨房画面中，冰箱门是打开的（155秒图）。",
+        "seconds": 6.8529,
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 9,
+          "evidence_pack_ms": 57,
+          "generation_ms": 6756,
+          "final_generation_ms": 6756,
+          "answer_generation_ms": 6756,
+          "stream_model_first_token_ms": 6513,
+          "total_ms": 6841
+        }
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "frames": [
+          117.5,
+          121.0,
+          147.0,
+          148.5
+        ],
+        "ttft_ms": 6953.67,
+        "model_ttft_ms": 5381,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "先出现的是穿红衣服坐在桌旁的人，画面时间为117.5秒，画面中可见一个穿红色上衣的人坐在桌旁。随后出现的是机器里烘烤的面包，画面时间为147.0秒，可见两片面包正在机器内烘烤。",
+        "seconds": 7.1049,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000090_000120"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1366,
+          "comparison_embedding_ms": 1306,
+          "long_term_pipeline_ms": 1366,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1366,
+          "em2mem_answer_ms": 1365,
+          "long_term_rag_ms": 59,
+          "long_term_retrieval_ms": 1366,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 8,
+          "evidence_pack_ms": 154,
+          "generation_ms": 5545,
+          "final_generation_ms": 5545,
+          "answer_generation_ms": 5545,
+          "stream_model_first_token_ms": 5381,
+          "total_ms": 7093
+        }
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "frames": [
+          81.0,
+          103.0,
+          208.5,
+          210.0
+        ],
+        "ttft_ms": 7630.52,
+        "model_ttft_ms": 4386,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "跳高比赛先出现，画面中有名为Anna Chicherova的运动员站在场地上，时间点为81秒；展示三文鱼烤串的画面稍后出现，显示多串三文鱼和蔬菜串在烤架上烤制，时间点为208.5秒和210秒。",
+        "seconds": 8.0888,
+        "ids": [
+          "mst_evd_000180_000210",
+          "mst_evd_000210_000225",
+          "mst_evd_000060_000090",
+          "mst_evd_000090_000120"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 3034,
+          "comparison_embedding_ms": 2961,
+          "long_term_pipeline_ms": 3034,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 3034,
+          "em2mem_answer_ms": 3035,
+          "long_term_rag_ms": 72,
+          "long_term_retrieval_ms": 3034,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 6,
+          "evidence_pack_ms": 161,
+          "generation_ms": 4856,
+          "final_generation_ms": 4856,
+          "answer_generation_ms": 4856,
+          "stream_model_first_token_ms": 4386,
+          "total_ms": 8076
+        }
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "frames": [
+          135.0,
+          205.0,
+          133.0,
+          136.5,
+          203.0,
+          207.0
+        ],
+        "ttft_ms": 3666.34,
+        "model_ttft_ms": 3550,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "第135秒左右展示的是有人将一片面包放进烤面包机；  \n第205秒左右展示的是烤制的野生三文鱼串（Grilled Wild Salmon Kebabs）。",
+        "seconds": 3.8094,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 6,
+          "evidence_pack_ms": 59,
+          "generation_ms": 3715,
+          "final_generation_ms": 3715,
+          "answer_generation_ms": 3715,
+          "stream_model_first_token_ms": 3550,
+          "total_ms": 3798
+        }
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "frames": [
+          225.0,
+          224.0,
+          220.5
+        ],
+        "ttft_ms": 4321.54,
+        "model_ttft_ms": 4266,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "最后的幻灯片提到了两个项目：IPIBench 和 IPI-Agent。",
+        "seconds": 4.3912,
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 2,
+          "evidence_pack_ms": 27,
+          "generation_ms": 4339,
+          "final_generation_ms": 4339,
+          "answer_generation_ms": 4339,
+          "stream_model_first_token_ms": 4266,
+          "total_ms": 4386
+        }
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "frames": [
+          60.0,
+          89.5,
+          90.0,
+          180.0,
+          30.5,
+          120.0,
+          150.0,
+          210.0,
+          0.0
+        ],
+        "ttft_ms": 7715.2,
+        "model_ttft_ms": 2862,
+        "generation_status": "text_only_success",
+        "fallback": true,
+        "status": "ok",
+        "answer": "根据提供的所有影像和文本证据，视频中没有明确的直接画面或文字显示红衣人在某时间点购买了去巴黎的机票。所见红衣人（或穿红衣的人）多为坐着使用手机、调整遥控设备、烹饪或屋内活动的画面，没有出现购票界面、订单确认、机票实体或登机牌等直接证明买票的内容。\n\n总结：这段视频里不存在红衣人买去巴黎机票的明确直接证据。",
+        "seconds": 7.9257,
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000090_000120",
+          "mst_evd_000180_000210",
+          "mst_evd_000030_000060",
+          "mst_evd_000120_000150",
+          "mst_evd_000150_000180",
+          "mst_evd_000210_000225",
+          "mst_evd_000000_000030"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 2532,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 2532,
+          "router_ms": 1,
+          "memory_router_ms": 1,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 2532,
+          "em2mem_answer_ms": 2533,
+          "long_term_rag_ms": 2531,
+          "long_term_retrieval_ms": 2532,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 14,
+          "evidence_pack_ms": 421,
+          "generation_ms": 4934,
+          "final_generation_ms": 4934,
+          "answer_generation_ms": 4934,
+          "stream_model_first_token_ms": 2862,
+          "total_ms": 7911
+        }
+      }
+    ]
+  },
+  "interrupted_preload": {
+    "summary": {
+      "visual_s": {
+        "count": 35,
+        "total": 270.4946,
+        "median": 6.9765,
+        "p90": 10.97762,
+        "p95": 11.52958,
+        "max": 16.9491
+      },
+      "counts": {
+        "visual_observations": 132,
+        "main_actions": 95,
+        "state_changes": 62,
+        "frames": 336
+      },
+      "rejections": [
+        [
+          89.5,
+          90.0
+        ]
+      ],
+      "timings_s": {
+        "build": 120.305,
+        "preload_drain": 0.1397,
+        "stream": 120.5096
+      },
+      "ttft_ms": null,
+      "publish_work_s": {
+        "count": 8,
+        "total": 0.6965,
+        "median": 0.09385,
+        "p90": 0.10647,
+        "p95": 0.10854,
+        "max": 0.1106
+      }
+    },
+    "stream": [
+      {
+        "stage": "asr",
+        "video_end": 12.0,
+        "wall": 9.507,
+        "seconds": 2.9411
+      },
+      {
+        "stage": "asr",
+        "video_end": 8.5,
+        "wall": 10.1071,
+        "seconds": 5.2775
+      },
+      {
+        "stage": "refined",
+        "video_end": 12.0,
+        "wall": 12.7031,
+        "seconds": 6.1366
+      },
+      {
+        "stage": "asr",
+        "video_end": 19.5,
+        "wall": 14.023,
+        "seconds": 3.6967
+      },
+      {
+        "stage": "asr",
+        "video_end": 22.5,
+        "wall": 14.5409,
+        "seconds": 2.72
+      },
+      {
+        "stage": "refined",
+        "video_end": 8.5,
+        "wall": 16.0301,
+        "seconds": 11.1999
+      },
+      {
+        "stage": "asr",
+        "video_end": 30.5,
+        "wall": 17.4696,
+        "seconds": 1.6327
+      },
+      {
+        "stage": "refined",
+        "video_end": 19.5,
+        "wall": 18.6805,
+        "seconds": 8.3538
+      },
+      {
+        "stage": "refined",
+        "video_end": 22.5,
+        "wall": 19.3636,
+        "seconds": 7.5425
+      },
+      {
+        "stage": "asr",
+        "video_end": 35.5,
+        "wall": 21.4616,
+        "seconds": 3.1271
+      },
+      {
+        "stage": "asr",
+        "video_end": 39.0,
+        "wall": 22.1251,
+        "seconds": 2.0208
+      },
+      {
+        "stage": "refined",
+        "video_end": 39.0,
+        "wall": 25.3465,
+        "seconds": 5.2417
+      },
+      {
+        "stage": "refined",
+        "video_end": 30.5,
+        "wall": 27.1292,
+        "seconds": 11.2921
+      },
+      {
+        "stage": "episode",
+        "video_end": 30,
+        "wall": 27.1823,
+        "seconds": 0.0432
+      },
+      {
+        "stage": "published",
+        "video_end": 30,
+        "wall": 27.2216,
+        "seconds": 0.0389
+      },
+      {
+        "stage": "asr",
+        "video_end": 48.5,
+        "wall": 32.0661,
+        "seconds": 7.2307
+      },
+      {
+        "stage": "asr",
+        "video_end": 60.0,
+        "wall": 32.6512,
+        "seconds": 1.1379
+      },
+      {
+        "stage": "asr",
+        "video_end": 58.0,
+        "wall": 32.8845,
+        "seconds": 1.8539
+      },
+      {
+        "stage": "refined",
+        "video_end": 35.5,
+        "wall": 35.2842,
+        "seconds": 16.9491
+      },
+      {
+        "stage": "refined",
+        "video_end": 48.5,
+        "wall": 35.4802,
+        "seconds": 10.6442
+      },
+      {
+        "stage": "refined",
+        "video_end": 60.0,
+        "wall": 35.6736,
+        "seconds": 4.1596
+      },
+      {
+        "stage": "asr",
+        "video_end": 70.0,
+        "wall": 37.5934,
+        "seconds": 1.9891
+      },
+      {
+        "stage": "refined",
+        "video_end": 58.0,
+        "wall": 37.9534,
+        "seconds": 6.9224
+      },
+      {
+        "stage": "episode",
+        "video_end": 60,
+        "wall": 38.0095,
+        "seconds": 0.0419
+      },
+      {
+        "stage": "published",
+        "video_end": 60,
+        "wall": 38.0811,
+        "seconds": 0.0714
+      },
+      {
+        "stage": "asr",
+        "video_end": 76.5,
+        "wall": 40.3889,
+        "seconds": 1.56
+      },
+      {
+        "stage": "asr",
+        "video_end": 79.5,
+        "wall": 41.4692,
+        "seconds": 1.1417
+      },
+      {
+        "stage": "refined",
+        "video_end": 70.0,
+        "wall": 43.3871,
+        "seconds": 7.7829
+      },
+      {
+        "stage": "refined",
+        "video_end": 76.5,
+        "wall": 44.9726,
+        "seconds": 6.1439
+      },
+      {
+        "stage": "refined",
+        "video_end": 79.5,
+        "wall": 47.2798,
+        "seconds": 6.9522
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 90.0,
+        "wall": 47.4473,
+        "seconds": 1.8307
+      },
+      {
+        "stage": "asr",
+        "video_end": 90.0,
+        "wall": 47.965,
+        "seconds": 2.3485
+      },
+      {
+        "stage": "asr",
+        "video_end": 89.5,
+        "wall": 48.9042,
+        "seconds": 3.5663
+      },
+      {
+        "stage": "refined",
+        "video_end": 89.5,
+        "wall": 49.6794,
+        "seconds": 4.3411
+      },
+      {
+        "stage": "episode",
+        "video_end": 90,
+        "wall": 49.7371,
+        "seconds": 0.0453
+      },
+      {
+        "stage": "published",
+        "video_end": 90,
+        "wall": 49.8401,
+        "seconds": 0.1027
+      },
+      {
+        "stage": "asr",
+        "video_end": 100.0,
+        "wall": 52.6072,
+        "seconds": 2.0433
+      },
+      {
+        "stage": "asr",
+        "video_end": 104.0,
+        "wall": 54.4721,
+        "seconds": 1.8898
+      },
+      {
+        "stage": "asr",
+        "video_end": 107.5,
+        "wall": 57.038,
+        "seconds": 2.6721
+      },
+      {
+        "stage": "refined",
+        "video_end": 104.0,
+        "wall": 57.559,
+        "seconds": 4.9765
+      },
+      {
+        "stage": "refined",
+        "video_end": 100.0,
+        "wall": 58.8034,
+        "seconds": 8.2392
+      },
+      {
+        "stage": "refined",
+        "video_end": 107.5,
+        "wall": 60.2466,
+        "seconds": 5.8805
+      },
+      {
+        "stage": "asr",
+        "video_end": 117.5,
+        "wall": 61.1882,
+        "seconds": 1.8483
+      },
+      {
+        "stage": "asr",
+        "video_end": 120.0,
+        "wall": 61.9024,
+        "seconds": 1.2792
+      },
+      {
+        "stage": "asr",
+        "video_end": 126.5,
+        "wall": 65.3857,
+        "seconds": 1.5167
+      },
+      {
+        "stage": "refined",
+        "video_end": 120.0,
+        "wall": 68.3869,
+        "seconds": 7.7635
+      },
+      {
+        "stage": "refined",
+        "video_end": 117.5,
+        "wall": 69.1368,
+        "seconds": 9.7966
+      },
+      {
+        "stage": "episode",
+        "video_end": 120,
+        "wall": 69.2031,
+        "seconds": 0.0461
+      },
+      {
+        "stage": "published",
+        "video_end": 120,
+        "wall": 69.3081,
+        "seconds": 0.1047
+      },
+      {
+        "stage": "refined",
+        "video_end": 126.5,
+        "wall": 70.2729,
+        "seconds": 6.4037
+      },
+      {
+        "stage": "asr",
+        "video_end": 136.5,
+        "wall": 70.4149,
+        "seconds": 1.5424
+      },
+      {
+        "stage": "asr",
+        "video_end": 147.0,
+        "wall": 76.4738,
+        "seconds": 2.3852
+      },
+      {
+        "stage": "asr",
+        "video_end": 150.0,
+        "wall": 76.8789,
+        "seconds": 1.2916
+      },
+      {
+        "stage": "refined",
+        "video_end": 136.5,
+        "wall": 77.1028,
+        "seconds": 8.2299
+      },
+      {
+        "stage": "refined",
+        "video_end": 150.0,
+        "wall": 82.2534,
+        "seconds": 6.6659
+      },
+      {
+        "stage": "refined",
+        "video_end": 147.0,
+        "wall": 82.9024,
+        "seconds": 8.8136
+      },
+      {
+        "stage": "episode",
+        "video_end": 150,
+        "wall": 82.9662,
+        "seconds": 0.0247
+      },
+      {
+        "stage": "published",
+        "video_end": 150,
+        "wall": 83.0469,
+        "seconds": 0.0805
+      },
+      {
+        "stage": "asr",
+        "video_end": 160.0,
+        "wall": 83.269,
+        "seconds": 2.6426
+      },
+      {
+        "stage": "asr",
+        "video_end": 164.5,
+        "wall": 84.1997,
+        "seconds": 1.3615
+      },
+      {
+        "stage": "asr",
+        "video_end": 172.0,
+        "wall": 88.0268,
+        "seconds": 1.399
+      },
+      {
+        "stage": "refined",
+        "video_end": 164.5,
+        "wall": 89.8144,
+        "seconds": 6.9765
+      },
+      {
+        "stage": "asr",
+        "video_end": 180.0,
+        "wall": 92.5696,
+        "seconds": 1.9373
+      },
+      {
+        "stage": "refined",
+        "video_end": 160.0,
+        "wall": 92.7103,
+        "seconds": 12.0837
+      },
+      {
+        "stage": "refined",
+        "video_end": 172.0,
+        "wall": 92.9647,
+        "seconds": 6.3374
+      },
+      {
+        "stage": "asr",
+        "video_end": 184.0,
+        "wall": 93.8824,
+        "seconds": 1.289
+      },
+      {
+        "stage": "asr",
+        "video_end": 188.5,
+        "wall": 97.5127,
+        "seconds": 2.6334
+      },
+      {
+        "stage": "refined",
+        "video_end": 184.0,
+        "wall": 98.6242,
+        "seconds": 6.0307
+      },
+      {
+        "stage": "refined",
+        "video_end": 180.0,
+        "wall": 98.939,
+        "seconds": 8.3066
+      },
+      {
+        "stage": "episode",
+        "video_end": 180,
+        "wall": 99.0174,
+        "seconds": 0.065
+      },
+      {
+        "stage": "published",
+        "video_end": 180,
+        "wall": 99.1068,
+        "seconds": 0.0891
+      },
+      {
+        "stage": "asr",
+        "video_end": 198.5,
+        "wall": 101.31,
+        "seconds": 1.4257
+      },
+      {
+        "stage": "refined",
+        "video_end": 188.5,
+        "wall": 102.2623,
+        "seconds": 7.3829
+      },
+      {
+        "stage": "asr",
+        "video_end": 208.5,
+        "wall": 106.4189,
+        "seconds": 1.5678
+      },
+      {
+        "stage": "asr",
+        "video_end": 210.0,
+        "wall": 106.7315,
+        "seconds": 1.099
+      },
+      {
+        "stage": "asr",
+        "video_end": 213.0,
+        "wall": 108.3801,
+        "seconds": 1.285
+      },
+      {
+        "stage": "refined",
+        "video_end": 198.5,
+        "wall": 109.7939,
+        "seconds": 9.9093
+      },
+      {
+        "stage": "refined",
+        "video_end": 208.5,
+        "wall": 110.5767,
+        "seconds": 5.7255
+      },
+      {
+        "stage": "refined",
+        "video_end": 210.0,
+        "wall": 112.337,
+        "seconds": 6.7046
+      },
+      {
+        "stage": "episode",
+        "video_end": 210,
+        "wall": 112.3955,
+        "seconds": 0.0493
+      },
+      {
+        "stage": "published",
+        "video_end": 210,
+        "wall": 112.5064,
+        "seconds": 0.1106
+      },
+      {
+        "stage": "eof",
+        "video_end": 225.0,
+        "wall": 113.112,
+        "seconds": 113.112
+      },
+      {
+        "stage": "refined",
+        "video_end": 213.0,
+        "wall": 113.567,
+        "seconds": 6.4717
+      },
+      {
+        "stage": "asr",
+        "video_end": 223.0,
+        "wall": 113.8873,
+        "seconds": 1.7482
+      },
+      {
+        "stage": "asr",
+        "video_end": 225.0,
+        "wall": 114.2479,
+        "seconds": 1.1434
+      },
+      {
+        "stage": "refined",
+        "video_end": 225.0,
+        "wall": 119.4391,
+        "seconds": 6.3353
+      },
+      {
+        "stage": "refined",
+        "video_end": 223.0,
+        "wall": 119.9379,
+        "seconds": 7.799
+      },
+      {
+        "stage": "episode",
+        "video_end": 225.0,
+        "wall": 120.0118,
+        "seconds": 0.0586
+      },
+      {
+        "stage": "published",
+        "video_end": 225.0,
+        "wall": 120.1106,
+        "seconds": 0.0986
+      }
+    ],
+    "preload": [
+      {
+        "status": "ImportError",
+        "version": 1,
+        "seconds": 3.2205,
+        "cumulative_vector_hits": 0,
+        "wall": 31.3595
+      },
+      {
+        "status": "ImportError",
+        "version": 2,
+        "seconds": 0.14,
+        "cumulative_vector_hits": 0,
+        "wall": 39.5094
+      },
+      {
+        "status": "ImportError",
+        "version": 3,
+        "seconds": 0.1499,
+        "cumulative_vector_hits": 0,
+        "wall": 50.6657
+      },
+      {
+        "status": "ImportError",
+        "version": 4,
+        "seconds": 0.147,
+        "cumulative_vector_hits": 0,
+        "wall": 69.8212
+      },
+      {
+        "status": "ImportError",
+        "version": 5,
+        "seconds": 0.1538,
+        "cumulative_vector_hits": 0,
+        "wall": 83.9847
+      },
+      {
+        "status": "ImportError",
+        "version": 6,
+        "seconds": 0.1258,
+        "cumulative_vector_hits": 0,
+        "wall": 100.1204
+      },
+      {
+        "status": "ImportError",
+        "version": 7,
+        "seconds": 0.1459,
+        "cumulative_vector_hits": 0,
+        "wall": 113.2732
+      },
+      {
+        "status": "ImportError",
+        "version": 8,
+        "seconds": 0.1386,
+        "cumulative_vector_hits": 0,
+        "wall": 120.5701
+      }
+    ],
+    "http": [
+      {
+        "stage": "stream",
+        "responses": {
+          "audio/transcriptions 200": 36,
+          "chat/completions 200": 35,
+          "chat/completions 400": 1
+        }
+      }
+    ],
+    "visual_http": [
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.0667
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.7021
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.2771
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.4866
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.1828
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.1869
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 16.8748
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 10.5386
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.0912
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.7668
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.6682
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.0321
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.8794
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 400,
+        "seconds": 1.7684
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.1986
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.9159
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.1023
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.8155
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.6965
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.6689
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.2679
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.0916
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.5989
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.677
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.8886
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 11.931
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.2057
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.9653
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.1708
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.3082
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.7694
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.6088
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.6284
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.4098
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.2777
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.6624
+      }
+    ],
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "frames": [],
+        "generation_status": null,
+        "fallback": null,
+        "status": "not_ready",
+        "answer": null,
+        "seconds": 0.1605,
+        "ids": []
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "frames": [],
+        "generation_status": null,
+        "fallback": null,
+        "status": "not_ready",
+        "answer": null,
+        "seconds": 0.1289,
+        "ids": []
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "frames": [],
+        "generation_status": null,
+        "fallback": null,
+        "status": "not_ready",
+        "answer": null,
+        "seconds": 0.1179,
+        "ids": []
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "frames": [],
+        "generation_status": null,
+        "fallback": null,
+        "status": "not_ready",
+        "answer": null,
+        "seconds": 0.126,
+        "ids": []
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "frames": [],
+        "generation_status": null,
+        "fallback": null,
+        "status": "not_ready",
+        "answer": null,
+        "seconds": 0.1212,
+        "ids": []
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "frames": [],
+        "generation_status": null,
+        "fallback": null,
+        "status": "not_ready",
+        "answer": null,
+        "seconds": 0.126,
+        "ids": []
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "frames": [],
+        "generation_status": null,
+        "fallback": null,
+        "status": "not_ready",
+        "answer": null,
+        "seconds": 0.1171,
+        "ids": []
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "frames": [],
+        "generation_status": null,
+        "fallback": null,
+        "status": "not_ready",
+        "answer": null,
+        "seconds": 0.1189,
+        "ids": []
+      }
+    ]
+  },
+  "final": {
+    "summary": {
+      "visual_s": {
+        "count": 35,
+        "total": 236.475,
+        "median": 6.9903,
+        "p90": 9.49234,
+        "p95": 9.64795,
+        "max": 10.0783
+      },
+      "counts": {
+        "visual_observations": 133,
+        "main_actions": 86,
+        "state_changes": 66,
+        "frames": 336
+      },
+      "rejections": [
+        [
+          89.5,
+          90.0
+        ]
+      ],
+      "timings_s": {
+        "build": 119.3069,
+        "preload_drain": 2.4511,
+        "stream": 121.8244,
+        "qa": 46.0085
+      },
+      "ttft_ms": {
+        "count": 8,
+        "total": 41884.36,
+        "median": 5464.365,
+        "p90": 6682.993,
+        "p95": 6805.8115,
+        "max": 6928.63
+      },
+      "publish_work_s": {
+        "count": 8,
+        "total": 0.7013,
+        "median": 0.0959,
+        "p90": 0.10976,
+        "p95": 0.11718,
+        "max": 0.1246
+      },
+      "total_s": 167.8329,
+      "verified_manifests": 32,
+      "exports": [
+        "episodic",
+        "semantic"
+      ],
+      "graph_edges": 780,
+      "semantic_facts": 344
+    },
+    "stream": [
+      {
+        "stage": "asr",
+        "video_end": 8.5,
+        "wall": 8.8856,
+        "seconds": 4.1882
+      },
+      {
+        "stage": "asr",
+        "video_end": 12.0,
+        "wall": 9.2486,
+        "seconds": 2.7978
+      },
+      {
+        "stage": "refined",
+        "video_end": 12.0,
+        "wall": 10.764,
+        "seconds": 4.3125
+      },
+      {
+        "stage": "refined",
+        "video_end": 8.5,
+        "wall": 12.4338,
+        "seconds": 7.7358
+      },
+      {
+        "stage": "asr",
+        "video_end": 19.5,
+        "wall": 12.9266,
+        "seconds": 2.7266
+      },
+      {
+        "stage": "asr",
+        "video_end": 22.5,
+        "wall": 14.3533,
+        "seconds": 2.6667
+      },
+      {
+        "stage": "refined",
+        "video_end": 19.5,
+        "wall": 16.5927,
+        "seconds": 6.3926
+      },
+      {
+        "stage": "asr",
+        "video_end": 30.5,
+        "wall": 17.232,
+        "seconds": 1.5261
+      },
+      {
+        "stage": "refined",
+        "video_end": 22.5,
+        "wall": 17.821,
+        "seconds": 6.1342
+      },
+      {
+        "stage": "asr",
+        "video_end": 35.5,
+        "wall": 20.8861,
+        "seconds": 2.6821
+      },
+      {
+        "stage": "refined",
+        "video_end": 30.5,
+        "wall": 22.3054,
+        "seconds": 6.5992
+      },
+      {
+        "stage": "episode",
+        "video_end": 30,
+        "wall": 22.3425,
+        "seconds": 0.0274
+      },
+      {
+        "stage": "published",
+        "video_end": 30,
+        "wall": 22.3792,
+        "seconds": 0.0363
+      },
+      {
+        "stage": "asr",
+        "video_end": 39.0,
+        "wall": 22.6502,
+        "seconds": 2.676
+      },
+      {
+        "stage": "refined",
+        "video_end": 35.5,
+        "wall": 25.8116,
+        "seconds": 7.6074
+      },
+      {
+        "stage": "refined",
+        "video_end": 39.0,
+        "wall": 26.0316,
+        "seconds": 6.0571
+      },
+      {
+        "stage": "asr",
+        "video_end": 48.5,
+        "wall": 28.357,
+        "seconds": 2.997
+      },
+      {
+        "stage": "refined",
+        "video_end": 48.5,
+        "wall": 28.5693,
+        "seconds": 3.2089
+      },
+      {
+        "stage": "asr",
+        "video_end": 60.0,
+        "wall": 31.5314,
+        "seconds": 1.0513
+      },
+      {
+        "stage": "asr",
+        "video_end": 58.0,
+        "wall": 32.0825,
+        "seconds": 2.6015
+      },
+      {
+        "stage": "refined",
+        "video_end": 58.0,
+        "wall": 33.9316,
+        "seconds": 4.451
+      },
+      {
+        "stage": "refined",
+        "video_end": 60.0,
+        "wall": 37.5332,
+        "seconds": 7.053
+      },
+      {
+        "stage": "episode",
+        "video_end": 60,
+        "wall": 37.5847,
+        "seconds": 0.0437
+      },
+      {
+        "stage": "published",
+        "video_end": 60,
+        "wall": 37.6884,
+        "seconds": 0.1034
+      },
+      {
+        "stage": "asr",
+        "video_end": 70.0,
+        "wall": 37.9972,
+        "seconds": 2.5418
+      },
+      {
+        "stage": "asr",
+        "video_end": 79.5,
+        "wall": 41.5957,
+        "seconds": 1.3991
+      },
+      {
+        "stage": "asr",
+        "video_end": 76.5,
+        "wall": 42.3625,
+        "seconds": 3.66
+      },
+      {
+        "stage": "refined",
+        "video_end": 70.0,
+        "wall": 43.0171,
+        "seconds": 7.5615
+      },
+      {
+        "stage": "asr",
+        "video_end": 90.0,
+        "wall": 46.3479,
+        "seconds": 0.8613
+      },
+      {
+        "stage": "refined",
+        "video_end": 76.5,
+        "wall": 46.3664,
+        "seconds": 7.6638
+      },
+      {
+        "stage": "refined",
+        "video_end": 79.5,
+        "wall": 46.6683,
+        "seconds": 6.4716
+      },
+      {
+        "stage": "asr",
+        "video_end": 89.5,
+        "wall": 47.134,
+        "seconds": 1.9274
+      },
+      {
+        "stage": "visual_gap",
+        "video_end": 90.0,
+        "wall": 47.5334,
+        "seconds": 2.0463
+      },
+      {
+        "stage": "asr",
+        "video_end": 100.0,
+        "wall": 53.1395,
+        "seconds": 2.6807
+      },
+      {
+        "stage": "refined",
+        "video_end": 89.5,
+        "wall": 53.3317,
+        "seconds": 8.1248
+      },
+      {
+        "stage": "episode",
+        "video_end": 90,
+        "wall": 53.3934,
+        "seconds": 0.0489
+      },
+      {
+        "stage": "published",
+        "video_end": 90,
+        "wall": 53.4922,
+        "seconds": 0.0985
+      },
+      {
+        "stage": "asr",
+        "video_end": 104.0,
+        "wall": 53.8201,
+        "seconds": 1.3708
+      },
+      {
+        "stage": "asr",
+        "video_end": 107.5,
+        "wall": 55.4283,
+        "seconds": 1.1906
+      },
+      {
+        "stage": "refined",
+        "video_end": 104.0,
+        "wall": 56.6277,
+        "seconds": 4.1782
+      },
+      {
+        "stage": "refined",
+        "video_end": 107.5,
+        "wall": 57.3024,
+        "seconds": 3.0642
+      },
+      {
+        "stage": "refined",
+        "video_end": 100.0,
+        "wall": 60.0577,
+        "seconds": 9.5991
+      },
+      {
+        "stage": "asr",
+        "video_end": 117.5,
+        "wall": 60.953,
+        "seconds": 1.746
+      },
+      {
+        "stage": "asr",
+        "video_end": 120.0,
+        "wall": 62.0626,
+        "seconds": 1.5725
+      },
+      {
+        "stage": "refined",
+        "video_end": 120.0,
+        "wall": 65.1215,
+        "seconds": 4.631
+      },
+      {
+        "stage": "refined",
+        "video_end": 126.5,
+        "wall": 66.9779,
+        "seconds": 3.2385
+      },
+      {
+        "stage": "refined",
+        "video_end": 117.5,
+        "wall": 67.6413,
+        "seconds": 8.4337
+      },
+      {
+        "stage": "episode",
+        "video_end": 120,
+        "wall": 67.6909,
+        "seconds": 0.0382
+      },
+      {
+        "stage": "published",
+        "video_end": 120,
+        "wall": 67.7573,
+        "seconds": 0.0662
+      },
+      {
+        "stage": "asr",
+        "video_end": 126.5,
+        "wall": 68.0753,
+        "seconds": 4.3355
+      },
+      {
+        "stage": "asr",
+        "video_end": 136.5,
+        "wall": 71.2846,
+        "seconds": 2.5853
+      },
+      {
+        "stage": "refined",
+        "video_end": 136.5,
+        "wall": 75.0915,
+        "seconds": 6.3919
+      },
+      {
+        "stage": "asr",
+        "video_end": 147.0,
+        "wall": 75.8897,
+        "seconds": 1.9659
+      },
+      {
+        "stage": "asr",
+        "video_end": 150.0,
+        "wall": 76.9213,
+        "seconds": 1.497
+      },
+      {
+        "stage": "refined",
+        "video_end": 147.0,
+        "wall": 82.5808,
+        "seconds": 8.6575
+      },
+      {
+        "stage": "refined",
+        "video_end": 150.0,
+        "wall": 83.3216,
+        "seconds": 7.8971
+      },
+      {
+        "stage": "asr",
+        "video_end": 160.0,
+        "wall": 83.3357,
+        "seconds": 2.8418
+      },
+      {
+        "stage": "episode",
+        "video_end": 150,
+        "wall": 83.3789,
+        "seconds": 0.0487
+      },
+      {
+        "stage": "published",
+        "video_end": 150,
+        "wall": 83.5038,
+        "seconds": 0.1246
+      },
+      {
+        "stage": "asr",
+        "video_end": 164.5,
+        "wall": 84.1093,
+        "seconds": 1.364
+      },
+      {
+        "stage": "asr",
+        "video_end": 172.0,
+        "wall": 89.0424,
+        "seconds": 2.53
+      },
+      {
+        "stage": "refined",
+        "video_end": 164.5,
+        "wall": 89.3103,
+        "seconds": 6.5648
+      },
+      {
+        "stage": "refined",
+        "video_end": 160.0,
+        "wall": 90.2119,
+        "seconds": 9.7176
+      },
+      {
+        "stage": "asr",
+        "video_end": 180.0,
+        "wall": 93.057,
+        "seconds": 2.5599
+      },
+      {
+        "stage": "asr",
+        "video_end": 184.0,
+        "wall": 94.1407,
+        "seconds": 1.6824
+      },
+      {
+        "stage": "refined",
+        "video_end": 184.0,
+        "wall": 95.7325,
+        "seconds": 3.2746
+      },
+      {
+        "stage": "asr",
+        "video_end": 188.5,
+        "wall": 95.8952,
+        "seconds": 1.1492
+      },
+      {
+        "stage": "refined",
+        "video_end": 172.0,
+        "wall": 96.5903,
+        "seconds": 10.0783
+      },
+      {
+        "stage": "refined",
+        "video_end": 180.0,
+        "wall": 98.5189,
+        "seconds": 8.0216
+      },
+      {
+        "stage": "episode",
+        "video_end": 180,
+        "wall": 98.5759,
+        "seconds": 0.047
+      },
+      {
+        "stage": "published",
+        "video_end": 180,
+        "wall": 98.6789,
+        "seconds": 0.1027
+      },
+      {
+        "stage": "refined",
+        "video_end": 188.5,
+        "wall": 100.028,
+        "seconds": 5.2825
+      },
+      {
+        "stage": "asr",
+        "video_end": 198.5,
+        "wall": 102.8609,
+        "seconds": 3.0865
+      },
+      {
+        "stage": "asr",
+        "video_end": 210.0,
+        "wall": 106.6334,
+        "seconds": 1.1329
+      },
+      {
+        "stage": "asr",
+        "video_end": 208.5,
+        "wall": 107.7209,
+        "seconds": 3.0046
+      },
+      {
+        "stage": "asr",
+        "video_end": 213.0,
+        "wall": 108.0833,
+        "seconds": 1.1176
+      },
+      {
+        "stage": "refined",
+        "video_end": 198.5,
+        "wall": 109.3931,
+        "seconds": 9.6181
+      },
+      {
+        "stage": "eof",
+        "video_end": 225.0,
+        "wall": 112.9815,
+        "seconds": 112.9815
+      },
+      {
+        "stage": "refined",
+        "video_end": 208.5,
+        "wall": 114.0482,
+        "seconds": 9.3322
+      },
+      {
+        "stage": "asr",
+        "video_end": 223.0,
+        "wall": 114.1299,
+        "seconds": 2.1313
+      },
+      {
+        "stage": "refined",
+        "video_end": 213.0,
+        "wall": 114.2099,
+        "seconds": 7.2448
+      },
+      {
+        "stage": "refined",
+        "video_end": 210.0,
+        "wall": 114.3564,
+        "seconds": 8.8563
+      },
+      {
+        "stage": "episode",
+        "video_end": 210,
+        "wall": 114.4364,
+        "seconds": 0.0702
+      },
+      {
+        "stage": "published",
+        "video_end": 210,
+        "wall": 114.53,
+        "seconds": 0.0933
+      },
+      {
+        "stage": "asr",
+        "video_end": 225.0,
+        "wall": 114.7982,
+        "seconds": 1.8267
+      },
+      {
+        "stage": "refined",
+        "video_end": 223.0,
+        "wall": 118.9891,
+        "seconds": 6.9903
+      },
+      {
+        "stage": "refined",
+        "video_end": 225.0,
+        "wall": 119.001,
+        "seconds": 6.0293
+      },
+      {
+        "stage": "episode",
+        "video_end": 225.0,
+        "wall": 119.0575,
+        "seconds": 0.0484
+      },
+      {
+        "stage": "published",
+        "video_end": 225.0,
+        "wall": 119.1341,
+        "seconds": 0.0763
+      }
+    ],
+    "preload": [
+      {
+        "status": "loaded",
+        "version": 1,
+        "seconds": 8.36,
+        "cumulative_vector_hits": 0,
+        "wall": 31.4931
+      },
+      {
+        "status": "loaded",
+        "version": 2,
+        "seconds": 4.0194,
+        "cumulative_vector_hits": 92,
+        "wall": 42.5171
+      },
+      {
+        "status": "loaded",
+        "version": 3,
+        "seconds": 3.4432,
+        "cumulative_vector_hits": 244,
+        "wall": 57.9667
+      },
+      {
+        "status": "loaded",
+        "version": 4,
+        "seconds": 3.8386,
+        "cumulative_vector_hits": 448,
+        "wall": 72.8106
+      },
+      {
+        "status": "loaded",
+        "version": 5,
+        "seconds": 2.8926,
+        "cumulative_vector_hits": 718,
+        "wall": 86.7115
+      },
+      {
+        "status": "loaded",
+        "version": 6,
+        "seconds": 4.1519,
+        "cumulative_vector_hits": 1032,
+        "wall": 103.8735
+      },
+      {
+        "status": "loaded",
+        "version": 7,
+        "seconds": 3.9878,
+        "cumulative_vector_hits": 1411,
+        "wall": 118.8666
+      },
+      {
+        "status": "loaded",
+        "version": 8,
+        "seconds": 2.4501,
+        "cumulative_vector_hits": 1860,
+        "wall": 121.8837
+      }
+    ],
+    "http": [
+      {
+        "stage": "stream",
+        "responses": {
+          "audio/transcriptions 200": 36,
+          "chat/completions 200": 35,
+          "embeddings 200": 31,
+          "chat/completions 400": 1
+        }
+      },
+      {
+        "stage": "qa",
+        "responses": {
+          "chat/completions 200": 8,
+          "embeddings 200": 3,
+          "chat/completions 400": 2
+        }
+      }
+    ],
+    "visual_http": [
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.2365,
+        "prompt_tokens": 1828,
+        "completion_tokens": 228
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.6097,
+        "prompt_tokens": 3337,
+        "completion_tokens": 237
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.3356,
+        "prompt_tokens": 2834,
+        "completion_tokens": 273
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.0742,
+        "prompt_tokens": 2466,
+        "completion_tokens": 249
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.5183,
+        "prompt_tokens": 2834,
+        "completion_tokens": 314
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.5341,
+        "prompt_tokens": 1783,
+        "completion_tokens": 265
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.004,
+        "prompt_tokens": 1828,
+        "completion_tokens": 127
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.1185,
+        "prompt_tokens": 3292,
+        "completion_tokens": 165
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.3021,
+        "prompt_tokens": 4298,
+        "completion_tokens": 184
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.9742,
+        "prompt_tokens": 2466,
+        "completion_tokens": 177
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.4399,
+        "prompt_tokens": 3840,
+        "completion_tokens": 208
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.5987,
+        "prompt_tokens": 2789,
+        "completion_tokens": 188
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.4029,
+        "prompt_tokens": 2466,
+        "completion_tokens": 194
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 400,
+        "seconds": 1.9896
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.99,
+        "prompt_tokens": 4343,
+        "completion_tokens": 237
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.1163,
+        "prompt_tokens": 1783,
+        "completion_tokens": 237
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 2.9988,
+        "prompt_tokens": 1828,
+        "completion_tokens": 170
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.446,
+        "prompt_tokens": 4343,
+        "completion_tokens": 203
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 4.5561,
+        "prompt_tokens": 1783,
+        "completion_tokens": 167
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.1287,
+        "prompt_tokens": 3337,
+        "completion_tokens": 202
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.2941,
+        "prompt_tokens": 4298,
+        "completion_tokens": 230
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.2641,
+        "prompt_tokens": 4298,
+        "completion_tokens": 147
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.5322,
+        "prompt_tokens": 4298,
+        "completion_tokens": 246
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.8226,
+        "prompt_tokens": 1828,
+        "completion_tokens": 191
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.4819,
+        "prompt_tokens": 2834,
+        "completion_tokens": 223
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.5832,
+        "prompt_tokens": 4298,
+        "completion_tokens": 210
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 3.2136,
+        "prompt_tokens": 1828,
+        "completion_tokens": 130
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.9634,
+        "prompt_tokens": 3795,
+        "completion_tokens": 310
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.8908,
+        "prompt_tokens": 3795,
+        "completion_tokens": 269
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.1882,
+        "prompt_tokens": 2331,
+        "completion_tokens": 251
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.4904,
+        "prompt_tokens": 4343,
+        "completion_tokens": 282
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 9.2118,
+        "prompt_tokens": 3840,
+        "completion_tokens": 170
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 7.1785,
+        "prompt_tokens": 2466,
+        "completion_tokens": 146
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 8.7758,
+        "prompt_tokens": 2466,
+        "completion_tokens": 166
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 6.8852,
+        "prompt_tokens": 3840,
+        "completion_tokens": 280
+      },
+      {
+        "stage": "stream",
+        "endpoint": "chat/completions",
+        "status": 200,
+        "seconds": 5.9813,
+        "prompt_tokens": 1918,
+        "completion_tokens": 115
+      }
+    ],
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "ttft_ms": 5042.73,
+        "model_ttft_ms": 4840,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫“IPI Bench”。  \n结尾标语中与这个基准并列出现的智能体叫“IPI-Agent”。",
+        "seconds": 5.1592,
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 21,
+          "memory_router_ms": 21,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 3,
+          "evidence_pack_ms": 32,
+          "generation_ms": 4957,
+          "final_generation_ms": 4957,
+          "answer_generation_ms": 4957,
+          "stream_model_first_token_ms": 4840,
+          "total_ms": 5147
+        }
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "frames": [
+          55.0,
+          95.0,
+          56.5,
+          97.0,
+          53.0,
+          93.0
+        ],
+        "ttft_ms": 5641.07,
+        "model_ttft_ms": 5502,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "第55秒左右的户外道路画面中，有人在骑滑板车但即将失去平衡并跌倒（53.0秒和55.0秒画面可见）；第95秒左右的体育场里，有运动员正进行跳高动作，呈腾空过杆姿势（93.0秒和95.0秒画面显示）。",
+        "seconds": 5.9689,
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 7,
+          "evidence_pack_ms": 71,
+          "generation_ms": 5853,
+          "final_generation_ms": 5853,
+          "answer_generation_ms": 5853,
+          "stream_model_first_token_ms": 5502,
+          "total_ms": 5956
+        }
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "frames": [
+          74.5,
+          155.0,
+          73.0
+        ],
+        "ttft_ms": 6928.63,
+        "model_ttft_ms": 6830,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "约第75秒的第一视角厨房画面中，冰箱门处于打开状态（74.5秒图，冰箱门开着，里面亮灯可见物品）。  \n约第155秒的第一视角厨房画面中，冰箱也处于打开状态（155秒图，可以看到双手正在冰箱内拿取物品，冰箱门开）。  \n\n总结：第75秒和第155秒画面均打开了冰箱。其他家电是否打开，证据画面未见明确显示。",
+        "seconds": 7.1324,
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 4,
+          "memory_router_ms": 4,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 9,
+          "evidence_pack_ms": 54,
+          "generation_ms": 7038,
+          "final_generation_ms": 7038,
+          "answer_generation_ms": 7038,
+          "stream_model_first_token_ms": 6830,
+          "total_ms": 7122
+        }
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "frames": [
+          107.5,
+          123.5,
+          136.0,
+          148.5
+        ],
+        "ttft_ms": 5287.66,
+        "model_ttft_ms": 3658,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "先出现穿红衣服坐在桌旁的人，画面时间是107.5秒，人物穿红衣服坐在沙发上。  \n随后出现机器里烘烤的面包，最早画面时间是136.0秒，显示面包片放入烤面包机内。",
+        "seconds": 5.5322,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000150_000180",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 1406,
+          "comparison_embedding_ms": 1319,
+          "long_term_pipeline_ms": 1406,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1406,
+          "em2mem_answer_ms": 1406,
+          "long_term_rag_ms": 86,
+          "long_term_retrieval_ms": 1406,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 8,
+          "evidence_pack_ms": 174,
+          "generation_ms": 3910,
+          "final_generation_ms": 3910,
+          "answer_generation_ms": 3910,
+          "stream_model_first_token_ms": 3658,
+          "total_ms": 5518
+        }
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "frames": [
+          86.5,
+          90.0,
+          208.5,
+          210.0
+        ],
+        "ttft_ms": 6192.93,
+        "model_ttft_ms": 2153,
+        "generation_status": "text_only_success",
+        "fallback": true,
+        "status": "ok",
+        "answer": "根据提供的证据：\n\n1. 跳高比赛画面先出现，时间段为90.0秒到104.0秒左右。有运动员在室外的运动场进行跳高比赛，场景为户外体育场，运动员跨越跳高横杆并着陆，观众席和跑道可见。\n\n2. 三文鱼烤串画面是在跳高比赛之后出现，时间段为约208.5秒到212秒，画面中有人在一个室内厨房或烹饪场景里，将带柠檬片的三文鱼串放在烤架上并翻转，之后有一个人坐在椅子上喝饮料，背景室内环境有桌子、椅子和电视。\n\n总结：跳高比赛画面先于三文鱼烤串画面出现。跳高比赛场景是户外体育场，有运动员跳跃动作；三文鱼烤串场景是室内厨房烹饪环境，有人在烤串和饮饮料。",
+        "seconds": 7.9528,
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000180_000210",
+          "mst_evd_000060_000090"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 1021,
+          "comparison_embedding_ms": 968,
+          "long_term_pipeline_ms": 1021,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1021,
+          "em2mem_answer_ms": 1021,
+          "long_term_rag_ms": 52,
+          "long_term_retrieval_ms": 1021,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 6,
+          "evidence_pack_ms": 122,
+          "generation_ms": 6778,
+          "final_generation_ms": 6778,
+          "answer_generation_ms": 6778,
+          "stream_model_first_token_ms": 2153,
+          "total_ms": 7940
+        }
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "frames": [
+          135.0,
+          205.0,
+          133.0,
+          137.0,
+          203.0,
+          207.0
+        ],
+        "ttft_ms": 3567.53,
+        "model_ttft_ms": 3445,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "第135秒左右展示的是两片面包放入烤面包机烤制的画面。\n\n第205秒左右展示的是烤野生三文鱼肉串（Grilled Wild Salmon Kebabs）。",
+        "seconds": 3.9037,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 4,
+          "memory_router_ms": 4,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 7,
+          "evidence_pack_ms": 62,
+          "generation_ms": 3803,
+          "final_generation_ms": 3803,
+          "answer_generation_ms": 3803,
+          "stream_model_first_token_ms": 3445,
+          "total_ms": 3892
+        }
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "frames": [
+          225.0,
+          224.0,
+          220.5
+        ],
+        "ttft_ms": 2646.09,
+        "model_ttft_ms": 2593,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "最后的幻灯片里提到了两个项目，分别是\"IPIBench\"和\"IPI-Agent\"。",
+        "seconds": 2.8165,
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 2,
+          "evidence_pack_ms": 25,
+          "generation_ms": 2756,
+          "final_generation_ms": 2756,
+          "answer_generation_ms": 2756,
+          "stream_model_first_token_ms": 2593,
+          "total_ms": 2802
+        }
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "frames": [
+          120.0,
+          150.0,
+          180.0,
+          90.0,
+          60.0,
+          30.5,
+          210.0,
+          0.0
+        ],
+        "ttft_ms": 6577.72,
+        "model_ttft_ms": 3132,
+        "generation_status": "text_only_success",
+        "fallback": true,
+        "status": "ok",
+        "answer": "根据所提供的所有视频证据和关键时间窗观察，这段视频中没有任何明确画面或描述直接显示红衣人购买了去巴黎的机票。\n\n具体说明：\n- 从0秒到225秒的所有画面描述，红衣人（男士）主要是在室内坐沙发、操作遥控器、与物品互动、看手机、做烹饪活动等，均无出现机票、购票界面、行程确认单、航空公司标志或其他相关机票购买行为的直接视觉证据。\n- 也没有看到任何票据、手机屏幕确认信息或与“去巴黎”相关的文字出现。\n- 有关手机的动作多为“取出手机”、“看手机”，但无明确显示在手机屏幕上操作购票过程。\n- 无其他人物或环境信息显示买机票或与巴黎行程相关联。\n\n结论：这段视频中没有明确证据表明红衣人买了一张去巴黎的机票。",
+        "seconds": 7.5346,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000030_000060",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000000_000030"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 954,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 954,
+          "router_ms": 4,
+          "memory_router_ms": 4,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 954,
+          "em2mem_answer_ms": 956,
+          "long_term_rag_ms": 953,
+          "long_term_retrieval_ms": 954,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 13,
+          "evidence_pack_ms": 393,
+          "generation_ms": 6139,
+          "final_generation_ms": 6139,
+          "answer_generation_ms": 6139,
+          "stream_model_first_token_ms": 3132,
+          "total_ms": 7520
+        }
+      }
+    ]
+  },
+  "prompt_pilot": {
+    "samples": [
+      {
+        "end": 100,
+        "version": "before",
+        "total_s": 8.994,
+        "tokens": 450,
+        "prompt_tokens": 4285,
+        "caption": "A female high jumper executes a jump at a track and field event while the audience watches.",
+        "input_frames": 15,
+        "returned": 15,
+        "valid_unique": 15
+      },
+      {
+        "end": 100,
+        "version": "after",
+        "total_s": 10.409,
+        "tokens": 239,
+        "prompt_tokens": 4322,
+        "caption": "Athlete performs and completes a high jump at an Olympic event.",
+        "input_frames": 15,
+        "returned": 5,
+        "valid_unique": 5
+      },
+      {
+        "end": 48.5,
+        "version": "after",
+        "total_s": 3.575,
+        "tokens": 165,
+        "prompt_tokens": 4457,
+        "caption": "A person sweeps stairs then throws a broom down the steps.",
+        "input_frames": 12,
+        "returned": 4,
+        "valid_unique": 4
+      },
+      {
+        "end": 48.5,
+        "version": "before",
+        "total_s": 7.068,
+        "tokens": 177,
+        "prompt_tokens": 4420,
+        "caption": "A person standing on stairs throws a broom down the stairs.",
+        "input_frames": 12,
+        "returned": 4,
+        "valid_unique": 4
+      },
+      {
+        "end": 172,
+        "version": "before",
+        "total_s": 8.806,
+        "tokens": 460,
+        "prompt_tokens": 4330,
+        "caption": "A person stirs sliced potatoes and chopped bacon cooking in a pan while two people converse outdoors near a vegetable display.",
+        "input_frames": 14,
+        "returned": 14,
+        "valid_unique": 14
+      },
+      {
+        "end": 172,
+        "version": "after",
+        "total_s": 10.066,
+        "tokens": 424,
+        "prompt_tokens": 4367,
+        "caption": "Two people cook, adding onions and chopped bacon to a hot pan with sliced potatoes.",
+        "input_frames": 14,
+        "returned": 13,
+        "valid_unique": 13
+      },
+      {
+        "end": 30.5,
+        "version": "after",
+        "total_s": 7.814,
+        "tokens": 341,
+        "prompt_tokens": 4592,
+        "caption": "A series of slides explain limitations in VQA and IPI-Agent features.",
+        "input_frames": 9,
+        "returned": 9,
+        "valid_unique": 9
+      },
+      {
+        "end": 30.5,
+        "version": "before",
+        "total_s": 7.451,
+        "tokens": 491,
+        "prompt_tokens": 4555,
+        "caption": "Slides show the limitations of Strong VQA and introduce IPI-Agent framework coordinating query arrival and continuous monitoring with gating and memory tools.",
+        "input_frames": 9,
+        "returned": 9,
+        "valid_unique": 9
+      },
+      {
+        "end": 19.5,
+        "version": "before",
+        "total_s": 8.49,
+        "tokens": 297,
+        "prompt_tokens": 4555,
+        "caption": "A presentation slide deck progressively reveals data on task coverage, streaming horizons, video sources, and interaction taxonomy in the IPIBench dataset.",
+        "input_frames": 9,
+        "returned": 6,
+        "valid_unique": 6
+      },
+      {
+        "end": 19.5,
+        "version": "after",
+        "total_s": 11.078,
+        "tokens": 329,
+        "prompt_tokens": 4592,
+        "caption": "The presentation slides evolve to show detailed data on task coverage, video sources, and interaction families.",
+        "input_frames": 9,
+        "returned": 6,
+        "valid_unique": 6
+      },
+      {
+        "end": 58,
+        "version": "after",
+        "total_s": 3.472,
+        "tokens": 197,
+        "prompt_tokens": 4277,
+        "caption": "A person loses balance and falls on a curved road.",
+        "input_frames": 16,
+        "returned": 5,
+        "valid_unique": 5
+      },
+      {
+        "end": 58,
+        "version": "before",
+        "total_s": 9.041,
+        "tokens": 322,
+        "prompt_tokens": 4240,
+        "caption": "A person walks along a curved road, loses balance, and falls off the road into a dusty area.",
+        "input_frames": 16,
+        "returned": 5,
+        "valid_unique": 5
+      },
+      {
+        "end": 8.5,
+        "version": "before",
+        "total_s": 4.71,
+        "tokens": 472,
+        "prompt_tokens": 4465,
+        "caption": "Presentation slides show the title and authors of a paper on evaluating interactive proactive intelligence of MLLMs under continuous streams, then transition to a benchmark topic.",
+        "input_frames": 11,
+        "returned": 11,
+        "valid_unique": 11
+      },
+      {
+        "end": 8.5,
+        "version": "after",
+        "total_s": 6.127,
+        "tokens": 323,
+        "prompt_tokens": 4502,
+        "caption": "The video displays a paper demo titled 'IPIBench' evaluating interactive proactive intelligence of MLLMs under continuous streams, followed by a benchmark slide.",
+        "input_frames": 11,
+        "returned": 11,
+        "valid_unique": 11
+      },
+      {
+        "end": 160,
+        "version": "after",
+        "total_s": 9.222,
+        "tokens": 227,
+        "prompt_tokens": 4277,
+        "caption": "A person places a slice of bread into a toaster and later opens a refrigerator to retrieve a piece of meat.",
+        "input_frames": 16,
+        "returned": 4,
+        "valid_unique": 4
+      },
+      {
+        "end": 160,
+        "version": "before",
+        "total_s": 12.058,
+        "tokens": 301,
+        "prompt_tokens": 4240,
+        "caption": "A person takes a slice of bread and then opens a refrigerator to take out a piece of meat.",
+        "input_frames": 16,
+        "returned": 6,
+        "valid_unique": 6
+      },
+      {
+        "end": 117.5,
+        "version": "before",
+        "total_s": 8.719,
+        "tokens": 316,
+        "prompt_tokens": 4240,
+        "caption": "A man in a red sweatshirt is sitting and moving his hands on a white coffee table in a modern room with various objects visible.",
+        "input_frames": 16,
+        "returned": 5,
+        "valid_unique": 5
+      },
+      {
+        "end": 117.5,
+        "version": "after",
+        "total_s": 8.874,
+        "tokens": 177,
+        "prompt_tokens": 4277,
+        "caption": "Man in red shirt interacts with table and rests on couch in a modern living room.",
+        "input_frames": 16,
+        "returned": 4,
+        "valid_unique": 4
+      },
+      {
+        "end": 136.5,
+        "version": "after",
+        "total_s": 6.566,
+        "tokens": 180,
+        "prompt_tokens": 4277,
+        "caption": "Person places slice of bread into toaster.",
+        "input_frames": 16,
+        "returned": 5,
+        "valid_unique": 5
+      },
+      {
+        "end": 136.5,
+        "version": "before",
+        "total_s": 16.714,
+        "tokens": 244,
+        "prompt_tokens": 4240,
+        "caption": "A person places a slice of bread into a toaster.",
+        "input_frames": 16,
+        "returned": 8,
+        "valid_unique": 8
+      },
+      {
+        "end": 210,
+        "version": "before",
+        "total_s": 5.154,
+        "tokens": 179,
+        "prompt_tokens": 2408,
+        "caption": "Salmon and lemon skewers are moved from a tray onto a grill.",
+        "input_frames": 4,
+        "returned": 4,
+        "valid_unique": 4
+      },
+      {
+        "end": 210,
+        "version": "after",
+        "total_s": 8.855,
+        "tokens": 188,
+        "prompt_tokens": 2445,
+        "caption": "Salmon skewers are moved from tray to grill and grilled.",
+        "input_frames": 4,
+        "returned": 4,
+        "valid_unique": 4
+      },
+      {
+        "end": 223,
+        "version": "after",
+        "total_s": 9.714,
+        "tokens": 219,
+        "prompt_tokens": 4412,
+        "caption": "A man seated on a chair catches and drinks from a cup.",
+        "input_frames": 13,
+        "returned": 6,
+        "valid_unique": 6
+      },
+      {
+        "end": 223,
+        "version": "before",
+        "total_s": 7.713,
+        "tokens": 340,
+        "prompt_tokens": 4375,
+        "caption": "A person sitting on a chair drinks from a cup after holding a pillow.",
+        "input_frames": 13,
+        "returned": 6,
+        "valid_unique": 6
+      }
+    ],
+    "before": {
+      "input_frames": {
+        "count": 12,
+        "total": 151,
+        "median": 13.5,
+        "p90": 16.0,
+        "p95": 16.0,
+        "max": 16.0
+      },
+      "valid_unique": {
+        "count": 12,
+        "total": 93,
+        "median": 6.0,
+        "p90": 13.7,
+        "p95": 14.45,
+        "max": 15.0
+      },
+      "total_s": {
+        "count": 12,
+        "total": 104.918,
+        "median": 8.6045,
+        "p90": 11.7563,
+        "p95": 14.1532,
+        "max": 16.714
+      },
+      "tokens": {
+        "count": 12,
+        "total": 4049,
+        "median": 319.0,
+        "p90": 470.8,
+        "p95": 480.55,
+        "max": 491.0
+      },
+      "prompt_tokens": {
+        "count": 12,
+        "total": 50353,
+        "median": 4307.5,
+        "p90": 4546.0,
+        "p95": 4555.0,
+        "max": 4555.0
+      }
+    },
+    "after": {
+      "input_frames": {
+        "count": 12,
+        "total": 151,
+        "median": 13.5,
+        "p90": 16.0,
+        "p95": 16.0,
+        "max": 16.0
+      },
+      "valid_unique": {
+        "count": 12,
+        "total": 76,
+        "median": 5.0,
+        "p90": 10.8,
+        "p95": 11.9,
+        "max": 13.0
+      },
+      "total_s": {
+        "count": 12,
+        "total": 95.772,
+        "median": 8.8645,
+        "p90": 10.3747,
+        "p95": 10.71005,
+        "max": 11.078
+      },
+      "tokens": {
+        "count": 12,
+        "total": 3009,
+        "median": 223.0,
+        "p90": 339.8,
+        "p95": 378.35,
+        "max": 424.0
+      },
+      "prompt_tokens": {
+        "count": 12,
+        "total": 50797,
+        "median": 4344.5,
+        "p90": 4583.0,
+        "p95": 4592.0,
+        "max": 4592.0
+      }
+    }
+  },
+  "paired": {
+    "samples": [
+      {
+        "version": "before",
+        "end": 100,
+        "input_frames": 15,
+        "total_s": 7.1162,
+        "tokens": 387,
+        "prompt_tokens": 4285,
+        "caption": "A female athlete performs a high jump, completing the jump and then walking away.",
+        "valid_unique": 15
+      },
+      {
+        "version": "after",
+        "end": 100,
+        "input_frames": 15,
+        "total_s": 8.6792,
+        "tokens": 195,
+        "prompt_tokens": 4343,
+        "caption": "An athlete performs a high jump at the London Olympics and then walks away.",
+        "valid_unique": 4
+      },
+      {
+        "version": "after",
+        "end": 48.5,
+        "input_frames": 12,
+        "total_s": 6.9641,
+        "tokens": 132,
+        "prompt_tokens": 3292,
+        "caption": "A person is throwing a broom down a staircase.",
+        "valid_unique": 4
+      },
+      {
+        "version": "before",
+        "end": 48.5,
+        "input_frames": 12,
+        "total_s": 5.3086,
+        "tokens": 351,
+        "prompt_tokens": 4420,
+        "caption": "A person with a broom stands and then throws the broom down the stairs.",
+        "valid_unique": 9
+      },
+      {
+        "version": "before",
+        "end": 172,
+        "input_frames": 14,
+        "total_s": 9.9223,
+        "tokens": 496,
+        "prompt_tokens": 4330,
+        "caption": "Two people prepare and cook food, adding chopped bacon to a pan containing sliced onions and other ingredients.",
+        "valid_unique": 12
+      },
+      {
+        "version": "after",
+        "end": 172,
+        "input_frames": 14,
+        "total_s": 7.0415,
+        "tokens": 209,
+        "prompt_tokens": 3795,
+        "caption": "Two people cook by adding and stirring ingredients in a pan outdoors.",
+        "valid_unique": 4
+      },
+      {
+        "version": "after",
+        "end": 30.5,
+        "input_frames": 9,
+        "total_s": 7.0636,
+        "tokens": 221,
+        "prompt_tokens": 2834,
+        "caption": "Slides describe VQA failure modes and IPI-Agent framework details.",
+        "valid_unique": 4
+      },
+      {
+        "version": "before",
+        "end": 30.5,
+        "input_frames": 9,
+        "total_s": 9.3496,
+        "tokens": 439,
+        "prompt_tokens": 4555,
+        "caption": "Slides show the limitations of strong VQA and introduce IPI-Agent's coordination framework.",
+        "valid_unique": 9
+      },
+      {
+        "version": "before",
+        "end": 19.5,
+        "input_frames": 9,
+        "total_s": 9.0426,
+        "tokens": 525,
+        "prompt_tokens": 4555,
+        "caption": "The presentation slides progressively reveal detailed data about task coverage, video sources, and interaction families in the iPiBench benchmark.",
+        "valid_unique": 9
+      },
+      {
+        "version": "after",
+        "end": 19.5,
+        "input_frames": 9,
+        "total_s": 6.7091,
+        "tokens": 275,
+        "prompt_tokens": 2834,
+        "caption": "The screens show progressive data about task coverage, video sources, and benchmark taxonomy in a presentation.",
+        "valid_unique": 3
+      },
+      {
+        "version": "after",
+        "end": 58,
+        "input_frames": 16,
+        "total_s": 4.1646,
+        "tokens": 214,
+        "prompt_tokens": 4298,
+        "caption": "A person walks along a road, loses balance, and falls near some bushes.",
+        "valid_unique": 4
+      },
+      {
+        "version": "before",
+        "end": 58,
+        "input_frames": 16,
+        "total_s": 9.2398,
+        "tokens": 339,
+        "prompt_tokens": 4240,
+        "caption": "A person walking on a curved road loses balance and falls off the road into the dirt and bushes.",
+        "valid_unique": 6
+      },
+      {
+        "version": "before",
+        "end": 8.5,
+        "input_frames": 11,
+        "total_s": 10.4174,
+        "tokens": 469,
+        "prompt_tokens": 4465,
+        "caption": "A paper demo titled 'IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams' is presented, followed by a slide about the benchmark for evolving interaction.",
+        "valid_unique": 11
+      },
+      {
+        "version": "after",
+        "end": 8.5,
+        "input_frames": 11,
+        "total_s": 7.6631,
+        "tokens": 251,
+        "prompt_tokens": 3337,
+        "caption": "Presentation slides show title and authors of a research paper about interactive proactive intelligence.",
+        "valid_unique": 4
+      },
+      {
+        "version": "after",
+        "end": 160,
+        "input_frames": 16,
+        "total_s": 14.1702,
+        "tokens": 238,
+        "prompt_tokens": 4298,
+        "caption": "A person places a slice of bread in a toaster and later opens a refrigerator, holding an object while the fridge door is open.",
+        "valid_unique": 4
+      },
+      {
+        "version": "before",
+        "end": 160,
+        "input_frames": 16,
+        "total_s": 8.2082,
+        "tokens": 256,
+        "prompt_tokens": 4240,
+        "caption": "A person takes a slice of bread and places it into a toaster, then opens a refrigerator and takes out a knife while holding a piece of meat.",
+        "valid_unique": 4
+      },
+      {
+        "version": "before",
+        "end": 117.5,
+        "input_frames": 16,
+        "total_s": 9.5078,
+        "tokens": 471,
+        "prompt_tokens": 4240,
+        "caption": "A person in red interacts with a table and sits on a gray couch in a modern room over a series of captures.",
+        "valid_unique": 16
+      },
+      {
+        "version": "after",
+        "end": 117.5,
+        "input_frames": 16,
+        "total_s": 8.5366,
+        "tokens": 179,
+        "prompt_tokens": 4298,
+        "caption": "A person sits on a couch, repeatedly folding and unfolding their hands near a table while wearing a red top and sunglasses.",
+        "valid_unique": 4
+      },
+      {
+        "version": "after",
+        "end": 136.5,
+        "input_frames": 16,
+        "total_s": 10.2671,
+        "tokens": 263,
+        "prompt_tokens": 4298,
+        "caption": "A person puts multiple slices of bread into a toaster.",
+        "valid_unique": 4
+      },
+      {
+        "version": "before",
+        "end": 136.5,
+        "input_frames": 16,
+        "total_s": 3.7149,
+        "tokens": 177,
+        "prompt_tokens": 4240,
+        "caption": "A person puts slices of bread into a toaster.",
+        "valid_unique": 5
+      },
+      {
+        "version": "before",
+        "end": 210,
+        "input_frames": 4,
+        "total_s": 7.4135,
+        "tokens": 219,
+        "prompt_tokens": 2408,
+        "caption": "Salmon skewers with lemon slices are placed on a tray and then grilled with tongs.",
+        "valid_unique": 4
+      },
+      {
+        "version": "after",
+        "end": 210,
+        "input_frames": 4,
+        "total_s": 4.7602,
+        "tokens": 208,
+        "prompt_tokens": 2466,
+        "caption": "Salmon and lemon skewers are moved from the tray to the grill.",
+        "valid_unique": 4
+      },
+      {
+        "version": "after",
+        "end": 223,
+        "input_frames": 13,
+        "total_s": 6.6666,
+        "tokens": 223,
+        "prompt_tokens": 3840,
+        "caption": "A man seated on a red chair drinks from a cup inside a room.",
+        "valid_unique": 4
+      },
+      {
+        "version": "before",
+        "end": 223,
+        "input_frames": 13,
+        "total_s": 9.7221,
+        "tokens": 368,
+        "prompt_tokens": 4375,
+        "caption": "A seated man drinks from a cup after catching a pillow thrown to him.",
+        "valid_unique": 8
+      }
+    ],
+    "before": {
+      "input_frames": {
+        "count": 12,
+        "total": 151,
+        "median": 13.5,
+        "p90": 16.0,
+        "p95": 16.0,
+        "max": 16.0
+      },
+      "valid_unique": {
+        "count": 12,
+        "total": 108,
+        "median": 9.0,
+        "p90": 14.7,
+        "p95": 15.45,
+        "max": 16.0
+      },
+      "total_s": {
+        "count": 12,
+        "total": 98.963,
+        "median": 9.1412,
+        "p90": 9.90228,
+        "p95": 10.14509,
+        "max": 10.4174
+      },
+      "tokens": {
+        "count": 12,
+        "total": 4497,
+        "median": 377.5,
+        "p90": 493.5,
+        "p95": 509.05,
+        "max": 525.0
+      },
+      "prompt_tokens": {
+        "count": 12,
+        "total": 50353,
+        "median": 4307.5,
+        "p90": 4546.0,
+        "p95": 4555.0,
+        "max": 4555.0
+      }
+    },
+    "after": {
+      "input_frames": {
+        "count": 12,
+        "total": 151,
+        "median": 13.5,
+        "p90": 16.0,
+        "p95": 16.0,
+        "max": 16.0
+      },
+      "valid_unique": {
+        "count": 12,
+        "total": 47,
+        "median": 4.0,
+        "p90": 4.0,
+        "p95": 4.0,
+        "max": 4.0
+      },
+      "total_s": {
+        "count": 12,
+        "total": 92.6859,
+        "median": 7.05255,
+        "p90": 10.10831,
+        "p95": 12.02349,
+        "max": 14.1702
+      },
+      "tokens": {
+        "count": 12,
+        "total": 2608,
+        "median": 217.5,
+        "p90": 261.8,
+        "p95": 268.4,
+        "max": 275.0
+      },
+      "prompt_tokens": {
+        "count": 12,
+        "total": 43933,
+        "median": 3817.5,
+        "p90": 4298.0,
+        "p95": 4318.25,
+        "max": 4343.0
+      }
+    }
+  },
+  "transport": {
+    "samples": [
+      {
+        "end": 8.5,
+        "variant": "before",
+        "frames": 11,
+        "blocks": 8,
+        "bytes": 230166
+      },
+      {
+        "end": 8.5,
+        "variant": "after",
+        "frames": 11,
+        "blocks": 6,
+        "bytes": 160180
+      },
+      {
+        "end": 12.0,
+        "variant": "before",
+        "frames": 5,
+        "blocks": 5,
+        "bytes": 278834
+      },
+      {
+        "end": 12.0,
+        "variant": "after",
+        "frames": 5,
+        "blocks": 3,
+        "bytes": 133164
+      },
+      {
+        "end": 19.5,
+        "variant": "before",
+        "frames": 9,
+        "blocks": 8,
+        "bytes": 255422
+      },
+      {
+        "end": 19.5,
+        "variant": "after",
+        "frames": 9,
+        "blocks": 5,
+        "bytes": 141280
+      },
+      {
+        "end": 22.5,
+        "variant": "before",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 105421
+      },
+      {
+        "end": 22.5,
+        "variant": "after",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 105683
+      },
+      {
+        "end": 30.5,
+        "variant": "before",
+        "frames": 9,
+        "blocks": 8,
+        "bytes": 347906
+      },
+      {
+        "end": 30.5,
+        "variant": "after",
+        "frames": 9,
+        "blocks": 5,
+        "bytes": 207060
+      },
+      {
+        "end": 35.5,
+        "variant": "before",
+        "frames": 6,
+        "blocks": 6,
+        "bytes": 406099
+      },
+      {
+        "end": 35.5,
+        "variant": "after",
+        "frames": 6,
+        "blocks": 3,
+        "bytes": 174013
+      },
+      {
+        "end": 39.0,
+        "variant": "before",
+        "frames": 5,
+        "blocks": 5,
+        "bytes": 115450
+      },
+      {
+        "end": 39.0,
+        "variant": "after",
+        "frames": 5,
+        "blocks": 3,
+        "bytes": 70168
+      },
+      {
+        "end": 48.5,
+        "variant": "before",
+        "frames": 12,
+        "blocks": 8,
+        "bytes": 298508
+      },
+      {
+        "end": 48.5,
+        "variant": "after",
+        "frames": 12,
+        "blocks": 6,
+        "bytes": 197814
+      },
+      {
+        "end": 58.0,
+        "variant": "before",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 439680
+      },
+      {
+        "end": 58.0,
+        "variant": "after",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 376962
+      },
+      {
+        "end": 60.0,
+        "variant": "before",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 159033
+      },
+      {
+        "end": 60.0,
+        "variant": "after",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 159295
+      },
+      {
+        "end": 70.0,
+        "variant": "before",
+        "frames": 13,
+        "blocks": 8,
+        "bytes": 355050
+      },
+      {
+        "end": 70.0,
+        "variant": "after",
+        "frames": 13,
+        "blocks": 7,
+        "bytes": 276832
+      },
+      {
+        "end": 76.5,
+        "variant": "before",
+        "frames": 10,
+        "blocks": 8,
+        "bytes": 356760
+      },
+      {
+        "end": 76.5,
+        "variant": "after",
+        "frames": 10,
+        "blocks": 5,
+        "bytes": 203318
+      },
+      {
+        "end": 79.5,
+        "variant": "before",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 76945
+      },
+      {
+        "end": 79.5,
+        "variant": "after",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 77207
+      },
+      {
+        "end": 89.5,
+        "variant": "before",
+        "frames": 15,
+        "blocks": 8,
+        "bytes": 418906
+      },
+      {
+        "end": 89.5,
+        "variant": "after",
+        "frames": 15,
+        "blocks": 8,
+        "bytes": 366716
+      },
+      {
+        "end": 90.0,
+        "variant": "before",
+        "frames": 2,
+        "blocks": 2,
+        "bytes": 104227
+      },
+      {
+        "end": 90.0,
+        "variant": "after",
+        "frames": 2,
+        "blocks": 2,
+        "bytes": 104489
+      },
+      {
+        "end": 100.0,
+        "variant": "before",
+        "frames": 15,
+        "blocks": 8,
+        "bytes": 454454
+      },
+      {
+        "end": 100.0,
+        "variant": "after",
+        "frames": 15,
+        "blocks": 8,
+        "bytes": 396772
+      },
+      {
+        "end": 104.0,
+        "variant": "before",
+        "frames": 6,
+        "blocks": 6,
+        "bytes": 301319
+      },
+      {
+        "end": 104.0,
+        "variant": "after",
+        "frames": 6,
+        "blocks": 3,
+        "bytes": 136997
+      },
+      {
+        "end": 107.5,
+        "variant": "before",
+        "frames": 5,
+        "blocks": 5,
+        "bytes": 143458
+      },
+      {
+        "end": 107.5,
+        "variant": "after",
+        "frames": 5,
+        "blocks": 3,
+        "bytes": 93308
+      },
+      {
+        "end": 117.5,
+        "variant": "before",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 470556
+      },
+      {
+        "end": 117.5,
+        "variant": "after",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 403734
+      },
+      {
+        "end": 120.0,
+        "variant": "before",
+        "frames": 6,
+        "blocks": 6,
+        "bytes": 347467
+      },
+      {
+        "end": 120.0,
+        "variant": "after",
+        "frames": 6,
+        "blocks": 3,
+        "bytes": 159513
+      },
+      {
+        "end": 126.5,
+        "variant": "before",
+        "frames": 11,
+        "blocks": 8,
+        "bytes": 498910
+      },
+      {
+        "end": 126.5,
+        "variant": "after",
+        "frames": 11,
+        "blocks": 6,
+        "bytes": 332856
+      },
+      {
+        "end": 136.5,
+        "variant": "before",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 394220
+      },
+      {
+        "end": 136.5,
+        "variant": "after",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 336826
+      },
+      {
+        "end": 147.0,
+        "variant": "before",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 409312
+      },
+      {
+        "end": 147.0,
+        "variant": "after",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 349690
+      },
+      {
+        "end": 150.0,
+        "variant": "before",
+        "frames": 5,
+        "blocks": 5,
+        "bytes": 240254
+      },
+      {
+        "end": 150.0,
+        "variant": "after",
+        "frames": 5,
+        "blocks": 3,
+        "bytes": 133676
+      },
+      {
+        "end": 160.0,
+        "variant": "before",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 446548
+      },
+      {
+        "end": 160.0,
+        "variant": "after",
+        "frames": 16,
+        "blocks": 8,
+        "bytes": 382182
+      },
+      {
+        "end": 164.5,
+        "variant": "before",
+        "frames": 9,
+        "blocks": 8,
+        "bytes": 457622
+      },
+      {
+        "end": 164.5,
+        "variant": "after",
+        "frames": 9,
+        "blocks": 5,
+        "bytes": 259616
+      },
+      {
+        "end": 172.0,
+        "variant": "before",
+        "frames": 14,
+        "blocks": 8,
+        "bytes": 443360
+      },
+      {
+        "end": 172.0,
+        "variant": "after",
+        "frames": 14,
+        "blocks": 7,
+        "bytes": 335262
+      },
+      {
+        "end": 180.0,
+        "variant": "before",
+        "frames": 14,
+        "blocks": 8,
+        "bytes": 518260
+      },
+      {
+        "end": 180.0,
+        "variant": "after",
+        "frames": 14,
+        "blocks": 7,
+        "bytes": 396146
+      },
+      {
+        "end": 184.0,
+        "variant": "before",
+        "frames": 5,
+        "blocks": 5,
+        "bytes": 185250
+      },
+      {
+        "end": 184.0,
+        "variant": "after",
+        "frames": 5,
+        "blocks": 3,
+        "bytes": 104264
+      },
+      {
+        "end": 198.5,
+        "variant": "before",
+        "frames": 15,
+        "blocks": 8,
+        "bytes": 399018
+      },
+      {
+        "end": 198.5,
+        "variant": "after",
+        "frames": 15,
+        "blocks": 8,
+        "bytes": 347260
+      },
+      {
+        "end": 208.5,
+        "variant": "before",
+        "frames": 13,
+        "blocks": 8,
+        "bytes": 399330
+      },
+      {
+        "end": 208.5,
+        "variant": "after",
+        "frames": 13,
+        "blocks": 7,
+        "bytes": 307580
+      },
+      {
+        "end": 210.0,
+        "variant": "before",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 210741
+      },
+      {
+        "end": 210.0,
+        "variant": "after",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 211003
+      },
+      {
+        "end": 213.0,
+        "variant": "before",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 222045
+      },
+      {
+        "end": 213.0,
+        "variant": "after",
+        "frames": 4,
+        "blocks": 4,
+        "bytes": 222307
+      },
+      {
+        "end": 223.0,
+        "variant": "before",
+        "frames": 13,
+        "blocks": 8,
+        "bytes": 349066
+      },
+      {
+        "end": 223.0,
+        "variant": "after",
+        "frames": 13,
+        "blocks": 7,
+        "bytes": 267288
+      },
+      {
+        "end": 225.0,
+        "variant": "before",
+        "frames": 3,
+        "blocks": 3,
+        "bytes": 75864
+      },
+      {
+        "end": 225.0,
+        "variant": "after",
+        "frames": 3,
+        "blocks": 3,
+        "bytes": 76126
+      }
+    ],
+    "before": {
+      "frames": 331,
+      "blocks": 228,
+      "bytes": 10915461
+    },
+    "after": {
+      "frames": 331,
+      "blocks": 186,
+      "bytes": 8006587
+    }
+  },
+  "growth": {
+    "summary": {
+      "plain": {
+        "last_four_ms": 149.72500000000002,
+        "total_written": 313431883.0,
+        "retained_bytes": 221419904.0,
+        "ms": 2775.18,
+        "last_bytes": 18320477.0
+      },
+      "paged": {
+        "last_four_ms": 114.955,
+        "total_written": 31790038.0,
+        "retained_bytes": 29955052.0,
+        "ms": 2256.81,
+        "last_bytes": 1412798.0
+      }
+    },
+    "runs": [
+      {
+        "plain": {
+          "retained_bytes": 221419904,
+          "total_written": 313431883,
+          "last_four_ms": 179.215,
+          "rows": [
+            {
+              "version": 1,
+              "bytes": 709779,
+              "ms": 19.4
+            },
+            {
+              "version": 2,
+              "bytes": 1584540,
+              "ms": 26.28
+            },
+            {
+              "version": 3,
+              "bytes": 2160975,
+              "ms": 29.22
+            },
+            {
+              "version": 4,
+              "bytes": 2882111,
+              "ms": 36.78
+            },
+            {
+              "version": 5,
+              "bytes": 3289826,
+              "ms": 39.83
+            },
+            {
+              "version": 6,
+              "bytes": 3851167,
+              "ms": 46.88
+            },
+            {
+              "version": 7,
+              "bytes": 4328518,
+              "ms": 50.55
+            },
+            {
+              "version": 8,
+              "bytes": 4577864,
+              "ms": 51.84
+            },
+            {
+              "version": 9,
+              "bytes": 5296179,
+              "ms": 64.0
+            },
+            {
+              "version": 10,
+              "bytes": 6165886,
+              "ms": 66.41
+            },
+            {
+              "version": 11,
+              "bytes": 6740061,
+              "ms": 73.53
+            },
+            {
+              "version": 12,
+              "bytes": 7461064,
+              "ms": 77.57
+            },
+            {
+              "version": 13,
+              "bytes": 7867755,
+              "ms": 98.79
+            },
+            {
+              "version": 14,
+              "bytes": 8428564,
+              "ms": 86.9
+            },
+            {
+              "version": 15,
+              "bytes": 8905161,
+              "ms": 93.73
+            },
+            {
+              "version": 16,
+              "bytes": 9154557,
+              "ms": 95.85
+            },
+            {
+              "version": 17,
+              "bytes": 9878315,
+              "ms": 117.25
+            },
+            {
+              "version": 18,
+              "bytes": 10748850,
+              "ms": 113.43
+            },
+            {
+              "version": 19,
+              "bytes": 11323026,
+              "ms": 113.78
+            },
+            {
+              "version": 20,
+              "bytes": 12044029,
+              "ms": 143.32
+            },
+            {
+              "version": 21,
+              "bytes": 12450720,
+              "ms": 124.1
+            },
+            {
+              "version": 22,
+              "bytes": 13011529,
+              "ms": 136.04
+            },
+            {
+              "version": 23,
+              "bytes": 13488126,
+              "ms": 110.92
+            },
+            {
+              "version": 24,
+              "bytes": 13737522,
+              "ms": 117.93
+            },
+            {
+              "version": 25,
+              "bytes": 14461272,
+              "ms": 120.6
+            },
+            {
+              "version": 26,
+              "bytes": 15331805,
+              "ms": 147.78
+            },
+            {
+              "version": 27,
+              "bytes": 15905981,
+              "ms": 133.5
+            },
+            {
+              "version": 28,
+              "bytes": 16626984,
+              "ms": 142.5
+            },
+            {
+              "version": 29,
+              "bytes": 17033675,
+              "ms": 167.46
+            },
+            {
+              "version": 30,
+              "bytes": 17594484,
+              "ms": 174.49
+            },
+            {
+              "version": 31,
+              "bytes": 18071081,
+              "ms": 201.7
+            },
+            {
+              "version": 32,
+              "bytes": 18320477,
+              "ms": 183.94
+            }
+          ]
+        },
+        "paged": {
+          "retained_bytes": 29954717,
+          "total_written": 31789703,
+          "last_four_ms": 135.82,
+          "rows": [
+            {
+              "version": 1,
+              "bytes": 649675,
+              "ms": 32.57
+            },
+            {
+              "version": 2,
+              "bytes": 1077438,
+              "ms": 21.67
+            },
+            {
+              "version": 3,
+              "bytes": 1281930,
+              "ms": 24.48
+            },
+            {
+              "version": 4,
+              "bytes": 1446268,
+              "ms": 31.63
+            },
+            {
+              "version": 5,
+              "bytes": 617349,
+              "ms": 38.61
+            },
+            {
+              "version": 6,
+              "bytes": 695089,
+              "ms": 41.89
+            },
+            {
+              "version": 7,
+              "bytes": 738119,
+              "ms": 43.36
+            },
+            {
+              "version": 8,
+              "bytes": 758404,
+              "ms": 44.63
+            },
+            {
+              "version": 9,
+              "bytes": 665556,
+              "ms": 55.15
+            },
+            {
+              "version": 10,
+              "bytes": 636646,
+              "ms": 55.24
+            },
+            {
+              "version": 11,
+              "bytes": 618262,
+              "ms": 63.59
+            },
+            {
+              "version": 12,
+              "bytes": 702490,
+              "ms": 67.24
+            },
+            {
+              "version": 13,
+              "bytes": 677479,
+              "ms": 68.92
+            },
+            {
+              "version": 14,
+              "bytes": 753415,
+              "ms": 73.92
+            },
+            {
+              "version": 15,
+              "bytes": 766141,
+              "ms": 78.55
+            },
+            {
+              "version": 16,
+              "bytes": 752394,
+              "ms": 75.52
+            },
+            {
+              "version": 17,
+              "bytes": 891272,
+              "ms": 90.31
+            },
+            {
+              "version": 18,
+              "bytes": 982474,
+              "ms": 93.57
+            },
+            {
+              "version": 19,
+              "bytes": 956911,
+              "ms": 93.81
+            },
+            {
+              "version": 20,
+              "bytes": 1038565,
+              "ms": 101.46
+            },
+            {
+              "version": 21,
+              "bytes": 1015686,
+              "ms": 100.78
+            },
+            {
+              "version": 22,
+              "bytes": 1076937,
+              "ms": 111.11
+            },
+            {
+              "version": 23,
+              "bytes": 1096949,
+              "ms": 103.45
+            },
+            {
+              "version": 24,
+              "bytes": 1083954,
+              "ms": 88.25
+            },
+            {
+              "version": 25,
+              "bytes": 1219704,
+              "ms": 101.96
+            },
+            {
+              "version": 26,
+              "bytes": 1320779,
+              "ms": 101.57
+            },
+            {
+              "version": 27,
+              "bytes": 1292749,
+              "ms": 109.63
+            },
+            {
+              "version": 28,
+              "bytes": 1376661,
+              "ms": 107.95
+            },
+            {
+              "version": 29,
+              "bytes": 1348978,
+              "ms": 133.74
+            },
+            {
+              "version": 30,
+              "bytes": 1412267,
+              "ms": 133.66
+            },
+            {
+              "version": 31,
+              "bytes": 1426392,
+              "ms": 142.83
+            },
+            {
+              "version": 32,
+              "bytes": 1412770,
+              "ms": 137.9
+            }
+          ]
+        }
+      },
+      {
+        "plain": {
+          "retained_bytes": 221419904,
+          "total_written": 313431883,
+          "last_four_ms": 149.72500000000002,
+          "rows": [
+            {
+              "version": 1,
+              "bytes": 709779,
+              "ms": 20.43
+            },
+            {
+              "version": 2,
+              "bytes": 1584540,
+              "ms": 17.98
+            },
+            {
+              "version": 3,
+              "bytes": 2160975,
+              "ms": 18.18
+            },
+            {
+              "version": 4,
+              "bytes": 2882111,
+              "ms": 25.36
+            },
+            {
+              "version": 5,
+              "bytes": 3289826,
+              "ms": 35.83
+            },
+            {
+              "version": 6,
+              "bytes": 3851167,
+              "ms": 32.65
+            },
+            {
+              "version": 7,
+              "bytes": 4328518,
+              "ms": 35.24
+            },
+            {
+              "version": 8,
+              "bytes": 4577864,
+              "ms": 33.22
+            },
+            {
+              "version": 9,
+              "bytes": 5296179,
+              "ms": 41.39
+            },
+            {
+              "version": 10,
+              "bytes": 6165886,
+              "ms": 44.11
+            },
+            {
+              "version": 11,
+              "bytes": 6740061,
+              "ms": 46.72
+            },
+            {
+              "version": 12,
+              "bytes": 7461064,
+              "ms": 59.78
+            },
+            {
+              "version": 13,
+              "bytes": 7867755,
+              "ms": 66.99
+            },
+            {
+              "version": 14,
+              "bytes": 8428564,
+              "ms": 61.18
+            },
+            {
+              "version": 15,
+              "bytes": 8905161,
+              "ms": 78.38
+            },
+            {
+              "version": 16,
+              "bytes": 9154557,
+              "ms": 88.96
+            },
+            {
+              "version": 17,
+              "bytes": 9878315,
+              "ms": 127.3
+            },
+            {
+              "version": 18,
+              "bytes": 10748850,
+              "ms": 88.45
+            },
+            {
+              "version": 19,
+              "bytes": 11323026,
+              "ms": 93.79
+            },
+            {
+              "version": 20,
+              "bytes": 12044029,
+              "ms": 141.46
+            },
+            {
+              "version": 21,
+              "bytes": 12450720,
+              "ms": 123.13
+            },
+            {
+              "version": 22,
+              "bytes": 13011529,
+              "ms": 131.66
+            },
+            {
+              "version": 23,
+              "bytes": 13488126,
+              "ms": 124.81
+            },
+            {
+              "version": 24,
+              "bytes": 13737522,
+              "ms": 105.47
+            },
+            {
+              "version": 25,
+              "bytes": 14461272,
+              "ms": 118.02
+            },
+            {
+              "version": 26,
+              "bytes": 15331805,
+              "ms": 150.83
+            },
+            {
+              "version": 27,
+              "bytes": 15905981,
+              "ms": 130.63
+            },
+            {
+              "version": 28,
+              "bytes": 16626984,
+              "ms": 131.87
+            },
+            {
+              "version": 29,
+              "bytes": 17033675,
+              "ms": 137.27
+            },
+            {
+              "version": 30,
+              "bytes": 17594484,
+              "ms": 144.8
+            },
+            {
+              "version": 31,
+              "bytes": 18071081,
+              "ms": 164.64
+            },
+            {
+              "version": 32,
+              "bytes": 18320477,
+              "ms": 154.65
+            }
+          ]
+        },
+        "paged": {
+          "retained_bytes": 29955060,
+          "total_written": 31790046,
+          "last_four_ms": 114.955,
+          "rows": [
+            {
+              "version": 1,
+              "bytes": 649675,
+              "ms": 27.83
+            },
+            {
+              "version": 2,
+              "bytes": 1077470,
+              "ms": 18.37
+            },
+            {
+              "version": 3,
+              "bytes": 1281946,
+              "ms": 15.38
+            },
+            {
+              "version": 4,
+              "bytes": 1446297,
+              "ms": 22.28
+            },
+            {
+              "version": 5,
+              "bytes": 617356,
+              "ms": 27.84
+            },
+            {
+              "version": 6,
+              "bytes": 695106,
+              "ms": 29.78
+            },
+            {
+              "version": 7,
+              "bytes": 738124,
+              "ms": 30.89
+            },
+            {
+              "version": 8,
+              "bytes": 758410,
+              "ms": 31.44
+            },
+            {
+              "version": 9,
+              "bytes": 665576,
+              "ms": 39.06
+            },
+            {
+              "version": 10,
+              "bytes": 636620,
+              "ms": 39.21
+            },
+            {
+              "version": 11,
+              "bytes": 618273,
+              "ms": 45.35
+            },
+            {
+              "version": 12,
+              "bytes": 702518,
+              "ms": 56.16
+            },
+            {
+              "version": 13,
+              "bytes": 677479,
+              "ms": 48.18
+            },
+            {
+              "version": 14,
+              "bytes": 753427,
+              "ms": 49.89
+            },
+            {
+              "version": 15,
+              "bytes": 766155,
+              "ms": 62.84
+            },
+            {
+              "version": 16,
+              "bytes": 752419,
+              "ms": 70.57
+            },
+            {
+              "version": 17,
+              "bytes": 891308,
+              "ms": 71.53
+            },
+            {
+              "version": 18,
+              "bytes": 982520,
+              "ms": 76.34
+            },
+            {
+              "version": 19,
+              "bytes": 956919,
+              "ms": 92.36
+            },
+            {
+              "version": 20,
+              "bytes": 1038548,
+              "ms": 101.77
+            },
+            {
+              "version": 21,
+              "bytes": 1015692,
+              "ms": 99.76
+            },
+            {
+              "version": 22,
+              "bytes": 1076940,
+              "ms": 105.33
+            },
+            {
+              "version": 23,
+              "bytes": 1096961,
+              "ms": 110.08
+            },
+            {
+              "version": 24,
+              "bytes": 1083951,
+              "ms": 108.76
+            },
+            {
+              "version": 25,
+              "bytes": 1219691,
+              "ms": 96.29
+            },
+            {
+              "version": 26,
+              "bytes": 1320755,
+              "ms": 97.04
+            },
+            {
+              "version": 27,
+              "bytes": 1292750,
+              "ms": 111.37
+            },
+            {
+              "version": 28,
+              "bytes": 1376661,
+              "ms": 109.77
+            },
+            {
+              "version": 29,
+              "bytes": 1348987,
+              "ms": 112.58
+            },
+            {
+              "version": 30,
+              "bytes": 1412296,
+              "ms": 110.23
+            },
+            {
+              "version": 31,
+              "bytes": 1426411,
+              "ms": 121.2
+            },
+            {
+              "version": 32,
+              "bytes": 1412805,
+              "ms": 117.33
+            }
+          ]
+        }
+      },
+      {
+        "plain": {
+          "retained_bytes": 221419904,
+          "total_written": 313431883,
+          "last_four_ms": 126.145,
+          "rows": [
+            {
+              "version": 1,
+              "bytes": 709779,
+              "ms": 13.05
+            },
+            {
+              "version": 2,
+              "bytes": 1584540,
+              "ms": 25.38
+            },
+            {
+              "version": 3,
+              "bytes": 2160975,
+              "ms": 28.61
+            },
+            {
+              "version": 4,
+              "bytes": 2882111,
+              "ms": 29.47
+            },
+            {
+              "version": 5,
+              "bytes": 3289826,
+              "ms": 29.96
+            },
+            {
+              "version": 6,
+              "bytes": 3851167,
+              "ms": 31.4
+            },
+            {
+              "version": 7,
+              "bytes": 4328518,
+              "ms": 36.64
+            },
+            {
+              "version": 8,
+              "bytes": 4577864,
+              "ms": 35.84
+            },
+            {
+              "version": 9,
+              "bytes": 5296179,
+              "ms": 43.08
+            },
+            {
+              "version": 10,
+              "bytes": 6165886,
+              "ms": 43.53
+            },
+            {
+              "version": 11,
+              "bytes": 6740061,
+              "ms": 47.73
+            },
+            {
+              "version": 12,
+              "bytes": 7461064,
+              "ms": 51.6
+            },
+            {
+              "version": 13,
+              "bytes": 7867755,
+              "ms": 82.38
+            },
+            {
+              "version": 14,
+              "bytes": 8428564,
+              "ms": 58.57
+            },
+            {
+              "version": 15,
+              "bytes": 8905161,
+              "ms": 65.35
+            },
+            {
+              "version": 16,
+              "bytes": 9154557,
+              "ms": 68.13
+            },
+            {
+              "version": 17,
+              "bytes": 9878315,
+              "ms": 83.68
+            },
+            {
+              "version": 18,
+              "bytes": 10748850,
+              "ms": 94.29
+            },
+            {
+              "version": 19,
+              "bytes": 11323026,
+              "ms": 79.19
+            },
+            {
+              "version": 20,
+              "bytes": 12044029,
+              "ms": 100.24
+            },
+            {
+              "version": 21,
+              "bytes": 12450720,
+              "ms": 83.68
+            },
+            {
+              "version": 22,
+              "bytes": 13011529,
+              "ms": 105.9
+            },
+            {
+              "version": 23,
+              "bytes": 13488126,
+              "ms": 106.97
+            },
+            {
+              "version": 24,
+              "bytes": 13737522,
+              "ms": 96.12
+            },
+            {
+              "version": 25,
+              "bytes": 14461272,
+              "ms": 99.51
+            },
+            {
+              "version": 26,
+              "bytes": 15331805,
+              "ms": 134.06
+            },
+            {
+              "version": 27,
+              "bytes": 15905981,
+              "ms": 116.23
+            },
+            {
+              "version": 28,
+              "bytes": 16626984,
+              "ms": 113.53
+            },
+            {
+              "version": 29,
+              "bytes": 17033675,
+              "ms": 114.41
+            },
+            {
+              "version": 30,
+              "bytes": 17594484,
+              "ms": 119.69
+            },
+            {
+              "version": 31,
+              "bytes": 18071081,
+              "ms": 140.13
+            },
+            {
+              "version": 32,
+              "bytes": 18320477,
+              "ms": 132.6
+            }
+          ]
+        },
+        "paged": {
+          "retained_bytes": 29955052,
+          "total_written": 31790038,
+          "last_four_ms": 98.6,
+          "rows": [
+            {
+              "version": 1,
+              "bytes": 649675,
+              "ms": 26.85
+            },
+            {
+              "version": 2,
+              "bytes": 1077439,
+              "ms": 21.86
+            },
+            {
+              "version": 3,
+              "bytes": 1281938,
+              "ms": 19.62
+            },
+            {
+              "version": 4,
+              "bytes": 1446312,
+              "ms": 26.14
+            },
+            {
+              "version": 5,
+              "bytes": 617366,
+              "ms": 24.81
+            },
+            {
+              "version": 6,
+              "bytes": 695108,
+              "ms": 28.21
+            },
+            {
+              "version": 7,
+              "bytes": 738132,
+              "ms": 30.86
+            },
+            {
+              "version": 8,
+              "bytes": 758406,
+              "ms": 34.2
+            },
+            {
+              "version": 9,
+              "bytes": 665574,
+              "ms": 37.52
+            },
+            {
+              "version": 10,
+              "bytes": 636634,
+              "ms": 39.62
+            },
+            {
+              "version": 11,
+              "bytes": 618283,
+              "ms": 42.12
+            },
+            {
+              "version": 12,
+              "bytes": 702516,
+              "ms": 52.72
+            },
+            {
+              "version": 13,
+              "bytes": 677491,
+              "ms": 56.02
+            },
+            {
+              "version": 14,
+              "bytes": 753429,
+              "ms": 49.29
+            },
+            {
+              "version": 15,
+              "bytes": 766156,
+              "ms": 55.4
+            },
+            {
+              "version": 16,
+              "bytes": 752407,
+              "ms": 56.37
+            },
+            {
+              "version": 17,
+              "bytes": 891305,
+              "ms": 61.0
+            },
+            {
+              "version": 18,
+              "bytes": 982496,
+              "ms": 64.05
+            },
+            {
+              "version": 19,
+              "bytes": 956925,
+              "ms": 59.54
+            },
+            {
+              "version": 20,
+              "bytes": 1038577,
+              "ms": 65.14
+            },
+            {
+              "version": 21,
+              "bytes": 1015709,
+              "ms": 66.37
+            },
+            {
+              "version": 22,
+              "bytes": 1076956,
+              "ms": 81.67
+            },
+            {
+              "version": 23,
+              "bytes": 1096956,
+              "ms": 89.83
+            },
+            {
+              "version": 24,
+              "bytes": 1083952,
+              "ms": 69.0
+            },
+            {
+              "version": 25,
+              "bytes": 1219695,
+              "ms": 81.53
+            },
+            {
+              "version": 26,
+              "bytes": 1320770,
+              "ms": 87.5
+            },
+            {
+              "version": 27,
+              "bytes": 1292728,
+              "ms": 91.35
+            },
+            {
+              "version": 28,
+              "bytes": 1376633,
+              "ms": 91.53
+            },
+            {
+              "version": 29,
+              "bytes": 1348978,
+              "ms": 95.9
+            },
+            {
+              "version": 30,
+              "bytes": 1412292,
+              "ms": 101.81
+            },
+            {
+              "version": 31,
+              "bytes": 1426402,
+              "ms": 101.3
+            },
+            {
+              "version": 32,
+              "bytes": 1412798,
+              "ms": 90.99
+            }
+          ]
+        }
+      }
+    ],
+    "legacy_single_run": {
+      "retained_bytes": 221419904,
+      "total_written": 313431883,
+      "last_four_ms": 167.18,
+      "rows": [
+        {
+          "version": 1,
+          "bytes": 709779,
+          "ms": 14.35
+        },
+        {
+          "version": 2,
+          "bytes": 1584540,
+          "ms": 17.83
+        },
+        {
+          "version": 3,
+          "bytes": 2160975,
+          "ms": 21.32
+        },
+        {
+          "version": 4,
+          "bytes": 2882111,
+          "ms": 30.23
+        },
+        {
+          "version": 5,
+          "bytes": 3289826,
+          "ms": 32.89
+        },
+        {
+          "version": 6,
+          "bytes": 3851167,
+          "ms": 33.71
+        },
+        {
+          "version": 7,
+          "bytes": 4328518,
+          "ms": 35.85
+        },
+        {
+          "version": 8,
+          "bytes": 4577864,
+          "ms": 48.53
+        },
+        {
+          "version": 9,
+          "bytes": 5296179,
+          "ms": 46.44
+        },
+        {
+          "version": 10,
+          "bytes": 6165886,
+          "ms": 51.41
+        },
+        {
+          "version": 11,
+          "bytes": 6740061,
+          "ms": 54.55
+        },
+        {
+          "version": 12,
+          "bytes": 7461064,
+          "ms": 80.86
+        },
+        {
+          "version": 13,
+          "bytes": 7867755,
+          "ms": 161.56
+        },
+        {
+          "version": 14,
+          "bytes": 8428564,
+          "ms": 102.52
+        },
+        {
+          "version": 15,
+          "bytes": 8905161,
+          "ms": 105.64
+        },
+        {
+          "version": 16,
+          "bytes": 9154557,
+          "ms": 91.64
+        },
+        {
+          "version": 17,
+          "bytes": 9878315,
+          "ms": 98.71
+        },
+        {
+          "version": 18,
+          "bytes": 10748850,
+          "ms": 108.24
+        },
+        {
+          "version": 19,
+          "bytes": 11323026,
+          "ms": 104.58
+        },
+        {
+          "version": 20,
+          "bytes": 12044029,
+          "ms": 132.35
+        },
+        {
+          "version": 21,
+          "bytes": 12450720,
+          "ms": 129.97
+        },
+        {
+          "version": 22,
+          "bytes": 13011529,
+          "ms": 123.91
+        },
+        {
+          "version": 23,
+          "bytes": 13488126,
+          "ms": 124.8
+        },
+        {
+          "version": 24,
+          "bytes": 13737522,
+          "ms": 129.41
+        },
+        {
+          "version": 25,
+          "bytes": 14461272,
+          "ms": 134.8
+        },
+        {
+          "version": 26,
+          "bytes": 15331805,
+          "ms": 147.15
+        },
+        {
+          "version": 27,
+          "bytes": 15905981,
+          "ms": 153.05
+        },
+        {
+          "version": 28,
+          "bytes": 16626984,
+          "ms": 161.12
+        },
+        {
+          "version": 29,
+          "bytes": 17033675,
+          "ms": 166.02
+        },
+        {
+          "version": 30,
+          "bytes": 17594484,
+          "ms": 175.42
+        },
+        {
+          "version": 31,
+          "bytes": 18071081,
+          "ms": 167.57
+        },
+        {
+          "version": 32,
+          "bytes": 18320477,
+          "ms": 166.79
+        }
+      ]
+    }
+  },
+  "fixed_memory_qa": {
+    "timings_s": {
+      "preload": 2.7554,
+      "qa": 54.4715
+    },
+    "ttft_median_ms": 6445.88,
+    "answers": [
+      {
+        "question": "视频开头介绍的基准叫什么？结尾标语中与这个基准并列出现的智能体叫什么？",
+        "frames": [
+          0.0,
+          225.0
+        ],
+        "ttft_ms": 2335.13,
+        "model_ttft_ms": 2204,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "视频开头介绍的基准叫做“IPI Bench”。  \n结尾标语中与这个基准并列出现的智能体叫做“IPI-Agent”。",
+        "seconds": 2.8011,
+        "ids": [
+          "mst_evd_000000_000030",
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 14,
+          "memory_router_ms": 14,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 2,
+          "evidence_pack_ms": 21,
+          "generation_ms": 2664,
+          "final_generation_ms": 2664,
+          "answer_generation_ms": 2664,
+          "stream_model_first_token_ms": 2204,
+          "total_ms": 2788
+        }
+      },
+      {
+        "question": "第55秒左右的户外道路和第95秒左右的体育场里，各在演示什么动作？",
+        "frames": [
+          53.0,
+          55.0,
+          56.5,
+          93.0,
+          95.0,
+          97.0
+        ],
+        "ttft_ms": 5242.79,
+        "model_ttft_ms": 5106,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "第55秒左右的户外道路演示的是一个人骑滑板车时失去平衡并跌倒的动作（53.0秒到56.5秒）；第95秒左右的体育场里演示的是一名运动员在跳高比赛中起跳、跃过横杆并落在垫子上的动作（93.0秒到97.0秒）。",
+        "seconds": 5.4029,
+        "ids": [
+          "mst_evd_000030_000060",
+          "mst_evd_000090_000120"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 7,
+          "evidence_pack_ms": 69,
+          "generation_ms": 5290,
+          "final_generation_ms": 5290,
+          "answer_generation_ms": 5290,
+          "stream_model_first_token_ms": 5106,
+          "total_ms": 5391
+        }
+      },
+      {
+        "question": "约第75秒和第155秒的第一视角厨房画面中，各打开了哪种家电？",
+        "frames": [
+          73.0,
+          74.5,
+          155.0
+        ],
+        "ttft_ms": 7343.38,
+        "model_ttft_ms": 7261,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "约第75秒的第一视角厨房画面中，打开了冰箱门（截图显示冰箱门打开并可见内部物品）；  \n约第155秒的第一视角厨房画面中，也打开了冰箱门（截图显示手正在冰箱内拿取食物，冰箱门处于打开状态）。",
+        "seconds": 7.5947,
+        "ids": [
+          "mst_evd_000060_000090",
+          "mst_evd_000150_000180"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 1,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 1,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1,
+          "em2mem_answer_ms": 1,
+          "long_term_rag_ms": 1,
+          "long_term_retrieval_ms": 1,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 5,
+          "evidence_pack_ms": 48,
+          "generation_ms": 7520,
+          "final_generation_ms": 7520,
+          "answer_generation_ms": 7520,
+          "stream_model_first_token_ms": 7261,
+          "total_ms": 7587
+        }
+      },
+      {
+        "question": "画面里是先出现穿红衣服坐在桌旁的人，还是先出现机器里烘烤的面包？请分别描述两幕。",
+        "frames": [
+          107.5,
+          123.5,
+          136.0,
+          148.5
+        ],
+        "ttft_ms": 11689.62,
+        "model_ttft_ms": 8444,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "先出现的是穿红衣服坐在桌旁的人，画面时间107.5秒，人物坐在沙发上，身穿红色上衣。随后出现的是机器里烘烤的面包，画面时间136.0秒，可以看到两片面包放在烘烤机中。",
+        "seconds": 13.0976,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000150_000180",
+          "mst_evd_000090_000120",
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 3028,
+          "comparison_embedding_ms": 2939,
+          "long_term_pipeline_ms": 3028,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 3028,
+          "em2mem_answer_ms": 3028,
+          "long_term_rag_ms": 88,
+          "long_term_retrieval_ms": 3028,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 8,
+          "evidence_pack_ms": 171,
+          "generation_ms": 9860,
+          "final_generation_ms": 9860,
+          "answer_generation_ms": 9860,
+          "stream_model_first_token_ms": 8444,
+          "total_ms": 13085
+        }
+      },
+      {
+        "question": "视频中跳高比赛和展示三文鱼烤串的画面，哪一个先出现？两者各自的场景是什么？",
+        "frames": [
+          86.5,
+          90.0,
+          208.5,
+          210.0
+        ],
+        "ttft_ms": 7937.56,
+        "model_ttft_ms": 4289,
+        "generation_status": "text_only_success",
+        "fallback": true,
+        "status": "ok",
+        "answer": "根据现有证据：\n\n1. 跳高比赛的画面最早出现在60.0秒至90.0秒区间，其中90.0-100.0秒内还有跳高动作；女性运动员跳高的清晰画面出现在100.0-104.0秒。跳高比赛的场景是室外体育场的田径跑道，包含运动员跳过横杆、落在垫子上及走开等动作，天气状况和环境为户外运动赛事现场。\n\n2. 三文鱼烤串的画面出现在180.0秒至225.0秒区间，特别是210.0-213.0秒有人在烧烤三文鱼串，画面环境为室内厨房或类似室内环境，有烤架、夹子和三文鱼串，背景中能看到椅子、沙发、门等室内物品。\n\n综上，跳高比赛画面明显先出现，跳高场景为室外体育场跑道，三文鱼烤串画面随后出现，场景为室内厨房或室内环境。",
+        "seconds": 8.9003,
+        "ids": [
+          "mst_evd_000210_000225",
+          "mst_evd_000090_000120",
+          "mst_evd_000180_000210",
+          "mst_evd_000060_000090"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 1537,
+          "comparison_embedding_ms": 1467,
+          "long_term_pipeline_ms": 1537,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 1537,
+          "em2mem_answer_ms": 1538,
+          "long_term_rag_ms": 69,
+          "long_term_retrieval_ms": 1537,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 6,
+          "evidence_pack_ms": 139,
+          "generation_ms": 7192,
+          "final_generation_ms": 7192,
+          "answer_generation_ms": 7192,
+          "stream_model_first_token_ms": 4289,
+          "total_ms": 8891
+        }
+      },
+      {
+        "question": "第135秒左右和第205秒左右分别展示了什么食物？",
+        "frames": [
+          133.0,
+          135.0,
+          137.0,
+          203.0,
+          205.0,
+          207.0
+        ],
+        "ttft_ms": 3096.59,
+        "model_ttft_ms": 2982,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "第135秒左右（133.0-137.0秒）展示的是两片正放入烤面包机中的切片面包，正在烤制状态中。\n\n第205秒左右（203.0-207.0秒）展示的是野生三文鱼串烧（Grilled Wild Salmon Kebabs），画面中有烤好的三文鱼串及切片柠檬。\n\n总结：\n- 135秒左右：烤面包片。\n- 205秒左右：野生三文鱼串烧。",
+        "seconds": 3.2742,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 0,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 0,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 0,
+          "em2mem_answer_ms": 0,
+          "long_term_rag_ms": 0,
+          "long_term_retrieval_ms": 0,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 4,
+          "evidence_pack_ms": 65,
+          "generation_ms": 3184,
+          "final_generation_ms": 3184,
+          "answer_generation_ms": 3184,
+          "stream_model_first_token_ms": 2982,
+          "total_ms": 3265
+        }
+      },
+      {
+        "question": "最后的幻灯片里提到了哪两个项目？",
+        "frames": [
+          225.0,
+          224.0,
+          220.5
+        ],
+        "ttft_ms": 5548.38,
+        "model_ttft_ms": 5511,
+        "generation_status": "multimodal_success",
+        "fallback": false,
+        "status": "ok",
+        "answer": "最后的幻灯片里提到了两个项目：“IPIBench”和“IPI-Agent”。",
+        "seconds": 5.634,
+        "ids": [
+          "mst_evd_000210_000225"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 1,
+          "engine_load_ms": 0,
+          "query_ms": 0,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 0,
+          "router_ms": 2,
+          "memory_router_ms": 2,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 0,
+          "em2mem_answer_ms": 0,
+          "long_term_rag_ms": 0,
+          "long_term_retrieval_ms": 0,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 0,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 0,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 1,
+          "evidence_pack_ms": 18,
+          "generation_ms": 5592,
+          "final_generation_ms": 5592,
+          "answer_generation_ms": 5592,
+          "stream_model_first_token_ms": 5511,
+          "total_ms": 5623
+        }
+      },
+      {
+        "question": "这段视频里有明确证据表明红衣人买了一张去巴黎的机票吗？",
+        "frames": [
+          120.0,
+          150.0,
+          180.0,
+          90.0,
+          60.0,
+          30.5,
+          210.0,
+          0.0
+        ],
+        "ttft_ms": 7583.01,
+        "model_ttft_ms": 2884,
+        "generation_status": "text_only_success",
+        "fallback": true,
+        "status": "ok",
+        "answer": "根据提供的证据，这段视频中没有任何明确或直接的画面、动作或对话显示红衣人购买了去巴黎的机票。所有有关红衣人的镜头（0-150秒范围内）均显示其坐在沙发上、操作遥控器，或是在厨房活动（如放面包进烤面包机），但没有任何票据、机票界面、登机牌或相关动作的证据。\n\n因此，现有视频证据不足以确认红衣人买了一张去巴黎的机票。",
+        "seconds": 7.7621,
+        "ids": [
+          "mst_evd_000120_000150",
+          "mst_evd_000180_000210",
+          "mst_evd_000090_000120",
+          "mst_evd_000060_000090",
+          "mst_evd_000030_000060",
+          "mst_evd_000210_000225",
+          "mst_evd_000150_000180",
+          "mst_evd_000000_000030"
+        ],
+        "latency_ms": {
+          "cache_lookup_ms": 2,
+          "engine_load_ms": 0,
+          "query_ms": 925,
+          "comparison_embedding_ms": 0,
+          "long_term_pipeline_ms": 925,
+          "router_ms": 3,
+          "memory_router_ms": 3,
+          "retrieval_planner_ms": 0,
+          "text_retrieval_ms": 925,
+          "em2mem_answer_ms": 926,
+          "long_term_rag_ms": 924,
+          "long_term_retrieval_ms": 925,
+          "long_term_selector_ms": 0,
+          "long_term_pack_ms": 1,
+          "visual_retrieval_ms": 0,
+          "short_term_retrieval_ms": 1,
+          "recent_recall_sufficiency_ms": 0,
+          "fusion_ms": 0,
+          "memory_fusion_ms": 12,
+          "evidence_pack_ms": 396,
+          "generation_ms": 6402,
+          "final_generation_ms": 6402,
+          "answer_generation_ms": 6402,
+          "stream_model_first_token_ms": 2884,
+          "total_ms": 7753
+        }
+      }
+    ],
+    "http": [
+      {
+        "stage": "preload",
+        "responses": {}
+      },
+      {
+        "stage": "qa",
+        "responses": {
+          "chat/completions 200": 8,
+          "embeddings 200": 3,
+          "chat/completions 400": 2
+        }
+      }
+    ]
+  }
+}

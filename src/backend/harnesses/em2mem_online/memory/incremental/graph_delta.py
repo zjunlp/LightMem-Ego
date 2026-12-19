@@ -13,7 +13,7 @@ from harnesses.em2mem_online.memory.long_term.evidence_to_em2mem import (
     _triplets_for_item,
 )
 from harnesses.em2mem_online.memory.long_term.em2mem_layout import Em2MemOnlineLayout
-from harnesses.em2mem_online.preprocess.io_utils import ensure_dir, read_json, utc_now_iso, write_json_atomic
+from harnesses.em2mem_online.preprocess.io_utils import ensure_dir, read_json, utc_now_iso, write_json_atomic, write_memory_document
 
 
 def _model_name(model_name: str | None = None) -> str:
@@ -51,7 +51,10 @@ def _merge_active_30s_sidecar(
     graph_path = sidecar_dir / f"episodic_graph_30s_{model_name}.json"
     payload = _load_triplet_payload(triplet_path)
     triplet_map = payload.get("triplet_map") if isinstance(payload.get("triplet_map"), dict) else {}
-    triplet_map = {str(k): _dedupe_triplets(v or []) for k, v in triplet_map.items()}
+    # Published deltas have already passed _dedupe_triplets. Only imported
+    # sidecars require normalization of the entire historical map.
+    if payload.get("source") not in ("online_incremental_rule_openie", "online_incremental_llm_openie"):
+        triplet_map = {str(k): _dedupe_triplets(v or []) for k, v in triplet_map.items()}
     for doc_id, triples in triplet_map_delta.items():
         # Each extraction is the complete current relation set for this doc.
         # Replacement must also handle an empty result, which retracts all of
@@ -79,7 +82,7 @@ def _merge_active_30s_sidecar(
                 "idx": idx,
             }
         )
-    write_json_atomic(
+    write_memory_document(
         triplet_path,
         {
             "scale": "30s",
@@ -88,8 +91,9 @@ def _merge_active_30s_sidecar(
             "source": f"online_incremental_{backend}_openie",
             "updated_at": utc_now_iso(),
         },
+        indent=None,
     )
-    write_json_atomic(graph_path, _build_graph_payload(caption_30s, triplet_map, "30sec"))
+    write_memory_document(graph_path, _build_graph_payload(caption_30s, triplet_map, "30sec"), indent=None)
     return {"triplets": str(triplet_path), "graph": str(graph_path)}
 
 

@@ -37,6 +37,9 @@ case "$PIPELINE_MODE" in
   *) PIPELINE_MODE="mst" ;;
 esac
 export EM2MEM_PIPELINE_MODE="$PIPELINE_MODE"
+if [[ "$PIPELINE_MODE" == "mst" ]]; then
+  export EM2MEM_BUILD_PROFILE="${EM2MEM_BUILD_PROFILE:-realtime}"
+fi
 export HF_ENDPOINT="https://hf-mirror.com"
 
 PYTHON_BIN="${PYTHON_BIN:-}"

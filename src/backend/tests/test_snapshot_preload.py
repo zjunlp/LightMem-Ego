@@ -29,7 +29,8 @@ def test_preload_coalesces_and_releases_old_engine_after_borrow(tmp_path, monkey
     release = Event()
     calls = []
 
-    def load(sid, sessions_root):
+    def load(sid, sessions_root, *, preload_frames=False, snapshot_vectors=None):
+        assert preload_frames and snapshot_vectors is reader.vectors
         assert query_model.get() is profile
         config = sessions_root / sid / "em2mem/memory_config.json"
         data = json.loads(config.read_text())

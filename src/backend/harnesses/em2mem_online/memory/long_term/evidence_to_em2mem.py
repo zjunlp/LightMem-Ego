@@ -39,7 +39,7 @@ def _build_llm(model_name: str) -> Any:
 
 
 def _clean_text(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+    return " ".join(str(value or "").split())
 
 
 def _slug(value: Any) -> str:

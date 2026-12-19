@@ -36,6 +36,7 @@ from harnesses.em2mem_online.preprocess.io_utils import (
     relative_to_session,
     utc_now_iso,
     write_json_atomic,
+    write_memory_document,
 )
 
 from .append_log import MemoryAppendLog
@@ -354,7 +355,7 @@ class IncrementalMemoryAppender:
             plans = list(map(prepare, specs))
         clean_ids = set()
         for path, merged, ids in plans:
-            write_json_atomic(path, merged)
+            write_memory_document(path, merged)
             clean_ids.update(ids)
         return clean_ids
 
@@ -455,8 +456,8 @@ class IncrementalMemoryAppender:
                 item["generation_error"] = f"{type(exc).__name__}: {exc}"
 
     def _write_caption_roots(self, caption_30s: list[dict[str, Any]]) -> None:
-        write_json_atomic(self.layout.caption_30sec_path, caption_30s)
-        write_json_atomic(self.layout.visual_evidence_path, caption_30s)
+        write_memory_document(self.layout.caption_30sec_path, caption_30s)
+        write_memory_document(self.layout.visual_evidence_path, caption_30s)
 
     def _write_visual_task(self, *, episode_ids: list[str], keyframe_paths: list[str], target_version: int) -> Path | None:
         return enqueue_visual_append_task(

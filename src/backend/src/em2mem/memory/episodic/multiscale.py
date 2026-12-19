@@ -39,8 +39,8 @@ def _resolve_runtime_dependencies():
 
 
 def _load_json(path: str) -> Any:
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    from em2mem.documents import load_document
+    return load_document(path)
 
 
 def _save_json(path: str, data: Any) -> None:

@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Iterator
 from uuid import uuid4
 
+from harnesses.em2mem_online.preprocess.image_transport import frame_capacity
 from config_values import env_bool as _env_bool
 from harnesses.em2mem_online.streaming.pipeline.frame_stream import frame_stream_input_mode
 from harnesses.em2mem_online.preprocess.io_utils import read_json, utc_now_iso, write_json_atomic
@@ -37,7 +38,7 @@ class FrameStreamMicroEventBuilder:
             min_boundary_gap=env_float("EM2MEM_FRAME_STREAM_MIN_BOUNDARY_GAP_SECONDS", 1.0),
         )
         self.store = MSTStore(self.session_dir)
-        self.max_keyframes = env_int("EM2MEM_FRAME_STREAM_MAX_KEYFRAMES_PER_EVENT", 8)
+        self.max_keyframes = env_int("EM2MEM_FRAME_STREAM_MAX_KEYFRAMES_PER_EVENT", frame_capacity(8))
 
     @contextmanager
     def lock(self) -> Iterator[None]:

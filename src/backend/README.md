@@ -41,7 +41,7 @@ The online pipeline retains current memory (`M_cur`), short-term micro-events
 how memories are formed, retrieved, published, and supplied to the answer model:
 
 - **Memory construction** — current-frame change scores use original source
-  captures; short-term refinement can inspect up to eight retained keyframes by
+  captures. Short-term refinement can inspect up to sixteen retained keyframes by
   default. Long-term `visual_summary` is generated independently of the event
   narrative; the OpenAI-compatible visual path inspects event images.
 - **Short-term retrieval** — lexical search can be combined with an incremental
@@ -66,7 +66,11 @@ how memories are formed, retrieved, published, and supplied to the answer model:
 
 | Setting | Default | Purpose |
 | :--- | :--- | :--- |
-| `EM2MEM_MST_REFINE_MAX_IMAGES` | `8` | Maximum retained frames supplied to a short-term refinement call. |
+| `EM2MEM_EMBED_INFLIGHT` | 3 | Maximum concurrent hosted embedding requests per model client (1–8). [Incremental indexing, merge and replay results](docs/streaming_index_delta.md) |
+| `EM2MEM_BUILD_PROFILE` | realtime in the MST worker launcher | [Visual deltas and parallel stream construction](docs/realtime_deltas.md). Use full for model-based aggregation. |
+| `EM2MEM_MST_REFINE_MAX_IMAGES` | `8` | Maximum image blocks per short-term refinement call. |
+| `EM2MEM_TEMPORAL_PACKING` | 1 | Pair consecutive frames within one event when above the image limit. [Measurements and tradeoffs](docs/image_transport.md) |
+| `EM2MEM_FRAME_STREAM_MAX_KEYFRAMES_PER_EVENT` | 16 with packing, 8 otherwise | Retained source captures. An explicit value takes precedence. |
 | `EM2MEM_MST_SEMANTIC_ENABLED` | Enabled with the remote text-embedding backend | Enable or disable the additional short-term vector-retrieval path. |
 | `EM2MEM_PROMPT_EVIDENCE_TOKENS` | `6000` | Soft evidence-text target; preserve selected event narratives before optional detail units. |
 | `EM2MEM_LLM_EVENT_SELECTOR_ENABLED` | `1` | Set to `0` to bypass the query-time LLM event selector; the answer model remains enabled. |

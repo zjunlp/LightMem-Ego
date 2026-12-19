@@ -25,7 +25,6 @@ from harnesses.em2mem_online.preprocess.task_queue import (
     list_queued_mst_refine_tasks,
 )
 from harnesses.em2mem_online.memory.short_term.mst_store import MSTStore
-from harnesses.em2mem_online.memory.short_term.refine_status import write_refine_status
 from harnesses.em2mem_online.streaming.transcript_backfill import (
     load_transcript_dirty_windows,
     mark_transcript_dirty_window_queued,
@@ -161,7 +160,7 @@ class _TaskHeartbeat:
 
 def _session_has_pending_events(session_dir: Path) -> bool:
     store = MSTStore(session_dir)
-    return any(is_auto_refine_eligible(event) for event in store.load_archive_events())
+    return bool(store.pending_archive_ids(is_auto_refine_eligible, 1))
 
 
 def _enqueue_refine_followup_if_needed(
@@ -177,11 +176,7 @@ def _enqueue_refine_followup_if_needed(
     if event_id is not None or force_refine or task_reason != FRAME_STREAM_BATCH_REASON:
         return None
     store = MSTStore(session_dir)
-    pending_event_ids = [
-        str(event.get("event_id"))
-        for event in store.load_archive_events()
-        if event.get("event_id") and is_auto_refine_eligible(event)
-    ][: max(1, int(limit_events))]
+    pending_event_ids = store.pending_archive_ids(is_auto_refine_eligible, max(1, int(limit_events)))
     if not pending_event_ids:
         return None
     return enqueue_mst_refine_task(
@@ -208,20 +203,6 @@ def _discover_sessions(sessions_root: Path, limit: int) -> list[str]:
             candidates.append((archive.stat().st_mtime, session_dir.name))
     candidates.sort(reverse=True)
     return [sid for _, sid in candidates[:limit]]
-
-
-def _ready_window_count(session_dir: Path) -> int:
-    store = MSTStore(session_dir)
-    windows_path, _state_path = write_refine_status(store)
-    import json
-
-    try:
-        windows = json.loads(windows_path.read_text(encoding="utf-8"))
-    except Exception:
-        return 0
-    if not isinstance(windows, list):
-        return 0
-    return sum(1 for item in windows if isinstance(item, dict) and item.get("ready_for_30s_episodic") and item.get("is_closed_window"))
 
 
 def _run_refine_task(
@@ -257,9 +238,8 @@ def _run_refine_task(
         verbose=verbose,
     )
     session_dir = sessions_root / session_id
-    ready_count = _ready_window_count(session_dir)
-    result["ready_30s_window_count"] = ready_count
-    if ready_count > 0 and _env_bool("EM2MEM_AUTO_MST_CONSOLIDATION", True):
+    ready_count = result["ready_30s_window_count"]
+    if result["pending_ready_window_count"] > 0 and _env_bool("EM2MEM_AUTO_MST_CONSOLIDATION", True):
         task_path = enqueue_mst_consolidation_task(
             project_root=project_root,
             session_id=session_id,

@@ -7,7 +7,7 @@ from typing import Any
 from harnesses.em2mem_online.model_policy import worker_model, DEFAULT_MODEL
 from harnesses.em2mem_online.memory.long_term.evidence_to_em2mem import _dedupe_triplets
 from harnesses.em2mem_online.memory.long_term.em2mem_layout import seconds_to_hhmmssff
-from harnesses.em2mem_online.preprocess.io_utils import ensure_dir, read_json, utc_now_iso, write_json_atomic
+from harnesses.em2mem_online.preprocess.io_utils import ensure_dir, read_json, utc_now_iso, write_json_atomic, write_memory_document
 
 
 def _model_name(model_name: str | None = None) -> str:
@@ -47,9 +47,7 @@ def _append_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def _norm(value: Any) -> str:
-    import re
-
-    return re.sub(r"\s+", " ", str(value or "").strip().lower())
+    return " ".join(str(value or "").lower().split())
 
 
 def _fact_key(fact: dict[str, Any]) -> tuple[str, str, str]:
@@ -118,10 +116,11 @@ def _legacy_support_records(fact: dict[str, Any], documents: dict[str, dict[str,
     return records
 
 
-def _consolidate_semantic_facts(facts: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def _consolidate_semantic_facts(facts: list[dict[str, Any]], *, normalized_prefix=0) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
     removed = 0
-    for fact in facts:
+    dirty = set()
+    for index, fact in enumerate(facts):
         if not isinstance(fact, dict):
             continue
         key = _fact_key(fact)
@@ -130,7 +129,10 @@ def _consolidate_semantic_facts(facts: list[dict[str, Any]]) -> tuple[list[dict[
         existing = by_key.get(key)
         if existing is None:
             by_key[key] = dict(fact)
+            if index >= normalized_prefix:
+                dirty.add(key)
             continue
+        dirty.add(key)
         removed += 1
         existing["support_docs"] = _merge_unique(existing.get("support_docs"), fact.get("support_docs"))
         existing["source_doc_ids"] = _merge_unique(existing.get("source_doc_ids"), fact.get("source_doc_ids"))
@@ -154,9 +156,17 @@ def _consolidate_semantic_facts(facts: list[dict[str, Any]]) -> tuple[list[dict[
         if versions:
             existing["semantic_version"] = max(versions)
         existing["consolidated_at"] = utc_now_iso()
-    for fact in by_key.values():
-        _update_support_metadata(fact)
+    for key in dirty:
+        _update_support_metadata(by_key[key])
     return list(by_key.values()), {"input_count": len(facts), "output_count": len(by_key), "dedup_removed": removed}
+
+
+def _support_documents(session_dir, model):
+    captions = read_json(session_dir / "em2mem/caption_root" / f"{session_dir.name}_30sec.json", default=[])
+    sidecar = read_json(session_dir / "em2mem/sidecar_root/30s" / f"episodic_triplets_30s_{model}.json", default={})
+    units = sidecar.get("units", []) if isinstance(sidecar, dict) else []
+    return {str(d.get("doc_id")): d for d in [*units, *(captions if isinstance(captions, list) else [])]
+            if isinstance(d, dict)}
 
 
 def generate_semantic_delta(
@@ -246,27 +256,37 @@ def generate_semantic_delta(
     existing_facts = memory.get("facts") if isinstance(memory.get("facts"), list) else []
     new_ids = {str(fact.get("fact_id")) for fact in facts}
     current_doc_ids = {str(row.get("source_doc_id") or "") for row in rows if row.get("source_doc_id")}
-    captions = read_json(session_dir / "em2mem/caption_root" / f"{session_dir.name}_30sec.json", default=[])
-    sidecar = read_json(session_dir / "em2mem/sidecar_root/30s" / f"episodic_triplets_30s_{model}.json", default={})
-    units = sidecar.get("units", []) if isinstance(sidecar, dict) else []
-    documents = {str(d.get("doc_id")): d for d in [*units, *(captions if isinstance(captions, list) else [])] if isinstance(d, dict)}
     merged_facts = []
+    documents = None
+    canonical = memory.get("semantic_consolidation") == "deterministic_incremental_global_dedupe"
     for fact in existing_facts:
-        if not isinstance(fact, dict):
+        if not isinstance(fact, dict) or str(fact.get("fact_id") or "") in new_ids:
             continue
-        fact_id = str(fact.get("fact_id") or "")
-        if fact_id in new_ids:
-            continue
-        fact = dict(fact)
-        records = _legacy_support_records(fact, documents)
-        if records:
-            fact["support_records"] = [r for r in records if r["doc_id"] not in current_doc_ids]
-            if not fact["support_records"]:
+        ids = fact.get("support_docs") or fact.get("source_doc_ids") or []
+        records = fact.get("support_records") or []
+        if (canonical and records and len(ids) == len(records)
+                and ids == [r.get("doc_id") for r in records if isinstance(r, dict)]):
+            if current_doc_ids.isdisjoint(ids):
+                # Already normalized by the previous successful publication.
+                # A matching incoming triple will still mark this key dirty.
+                merged_facts.append(fact)
                 continue
+        else:
+            # Only legacy facts without a complete per-document record need
+            # the full caption/sidecar data to recover historical timestamps.
+            if documents is None:
+                documents = _support_documents(session_dir, model)
+            records = _legacy_support_records(fact, documents)
+        if records:
+            remaining = [r for r in records if r["doc_id"] not in current_doc_ids]
+            if not remaining:
+                continue
+            fact = dict(fact, support_records=remaining)
             _update_support_metadata(fact)
         merged_facts.append(fact)
+    normalized = len(merged_facts)
     merged_facts.extend(facts)
-    merged_facts, consolidation_summary = _consolidate_semantic_facts(merged_facts)
+    merged_facts, consolidation_summary = _consolidate_semantic_facts(merged_facts, normalized_prefix=normalized)
     # Consolidation keeps one canonical fact ID. Build the timeline from those
     # final facts so neither retracted nor merged-away IDs remain referenced.
     timeline = []
@@ -288,7 +308,7 @@ def generate_semantic_delta(
             "updated_at": utc_now_iso(),
         }
     )
-    write_json_atomic(memory_path, memory)
+    write_memory_document(memory_path, memory, indent=None)
     consolidation_state_path = session_dir / "em2mem" / "incremental" / "semantic" / "semantic_consolidation_state.json"
     write_json_atomic(
         consolidation_state_path,

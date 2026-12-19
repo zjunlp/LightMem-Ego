@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import glob
-import json
 import os
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -10,8 +9,8 @@ OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-5")
 
 
 def load_json(file_path: str) -> Any:
-    with open(file_path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    from harnesses.em2mem_online.preprocess.io_utils import documents
+    return documents.load_document(file_path)
 
 
 def _first_existing(candidates: List[str]) -> Optional[str]:

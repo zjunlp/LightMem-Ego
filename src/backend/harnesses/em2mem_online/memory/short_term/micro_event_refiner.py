@@ -1,13 +1,15 @@
 from __future__ import annotations
 
-import base64
 import json
 import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Lock
 from typing import Any
 
+from . import visual_delta
+from harnesses.em2mem_online.preprocess.image_transport import frame_capacity, frame_blocks
 from harnesses.em2mem_online.preprocess.io_utils import read_json, utc_now_iso
 from harnesses.em2mem_online.memory.short_term.schemas import build_retrieval_text
 from harnesses.em2mem_online.reasoning.llm_config import (
@@ -53,13 +55,6 @@ is the physical driver/passenger seat. Treat single-frame observations as points
 Describe visible posture separately from inferred activity: a phone at an ear
 does not establish a connected call. An occluded object does not establish removal.
 """
-
-
-def _image_data_url(path: Path) -> str:
-    suffix = path.suffix.lower()
-    mime = "image/png" if suffix == ".png" else "image/jpeg"
-    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{encoded}"
 
 
 def _extract_json_object(text: str) -> dict[str, Any]:
@@ -211,6 +206,7 @@ def _select_keyframes(event: dict[str, Any], max_images: int, session_dir: Path 
         for index, frame in enumerate(frames):
             try:
                 with Image.open(session_dir / frame["path"]) as source:
+                    source.draft("RGB", (128, 72))
                     current = source.convert("RGB").resize((128, 72))
                 if previous is not None:
                     diff = ImageChops.difference(previous, current)
@@ -243,11 +239,11 @@ class MicroEventRefiner:
     ) -> None:
         self.backend = (backend or os.getenv("EM2MEM_MST_REFINE_BACKEND", "openai")).strip().lower()
         self.model = model or external_openai_model()
-        # The event store already caps retained keyframes at eight. Inspect all
-        # of them by default; callers can explicitly trade coverage for cost.
+        # Limit provider image blocks. A block may represent two consecutive captures.
         self.max_images = int(max_images if max_images is not None else os.getenv("EM2MEM_MST_REFINE_MAX_IMAGES", "8"))
         self.timeout = float(timeout or os.getenv("EM2MEM_MST_REFINE_TIMEOUT", "120"))
         self._client = None
+        self._client_lock = Lock()
         self.compact = compact
 
     def refine_event(
@@ -351,43 +347,49 @@ class MicroEventRefiner:
             "confidence": 0.45,
         }
 
+    def close(self):
+        if self._client is not None:
+            self._client.close()
+            self._client = None
+
+    def _get_client(self):
+        with self._client_lock:
+            if self._client is None:
+                from openai import OpenAI
+
+                self._client = OpenAI(
+                    api_key=external_openai_api_key(),
+                    base_url=external_openai_base_url(),
+                    timeout=self.timeout,
+                    **({"max_retries": 0} if self.compact else {}),
+                )
+            return self._client
+
     def _refine_openai(self, event: dict[str, Any], session_dir: Path) -> dict[str, Any]:
-        try:
-            from openai import OpenAI
-        except ImportError as exc:
-            raise RuntimeError("openai package is required for EM2MEM_MST_REFINE_BACKEND=openai") from exc
-        if self._client is None:
-            self._client = OpenAI(
-                api_key=external_openai_api_key(),
-                base_url=external_openai_base_url(),
-                timeout=self.timeout,
-                **({"max_retries": 0} if self.compact else {}),
-            )
-        frames = [frame for frame in _select_keyframes(event, self.max_images, session_dir) if (session_dir / str(frame.get("path", ""))).is_file()]
-        keyframe_table = "\n".join(f"- {frame.get('timestamp')}: {frame.get('path')}" for frame in frames) or "(no keyframes)"
-        user_text = USER_PROMPT_TEMPLATE.format(
-            event_id=event.get("event_id"),
-            start_time=event.get("start_time"),
-            end_time=event.get("end_time"),
-            boundary_reason=event.get("boundary_reason"),
-            transcript=event.get("transcript") or "(no transcript)",
-            keyframe_table=keyframe_table,
-        )
-        if self.compact:
-            user_text += (
-                "\nBe concise. Give one short caption retaining legible names and key actions. "
-                "Use short phrases per observed frame. Omit repeated attributes, use empty lists for "
-                "absent changes and preserve visible transitions, timestamps and exact paths."
+        available = [frame for frame in (event.get("keyframes") or []) if isinstance(frame, dict)
+                     and frame.get("path") and (session_dir / frame["path"]).is_file()]
+        available.sort(key=lambda f: _safe_float(f.get("timestamp")) or 0)
+        frames = _select_keyframes({**event, "keyframes": available}, frame_capacity(self.max_images), session_dir)
+        numbered = self.compact and visual_delta.eligible(frames)
+        if numbered:
+            user_text = visual_delta.PROMPT
+        else:
+            keyframe_table = "\n".join(f"- {frame.get('timestamp')}: {frame.get('path')}" for frame in frames) or "(no keyframes)"
+            user_text = USER_PROMPT_TEMPLATE.format(
+                event_id=event.get("event_id"),
+                start_time=event.get("start_time"),
+                end_time=event.get("end_time"),
+                boundary_reason=event.get("boundary_reason"),
+                transcript=event.get("transcript") or "(no transcript)",
+                keyframe_table=keyframe_table,
             )
         content: list[dict[str, Any]] = [{"type": "text", "text": user_text}]
-        for frame in frames:
-            image_path = session_dir / str(frame.get("path", ""))
-            if image_path.exists():
-                content.append({"type": "image_url", "image_url": {"url": _image_data_url(image_path)}})
+        content.extend(frame_blocks(session_dir, frames, self.max_images, numbered=numbered))
+        client = self._get_client()
         request_kwargs = merge_local_chat_request_kwargs(reasoning_options(self.model), enabled=False)
         request_kwargs["response_format"] = {"type": "json_object"}
         try:
-            response = self._client.chat.completions.create(
+            response = client.chat.completions.create(
                 model=self.model,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
@@ -398,7 +400,7 @@ class MicroEventRefiner:
         except Exception as exc:
             if ("reasoning_effort" not in request_kwargs and "reasoning" not in request_kwargs) or not _looks_like_unsupported_reasoning(exc):
                 raise
-            response = self._client.chat.completions.create(
+            response = client.chat.completions.create(
                 model=self.model,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
@@ -407,6 +409,9 @@ class MicroEventRefiner:
             )
         raw_text = chat_response_text(response)
         payload = _extract_json_object(raw_text)
+        if numbered:
+            payload = visual_delta.expand(payload, frames)
+        payload["_visual_only"] = numbered
         payload["_observed_frames"] = [{"path": frame["path"], "timestamp": frame.get("timestamp")} for frame in frames]
         return payload
 
@@ -422,8 +427,13 @@ class MicroEventRefiner:
             value = payload.get(key, [])
             item[key] = value if isinstance(value, list) else []
         observed = payload.get("_observed_frames", [])
-        item.setdefault("refine", {})["observed_frames"] = observed
-        item["visual_observations"] = [row for row in payload.get("visual_observations", []) if isinstance(row, dict) and any(row.get("path") == frame.get("path") and _safe_float(row.get("timestamp")) == _safe_float(frame.get("timestamp")) for frame in observed)]
+        item["refine"] = {**(item.get("refine") or {}), "observed_frames": observed,
+                          "visual_only": bool(payload.get("_visual_only"))}
+        bindings = {(str(f["path"]), _safe_float(f.get("timestamp"))) for f in observed}
+        item["visual_observations"] = [
+            row for row in payload.get("visual_observations", []) or []
+            if isinstance(row, dict) and (str(row.get("path")), _safe_float(row.get("timestamp"))) in bindings
+        ]
         try:
             item["confidence"] = float(payload.get("confidence", item.get("confidence", 0.55)))
         except Exception:

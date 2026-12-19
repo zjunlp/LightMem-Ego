@@ -7,8 +7,8 @@ it does not replace the offline implementation under `research/em2mem/`.
 ## Memory construction and publication
 
 - Current-frame change scores are computed from the original source captures.
-- Short-term refinement can inspect all eight retained keyframes by default.
-  Set `EM2MEM_MST_REFINE_MAX_IMAGES` to trade coverage for model cost.
+- Short-term refinement can inspect up to 16 retained keyframes in eight image blocks.
+  See [image transport](image_transport.md) for the size, detail and latency tradeoffs.
 - Long-term `visual_summary` is generated separately from the event narrative.
   The OpenAI backend inspects selected event images; deterministic backends use
   the available structured evidence. Text-only aggregation does not silently
