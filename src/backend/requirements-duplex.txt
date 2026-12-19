@@ -1,0 +1,3 @@
+# CPU-only speech for ProStream Duplex. Install in the platform Python environment.
+# The Matcha voice here needs the English phonemizer supplied in this release.
+sherpa-onnx==1.13.8

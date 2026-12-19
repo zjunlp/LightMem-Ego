@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from registries.builtins import build_harness_registry
+from registries.builtins import build_harness_registry, register_duplex_catalog
 from ingress import IngressGateway, IngressMetrics, ObservationValidator, SessionRouter
 from registries import CompatibilityValidator, HarnessRegistry, ModelRegistry, SourceRegistry
 from services import (
@@ -64,6 +64,8 @@ def build_platform_container(*, repo_root: Path | None = None, db_path: Path | N
 
     source_registry = SourceRegistry()
     source_registry.load_devices(settings.load_yaml_dir("devices"))
+    if settings.enable_prostream:
+        register_duplex_catalog(model_registry, source_registry)
 
     compatibility = CompatibilityValidator(harness_registry, model_registry, source_registry)
 

@@ -1,0 +1,84 @@
+.pg-workspace.dx {align-items:stretch}
+.dx .dx-source,.dx .dx-interaction {display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0;max-height:none}
+.dx .dx-interaction {overflow:hidden}
+.dx .dx-video {flex:none;background:radial-gradient(ellipse at 40% 80%,#193c54,transparent 78%),#0d192e}
+.dx .dx-video button {position:relative;z-index:1}
+.dx-hud,.dx-status,.dx .dx-actions,.dx .dx-icon,.dx .dx-stop,.dx-watch label,.dx-watch>div,.dx-turn small,.dx-wave,.dx .pg-tabs span,.dx .dx-submit {display:flex;align-items:center;gap:8px}
+.dx .dx-hud {position:absolute;pointer-events:none;top:14px;left:14px;border:1px solid #ffffff32;backdrop-filter:blur(16px);background:#081727a3;color:#f9ffff;letter-spacing:.07em;font:600 .76em var(--font-mono);border-radius:9px;padding:7px 10px}
+.dx-hud i,.dx-status i {height:7px;width:7px;border-radius:50%;background:currentColor;opacity:.65}
+.dx-hud[data-live=true] i,.dx-status[data-on=true] i {background:#2cd7ac;opacity:1;box-shadow:0 0 0 4px #27dcb021}
+.dx .dx-actions {flex-wrap:wrap}
+.dx .dx-status {margin-left:auto;color:var(--muted)}
+.dx .dx-icon,.dx .dx-stop {justify-content:center;border-radius:11px;background:var(--panel-soft);border:1px solid var(--line);color:var(--muted);height:36px;min-width:36px}
+.dx .dx-icon svg {width:17px;height:17px}
+.dx .dx-icon[aria-pressed=true] {background:var(--accent-soft);border-color:var(--accent-line);color:var(--primary)}
+.dx .dx-watch label {margin-bottom:8px;color:var(--muted);font-weight:600;font-size:.92em}
+.dx .dx-watch label svg,.dx-wave,.dx-turn small svg {color:var(--primary)}
+.dx .dx-watch>div {padding:10px 12px 10px 14px;background:var(--panel-soft);border:1px solid var(--line);border-radius:14px}
+.dx .dx-watch textarea {min-width:0;flex:1;border:0;background:none;color:inherit;font:inherit;line-height:1.5;resize:vertical;outline:none}
+.dx .dx-watch>div:focus-within {border-color:var(--primary)}
+.dx .dx-watch button:not(:disabled) {color:var(--primary);background:var(--panel)}
+.dx .dx-metrics {display:grid;grid-template-columns:.82fr 1.12fr 1fr 1.12fr;gap:8px;border-top:1px solid var(--line);margin:auto 0 0;padding:14px 4px 1px}
+.dx-metrics dt,.dx-metrics small {font:500 .8em var(--font-ui);color:var(--muted)}
+.dx-metrics dd {margin:6px 0 0;font:600 .99em var(--font-mono);letter-spacing:-.04em}
+.dx .pg-tabs span {margin-left:auto;color:var(--primary);font-size:.8em;white-space:nowrap}
+.dx .dx-log {flex:1 1 0;display:flex;flex-direction:column;gap:20px;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px}
+.dx .dx-empty {margin:auto;max-width:330px;text-align:center;color:var(--muted)}
+.dx-empty .dx-wave {justify-content:center;gap:5px;margin:16px 0 28px}
+.dx-empty .dx-wave i {display:block;background:linear-gradient(#4272ff,#00b999);width:4px;border-radius:4px}
+.dx-empty h2 {color:var(--text)}
+.dx .dx-empty p {margin:11px 0 17px;line-height:1.7}
+.dx .dx-empty button {color:var(--primary);border:1px solid var(--line);padding:10px 15px;border-radius:14px;font-size:.93em}
+.dx .dx-turn {line-height:1.68;overflow-wrap:anywhere;white-space:pre-wrap}
+.dx .dx-user {width:fit-content;max-width:92%;border-radius:16px 16px 4px 16px;padding:9px 14px;margin:0 0 18px auto;background:var(--accent-soft)}
+.dx .dx-turn small {margin:3px 0 6px;color:var(--muted);font-size:.82em}
+.dx-turn time,.dx-turn small span {font:.96em var(--font-mono)}
+.dx-turn small span {margin-left:auto}
+.dx-caret {display:inline-block;width:2px;height:1em;vertical-align:middle;margin-left:3px;background:var(--primary)}
+.dx .pg-composer {margin-top:0}
+.dx .pg-composer>div {justify-content:flex-start}
+.dx .dx-stop {width:auto;padding:0 10px;font-size:.89em}
+.dx .dx-submit {margin-left:auto;justify-content:center;width:36px;height:36px;border-radius:50%}
+.dx .pg-error {font-size:.85em;overflow-wrap:anywhere}
+.dx .dx-interaction {container-type:inline-size}
+.dx .dx-trace {flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:9px}
+.dx-trace-head,.dx-trace-head button,.dx-trace summary {display:flex;align-items:center;gap:6px}
+.dx-trace-head {justify-content:space-between;font-size:.93em}
+.dx-trace-head strong {font-family:var(--font-mono)}
+.dx-trace-head button,.dx .dx-earlier {color:var(--primary);font-size:.87em;padding:7px 11px;border:1px solid var(--line);border-radius:10px}
+.dx .dx-trace .dx-log {gap:0;padding:0 5px 0 0}
+.dx-trace details {border-bottom:1px solid var(--line);overflow-wrap:anywhere;line-height:1.55}
+.dx-trace summary {cursor:pointer;padding:10px 0;line-height:1.25;font-size:.86em}
+.dx-trace summary::-webkit-details-marker {display:none}
+.dx-trace details[open] svg {transform:rotate(90deg)}
+.dx-trace summary time,.dx-trace summary span,.dx-trace code {font-family:var(--font-mono)}
+.dx-trace summary time {min-width:6em}
+.dx-trace summary span {margin-left:auto}
+.dx-trace summary b {font-weight:500}
+.dx-trace summary b,.dx-trace summary span,.dx-trace small {color:var(--muted)}
+.dx-trace [data-action=answer] summary b {color:var(--primary);font-weight:650}
+.dx-trace p {font-size:.92em}
+.dx-trace .pg-hint {font-size:.8em;line-height:1.5}
+.dx-trace code {display:block;white-space:pre-wrap;font-size:.8em;background:var(--panel-soft);padding:6px 9px;margin-top:5px;border-radius:8px}
+.dx-trace details>small {display:block;font-size:.78em;margin:5px 0 9px}
+.dx .dx-earlier {align-self:center;margin:10px 0;flex:none}
+@container (max-width:465px) {
+  .dx .pg-tabs span {display:none}
+  .dx .pg-tabs {gap:2px}
+  .dx .pg-tabs button {font-size:.87em;padding-inline:8px}
+}
+@media(max-width:920px) {
+  .pg-workspace.dx {grid-template-columns:1fr}
+  .dx .dx-log {flex:1 1 auto;min-height:230px;max-height:53vh}
+  .dx .dx-trace {flex:1 1 auto}
+  .dx .dx-source,.dx .dx-interaction {padding:12px;gap:12px}
+  .dx .dx-empty p {font-size:.93em}
+}
+@media(max-width:550px) {
+  .dx .dx-metrics {grid-template-columns:1fr 1fr;gap:9px 14px}
+  .dx .dx-metrics div {display:flex;align-items:baseline;justify-content:space-between}
+  .dx-metrics dt,.dx-metrics dd {font-size:.78em;margin:0}
+  .dx .pg-tabs span {font-size:.72em}
+  .dx .dx-watch textarea {font-size:.92em}
+  .dx .dx-hud {left:9px;top:9px;font-size:.67em}
+}

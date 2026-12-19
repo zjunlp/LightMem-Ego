@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `em2mem_online` | 帧、音频、文字或 MP4 分块，使用 EM²Mem 的路由和证据问答 | 复用 M_cur、M_st、M_lt 文件、任务队列和问答历史。长期记忆需要后台处理 |
 | `streamharness` | 由独立 Python 包处理观测、任务和主动决策 | 安装 `streamharness` 后自动注册。离线测试可选 `low_resource` |
+| [`prostream_duplex`](../harnesses/prostream_duplex/README.md) | 本地 ProStream V4.3 step564 持续观测，允许随时语音或文字提问、打断和回看原始决策 | 私有部署显式启用，使用 `duplex_ws`、会话内视觉记忆和可选 CPU 语音。最后一个会话结束后释放模型 |
 | `streamharness_auto` | 安装 StreamHarness 后，设置 `LIGHTMEM_AUTO_SIMULATION=1` 启用座舱模拟 | 复用 StreamHarness 能力，支持模拟信号与单路或多路视频回放。私有同名插件部署时关闭此开关 |
 | `api_chat`（仅非公开部署显式开启 `LIGHTMEM_ENABLE_CHAT_API=1`） | 观察先进入有界队列，提问时发起一次图文 Chat Completions 流式请求 | 最近的文字和图像共用窗口，长度为 `min(max_images_per_call, 16)`。不存储原始媒体 |
 | `api_stream` + `gemini_live` | 每个会话保持一条上游 WebSocket，实时发送 JPEG 和单声道 16 kHz PCM16 或对应 WAV，最近 16 条文字观测随下一个问题提交 | 显式提问结束当前输入轮次，返回模型语音的增量转写。等待回答期间暂停采集，暂不支持全双工打断、自动续连或音频播放 |
@@ -61,6 +62,7 @@ npm run dev
 | --- | --- | --- |
 | EM²Mem Online | GPT-4o Mini | GPT-4.1 Mini、Qwen3-VL Plus、Qwen3.5 27B、Qwen3.5 Flash、GLM-4.6V、本地 Qwen3-VL-8B-Instruct |
 | StreamHarness / Auto 模拟 | Qwen3-VL Plus | Qwen3.5 27B、Qwen3.5 Flash、GLM-4.6V、本地 Qwen3-VL-8B-Instruct |
+| ProStream Duplex | ProStream V4.3 · step564 | 托管端指定本地底座、LoRA 导出目录和单卡设备 |
 | Streaming API | Gemini 3.1 Flash Live | Gemini 3.8 Live、Gemini 4 Live |
 
 StreamHarness 在本地的运行会话中写入并检索记忆。使用托管模型时，观测和检索结果可随推理请求发送给提供商。模型侧跨请求复用 KV 缓存取决于上游。选择本地 Qwen 后，只有配置独立的 `EM2MEM_LOCAL_LLM_BASE_URL` 才能运行，平台不会启动推理进程。

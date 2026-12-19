@@ -2,6 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 
+const backend = {
+  target: process.env.LIGHTMEM_BACKEND_URL || 'http://127.0.0.1:8000',
+  rewrite: path => path.replace(/^\/api/, ''),
+}
+
 export default defineConfig({
   // Replay uses the standalone Node test runner and Playwright.
   test: { exclude: ['**/node_modules/**', '**/dist/**', 'src/features/video_replay/tests/**'] },
@@ -27,6 +32,10 @@ export default defineConfig({
   },
   server: {
     host: '0.0.0.0',
-    proxy: { '/api': { target: process.env.LIGHTMEM_BACKEND_URL || 'http://127.0.0.1:8000', changeOrigin: true, rewrite: path => path.replace(/^\/api/, '') } }
+    proxy: {
+      // Keep the browser Host on the duplex upgrade for same-origin validation.
+      '^/api/v2/sessions/[^/]+/duplex$': { ...backend, ws: true, changeOrigin: false },
+      '/api': { ...backend, changeOrigin: true },
+    }
   }
 })

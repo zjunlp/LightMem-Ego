@@ -159,6 +159,8 @@ See the [v2 platform guide (中文)](src/backend/docs/platform_v2.md) for the sh
 
 The [memory performance guide (中文)](src/backend/docs/memory_performance.md) covers offline benchmarks, cache limits and extension points.
 
+[ProStream Duplex (中文)](src/backend/harnesses/prostream_duplex/README.md) runs the local V4.3 step564 observer in Playground, with interruptible voice and text questions, live visual memory and per-frame decision traces. It requires a private checkpoint and is disabled by default.
+
 > [!IMPORTANT]
 > The default EM²Mem stack uses an OpenAI-compatible LLM endpoint (base URL, API key, model names) and [Xfyun](https://www.xfyun.cn/) ASR credentials for speech. The default stack also expects `Qwen3-Embedding-4B` weights under `docker-data/models/`.
 

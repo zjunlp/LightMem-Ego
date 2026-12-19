@@ -12,8 +12,8 @@ class RuntimeEvents:
         self.source = source
         self._events: asyncio.Queue[AgentEvent | None] = asyncio.Queue(maxsize=128)
 
-    async def emit(self, kind: str, **payload):
-        await self._events.put(AgentEvent(self.session_id, kind, payload, source=self.source))
+    async def emit(self, kind: str, *, transient: bool = False, **payload):
+        await self._events.put(AgentEvent(self.session_id, kind, payload, source=self.source, transient=transient))
 
     async def events(self) -> AsyncIterator[AgentEvent]:
         while (event := await self._events.get()) is not None:

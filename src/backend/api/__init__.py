@@ -26,6 +26,9 @@ def register_platform_routers(app: FastAPI) -> None:
     app.include_router(build_memories_router())
     app.include_router(build_tasks_router())
     app.include_router(build_events_router())
+    if app.state.platform.settings.enable_prostream:
+        from .duplex import build_duplex_router
+        app.include_router(build_duplex_router())
 
     if app.state.platform.settings.playground.enabled:
         # Separate URL namespace so disabling this feature fails closed at the proxy.

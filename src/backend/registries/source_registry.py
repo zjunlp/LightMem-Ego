@@ -40,7 +40,14 @@ class SourceRegistry:
             TransportDescriptor("text_events", "Text & Sensor Events", ("text", "sensor"), "Lightweight structured text or sensor observation stream."),
         ]
         for desc in defaults:
-            self._transports[desc.id] = desc
+            self.register_transport(desc)
+
+    def register_transport(self, descriptor: TransportDescriptor, *, device: str = "") -> None:
+        self._transports[descriptor.id] = descriptor
+        if device and device in self._devices:
+            transports = self._devices[device].setdefault("supported_transports", [])
+            if descriptor.id not in transports:
+                transports.append(descriptor.id)
 
     def load_devices(self, devices: dict[str, dict[str, Any]]) -> None:
         self._devices.update(devices)

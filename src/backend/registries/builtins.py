@@ -33,6 +33,19 @@ def build_harness_registry(settings: PlatformSettings) -> HarnessRegistry:
     if settings.enable_chat_api:
         from harnesses.api_stream import WindowedChat
         harness_registry.register(WindowedChat.descriptor(), WindowedChat)
+    if settings.enable_prostream:
+        from harnesses.prostream_duplex.factory import build_duplex
+        register(*build_duplex(settings.prostream_voice_dir))
     register(api_capabilities(), ApiStreamHarness)
     register_plugins(harness_registry, settings.harness_plugins)
     return harness_registry
+
+
+def register_duplex_catalog(models, sources):
+    from harnesses.prostream_duplex.factory import backbone
+    from registries.source_registry import TransportDescriptor
+
+    models.register(backbone())
+    sources.register_transport(TransportDescriptor(
+        "duplex_ws", "Duplex WebSocket", ("image", "audio", "text"),
+        "Live camera, PCM16 and interruptible turns on one connection."), device="browser")

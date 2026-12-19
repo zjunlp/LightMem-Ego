@@ -2,7 +2,7 @@ export function modelsFor(registry, harness) {
   if (!harness) return []
   const providers = harness.metadata?.providers || ['openai_compatible','mock','qwen_vl']
   const allowed = harness.metadata?.model_ids
-  return (registry?.models || []).filter(m => !allowed || allowed.includes(m.id) || m.metadata?.planned)
+  return (registry?.models || []).filter(m => !allowed || allowed.includes(m.id) || (!harness.metadata?.full_duplex && m.metadata?.planned))
     .filter(m => isStreaming(harness)
     ? m.native_streaming && (m.metadata?.planned || providers.includes(m.provider))
     : !m.metadata?.planned && providers.includes(m.provider))
@@ -39,13 +39,15 @@ const sources = [
 ]
 
 export function transportFor(id, plugin) {
+  if (plugin?.transport) return plugin.transport
   if (plugin?.inputs?.[id]) return id
   return ({ text: 'text_events', chunks: 'video_chunks' })[id] || 'http_frame_audio'
 }
 
 export function sourcesFor(harness, plugin, language) {
-  const items = plugin?.InputPanel && plugin.inputs
-    ? Object.entries(plugin.inputs).map(([id, labels]) => [id, labels[language] || id])
+  const custom = plugin?.sources || (plugin?.InputPanel && plugin.inputs)
+  const items = custom
+    ? Object.entries(custom).map(([id, labels]) => [id, labels[language] || id])
     : sources.map(([id, en, zh]) => [id, language === 'zh' ? zh : en])
   return items.filter(([id]) => !harness?.supported_transports ||
     harness.supported_transports.includes(transportFor(id, plugin)))

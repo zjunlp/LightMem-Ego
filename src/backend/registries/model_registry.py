@@ -8,7 +8,7 @@ from contracts.capabilities import ModelDescriptor
 
 
 def _ready(provider, api_key_env, endpoint_env):
-    if provider == "mock":
+    if provider in {"mock", "prostream"}:
         return True
     if provider == "qwen_vl":
         return bool(os.getenv(endpoint_env))
@@ -68,6 +68,6 @@ class ModelRegistry:
             available = _ready(desc.provider, desc.api_key_env, desc.endpoint_env)
             item = desc.to_dict()
             item["available"] = available
-            item["endpoint_configured"] = bool(os.getenv(desc.endpoint_env, "")) or desc.provider == "mock"
+            item["endpoint_configured"] = bool(os.getenv(desc.endpoint_env, "")) or desc.provider in {"mock", "prostream"}
             result.append(item)
         return result

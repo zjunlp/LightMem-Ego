@@ -24,7 +24,7 @@ class EventService:
         if len(seen) > 2048:
             seen.clear()
             seen.add(event.event_id)
-        if event.event_type != "agent.response.delta":
+        if not event.transient and event.event_type != "agent.response.delta":
             self.event_store.append(event)
         for q in list(self._subscribers.get(event.session_id, ())):
             if q.full():

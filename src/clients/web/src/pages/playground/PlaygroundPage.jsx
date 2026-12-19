@@ -49,6 +49,7 @@ export default function PlaygroundPage({params = new URLSearchParams(), activeSe
   const backbone = choices.find(m => m.id === model)
   const selectable = m => !!m && (m.available || m.provider==='qwen_vl')
   const plugin = pluginFor(harness)
+  const Workspace = plugin?.Workspace || SessionWorkbench
   const transport = transportFor(source, plugin)
   const sources = sourcesFor(selected, plugin, language)
   function update(next) {
@@ -144,7 +145,7 @@ export default function PlaygroundPage({params = new URLSearchParams(), activeSe
           const h=registry.harnesses.find(item=>item.id===e.target.value)
           setHarness(h.id);setModel(preferred(registry,h));setProactive(!!h.supports_proactive)
           if (h.metadata?.default_source) setSource(h.metadata.default_source)
-          if (isStreaming(h)) setDrawer('settings')
+          if (isStreaming(h) && !pluginFor(h.id)?.Workspace) setDrawer('settings')
         })}>{registry?.harnesses.map(h=><option value={h.id} key={h.id}>{h.name}{h.metadata?.simulation ? (zh?' · 模拟':' · Simulation') : ''}</option>)}</select><ChevronDown/>
       </label>
       <label><span>{zh?'输入源':'Input Source'}</span>
@@ -170,9 +171,9 @@ export default function PlaygroundPage({params = new URLSearchParams(), activeSe
       <ul>{choices.map(m=><li key={m.id}>{modelLabel(m,zh)}</li>)}</ul>
       <a className="pg-primary" href="#/playground?harness=em2mem_online">{zh?'体验 EM²Mem Online':'Try EM²Mem Online'}</a>
     </section>}
-    {selected && selectable(backbone) && <SessionWorkbench key={[harness,source,clip.id].join(':')} initialSession={session}
+    {selected && selectable(backbone) && <Workspace key={[harness,source,clip.id].join(':')} initialSession={session}
       descriptor={selected} source={source} clip={clip} onClip={next=>change(()=>setClip(next))}
-      ensureSession={ensureSession}/>}
+      ensureSession={ensureSession} proactive={proactive} onDisconnect={()=>update(null)}/>}
     <nav className="pg-links">
       <a href="#/memory">{zh?'记忆工作室':'Memory Studio'} ↗</a>
       <a href="#/collect">{t('Collect & Ask')} ↗</a>
@@ -192,13 +193,14 @@ export default function PlaygroundPage({params = new URLSearchParams(), activeSe
             {choices.filter(m=>!selectable(m)).map(m=><li key={m.id}>{modelLabel(m,zh)}</li>)}
           </ul>}
           {harness==='api_stream' && <p className="platform-muted">{zh?'通过 Google AI Studio 建立实时会话。开启采样后持续发送画面，文字观测随下一次提问发送。':'Google AI Studio receives live media. Text notes accompany the next question.'}</p>}
-          {selected?.supports_proactive && <p className="platform-muted">{zh?'StreamHarness 在会话中持续维护记忆，调用所选模型理解画面并回答问题。':'StreamHarness maintains session memory and uses the selected model for perception and answers.'}</p>}
+          {selected?.metadata?.full_duplex && <p className="platform-muted">{zh?'本地运行 V4.3 step564。对话时继续观察画面，检测到说话时停止播报。':'V4.3 step564 runs locally. The observer stays active during a reply. Speak to interrupt.'}</p>}
+          {selected?.supports_proactive && !selected.metadata?.full_duplex && <p className="platform-muted">{zh?'StreamHarness 在会话中持续维护记忆，调用所选模型理解画面并回答问题。':'StreamHarness maintains session memory and uses the selected model for perception and answers.'}</p>}
           {selected?.supports_proactive && <label className="platform-checkbox">
             <input type="checkbox" checked={proactive} onChange={e=>change(()=>setProactive(e.target.checked))}/>{zh?'主动提醒':'Proactive alerts'}
           </label>}
           {!session && selectable(backbone) && <label className="platform-field">{t('Session name (optional)')}
             <input type="text" value={title} maxLength={100} onChange={e=>setTitle(e.target.value)}/></label>}
-          {session ? <p className="platform-muted">{zh?'更换配置会新建会话，原会话可从记录恢复。':'Changing the setup starts a new session. Resume the previous one from Sessions.'}</p> :
+          {session && selected?.metadata?.full_duplex ? <p className="platform-muted">{zh?'更换输入或退出工作台会结束本次实时会话。':'Leaving the workspace or changing inputs ends this live session.'}</p> : session ? <p className="platform-muted">{zh?'更换配置会新建会话，原会话可从记录恢复。':'Changing the setup starts a new session. Resume the previous one from Sessions.'}</p> :
             <button className="pg-primary" disabled={busy || !selectable(backbone)}
               onClick={async()=>{try{await ensureSession()}catch(e){setError(e.message)}}}>{t('Create & Open Session')}</button>}
         </section>

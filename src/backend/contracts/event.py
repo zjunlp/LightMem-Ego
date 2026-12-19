@@ -16,6 +16,7 @@ class AgentEvent:
     version: int = 1
     source: str = "platform"
     dedup_key: str | None = None
+    transient: bool = False  # live subscribers only, never saved to the event log
 
     def to_dict(self) -> dict[str, Any]:
         return {

@@ -7,7 +7,7 @@ LIVE_URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelangu
 
 
 def resolve_credentials(model, key, url):
-    if model.provider == "mock":
+    if model.provider in {"mock", "prostream"}:
         return {}
     live = model.provider == "gemini_live"
     default = LIVE_URL if live else "https://api.openai.com/v1"
